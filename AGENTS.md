@@ -89,7 +89,7 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 
 - Location: `site.config.mjs` (`SITE_URL`, `SITE_BASE`). It is the only file that may name a host (`verify-residue`).
 - Value: `https://modsift.hagicode.com`, served by the Cloudflare Worker `modsift-docs` as its custom domain. Canonical links, sitemap, RSS and `robots.txt` all follow it.
-- The hostname had no DNS record on 2026-12-06; the custom domain is attached to the Worker in Cloudflare after the Worker exists.
+- The custom domain is attached to the Worker in Cloudflare (see Deployment workflow status).
 
 ## Analytics status (D5)
 
@@ -102,14 +102,14 @@ Workflow files added; the Cloudflare side is not connected yet.
 - `.github/workflows/docs-deploy-gh-pages.yml`: on push to `main` (and manually) it runs the same gates as CI, builds, and publishes `dist/` plus `.github/gh-pages/wrangler.jsonc` to the `gh-pages` branch (orphan, force). It never calls Cloudflare.
 - `.github/gh-pages/wrangler.jsonc`: Worker `modsift-docs`, static assets from `./dist`. No `esa.jsonc` (no Alibaba ESA target) and no custom domain in the file.
 - `.gitea/workflows/sync-main.yml`: the hub relay (NAS `main` to GitHub `main`, fast-forward only, needs the secret `GH_SYNC_TOKEN`). Copied from `repos/SuperDucky.Docs`.
-- Cloudflare: the Worker `modsift-docs` (custom domain `modsift.hagicode.com`) must be created in the account and connected to this repository with Workers Builds (branch `gh-pages`, deploy command `npx wrangler deploy`), the same way as `superducky-docs`. Not done yet; it needs a dry run and the owner's yes (see the `cloudflare` skill).
+- Cloudflare (done 2026-12-06): Worker `modsift-docs` exists and is connected to this repository with Workers Builds (branch `gh-pages`, deploy command `npx wrangler deploy`, same build token and settings as `superducky-docs`). The custom domain `modsift.hagicode.com` is attached to the Worker (it was created with `cf deploy` and a `domains` entry, not through `wrangler.jsonc`). workers.dev is disabled. The first Workers Build from `gh-pages` succeeded and the site answers on the domain.
 - `indexnow.yml` was not copied.
 
 ## Pending decisions
 
 1. ~~Site domain~~: decided, `modsift.hagicode.com` (see above).
 2. Google Analytics: disabled, pending the hagilight shared measurement ID decision.
-3. Deployment method: gh-pages plus Cloudflare Worker `modsift-docs` (workflow written; Worker connection and first `gh-pages` publication pending).
+3. ~~Deployment method~~: decided and live, gh-pages plus Cloudflare Worker `modsift-docs`.
 4. Download location for the Windows and Linux installers, which depends on the release channel.
 5. Feedback channel (named in the FAQ and the welcome post).
 6. Logo, favicon and brand colours: neutral placeholders in `src/assets/logo.svg`, `public/logo.svg`, `public/favicon.svg` and `src/styles/starlight-override.css`.
