@@ -8,7 +8,7 @@ web
 
 ## Users
 
-- **主要用户**：在 Windows x64 或 Linux x64 电脑上，通过 Steam 创意工坊安装 *Escape from Duckov*（逃离鸭科夫）或 *Deep Space Storehouse*（深空当铺）模组的普通玩家。
+- **主要用户**：在 Windows x64 或 Linux x64 电脑上，通过 Steam 创意工坊安装 *Escape from Duckov*（逃离鸭科夫）或 *Probably Stolen*（深空当铺）模组的普通玩家。
 - **核心使用场景与任务**：玩家在下载、安装或更新创意工坊模组前后，希望借助 ModSift 扫描本地已安装模组，并通过文档站快速完成上手操作、看懂扫描报告中的规则命中与覆盖缺口、理解“规则命中不等于安全或恶意结论”，从而自行核对并决定是否启用该模组。
 
 ## Product Purpose
@@ -23,7 +23,7 @@ ModSift Docs 是 ModSift 的官方双语 Web 文档站（简体中文 `zh-CN` �
 
 ModSift Docs 定位为聚焦双语（`zh-CN` / `en-US`）产品说明、快速上手与扫描报告解读指引的独立静态文档站。
 
-与以“自动安全评分、风险等级或黑白名单判决”为核心的扫描工具文档不同，ModSift Docs 围绕 ModSift v0.1“只陈述事实、不下结论”的机制展开：文档逐项解释代码定位、覆盖缺口与 SHA-256 指纹核对方式，明确区分“代码引用了某条规则关注的 API”与“模组是否安全”，把最终启用决策交还给用户。
+与以“自动安全评分、风险等级或黑白名单判决”为核心的扫描工具文档不同，ModSift Docs 围绕 ModSift“只陈述事实、不下结论”的机制展开：文档逐项解释代码定位、覆盖缺口与 SHA-256 指纹核对方式，明确区分“代码引用了某条规则关注的 API”与“模组是否安全”，把最终启用决策交还给用户。
 
 ## Operating Context
 
@@ -37,24 +37,23 @@ ModSift Docs 定位为聚焦双语（`zh-CN` / `en-US`）产品说明、快速�
   - 入口落地页：`src/pages/index.astro`（`zh-CN`）与 `src/pages/en-US/index.astro`（`en-US`）。
   - 核心文档栏目：产品概览（`product-overview`）、快速开始（`quick-start/download-and-install`、`quick-start/first-scan`）、使用指南（`user-guide/scan-workshop-mods`、`understanding-scan-report`、`rule-hit-is-not-a-verdict`、`scan-scope-and-coverage`、`when-to-rescan`、`offline-use`、`privacy`）、常见问题（`faq`）、发布说明（`release-notes`，当前为空占位）以及欢迎博客（`blog/2026-12-05-welcome`）。
 - **已确认的产品覆盖约束**：
-  - ModSift v0.1 仅扫描本机已通过 Steam 创意工坊安装的模组，支持游戏限定为 *Escape from Duckov*（逃离鸭科夫）与 *Deep Space Storehouse*（深空当铺），支持平台限定为 Windows x64 与 Linux x64。
+  - ModSift 仅扫描本机已通过 Steam 创意工坊安装的模组，支持游戏限定为 *Escape from Duckov*（逃离鸭科夫）与 *Probably Stolen*（深空当铺），支持平台限定为 Windows x64 与 Linux x64。
   - 明确不支持 *Binding of Isaac*（以撒的结合）；不覆盖游戏支持清单之外的程序集、本地自制模组、模组市场内容、配置方案与存档文件。
 - **用词与配置约束**：
   - 报告只陈述事实，不给出风险等级或安全结论；结论性字眼仅允许出现在专门解释“规则命中不等于判决”的页面（`user-guide/rule-hit-is-not-a-verdict`），未覆盖清单仅允许出现在 `user-guide/scan-scope-and-coverage`（由 `verify:wording` 门禁检查）。
   - 站点域名仅允许在 `site.config.mjs` 中定义（由 `verify:residue` 门禁检查）。
 - **明确待定事项（尚未拍板，后续工作不得提前编造或越界声称）**：
-  - **正式站点域名**：当前 `site.config.mjs` 使用 `.invalid` 保留占位域名（`https://modsift-docs.placeholder.invalid`）。
-  - **下载渠道**：Windows x64 与 Linux x64 安装包的正式下载位置尚未确定，取决于后续发布渠道。
-  - **反馈渠道**：FAQ 与欢迎博客中的问题反馈渠道尚未确定。
-  - **离线使用与隐私声明**：`user-guide/offline-use`（离线验收尚未完成）与 `user-guide/privacy`（是否没有任何数据离开本机尚未确认）当前不做未验证声明。
-  - **应用细节与译名核对**：*Escape from Duckov* 与 *Deep Space Storehouse* 的官方英文名称、软件内实际 UI 文案（如“Scan all unscanned mods”）、各游戏扫描范围表与实际适配器的一致性，以及系统运行时依赖均待与已发布的 ModSift v0.1 核对确认。
+  - **正式站点域名**：已定为 `modsift.hagicode.com`，只在 `site.config.mjs` 中定义。
+  - **下载与反馈渠道**：已定。下载在发布镜像 `HagiCode-org/ModSift.Release` 的发布页，反馈走它的 GitHub Issues 和 QQ 群 755123281；链接常量在 `site.config.mjs`。
+  - **离线使用与隐私声明**：离线验收只做过 0.1.0 的 Linux x64，Windows x64 尚未验收，`user-guide/offline-use` 只记录已验收的部分；隐私页按应用代码的实际行为书写。
+  - **应用细节与译名核对**：界面文案取自 ModSift 的 `en.json` 与 `zh.json`；英文游戏名用界面里的 Deep Space Pawn Shop，Steam 上的名称是 Probably Stolen。
   - **统计与部署**：Google Analytics 当前处于禁用状态（`verify:analytics-absent` 强制禁止内置任何追踪代码）；自动部署工作流尚未启用。
 
 ## Brand Commitments
 
 - **名称与许可**：产品名称为 **ModSift**，文档站名称为 **ModSift 文档** / **ModSift Docs**；仓库遵循 MIT 协议（`LICENSE`）。
 - **表达基调与透明声明**：客观、克制、事实导向，不夸大覆盖范围，不替用户做出安全或风险判断；站内保留 AI 翻译与 AI 参与的披露文案（`src/i18n/locales/*/common.yml` 中的 `aiDisclosure`）。
-- **站内链接策略**：当前不配置 GitHub 仓库外链、`editLink` 与社交链接（`AGENTS.md`）。
+- **站内链接策略**：不配置 `editLink` 与社交链接；正文只链接到发布镜像的发布页和 Issues 页（`RELEASES_URL`、`ISSUES_URL`）。
 - **品牌视觉占位状态**：`src/assets/logo.svg`、`public/logo.svg`、`public/favicon.svg` 与 `src/styles/starlight-override.css` 目前均为中性占位实现，尚无 `DESIGN.md` 或已拍板的品牌标识与配色方案。
 
 ## Evidence on Hand

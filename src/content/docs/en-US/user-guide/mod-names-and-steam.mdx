@@ -1,0 +1,45 @@
+---
+title: "Steam Folders and Mod Names"
+description: "How ModSift finds Steam and the Workshop mods, how it decides a mod is installed, and where the names in the list come from."
+sidebar:
+  order: 8
+---
+
+ModSift does not accept arbitrary paths. It finds Steam by itself and reads only the Workshop folder `steamapps/workshop/content/<AppID>/<Workshop ID>/`. The supported game AppIDs are `3167020` (Escape from Duckov) and `4348910` (Deep Space Pawn Shop).
+
+## How Steam is found
+
+The Steam root is looked up in this order:
+
+- **Windows registry**: `SteamPath` under `HKCU\Software\Valve\Steam`, then `InstallPath` under `HKLM\SOFTWARE\WOW6432Node\Valve\Steam`, then the defaults `C:\Program Files (x86)\Steam` and `C:\Program Files\Steam`.
+- **Linux defaults**: `~/.local/share/Steam`, `~/.steam/steam`, `~/.steam/root`.
+- **Flatpak**: `~/.var/app/com.valvesoftware.Steam/.local/share/Steam` and `~/.var/app/com.valvesoftware.Steam/data/Steam`.
+
+Once the Steam root is found, ModSift reads every library in `steamapps/libraryfolders.vdf`, including the root's own library. A library whose path does not exist is skipped and the others are searched as usual.
+
+When Steam is not found, the list is empty and says "Steam was not found", with no error pop-up. Start Steam once on this computer, then click "Refresh".
+
+## How a mod counts as installed
+
+The folder must contain files, and `steamapps/workshop/appworkshop_<AppID>.acf` must record the Workshop ID.
+
+- A mod that is only in the ACF and has no files is not shown. A subscribed mod that is not downloaded is not listed either.
+- A folder that has files but no ACF record is still listed, with "Steam has no record of this folder, so its contents may be incomplete".
+- When Steam is there but no mods are downloaded, the list says "No downloaded Workshop mods found".
+
+## Where mod names come from
+
+The name in the list is taken in this order:
+
+1. **The Steam Workshop title**, cached in `workshop-titles.json` in the app data folder.
+2. **The name in the mod files**: for Escape from Duckov, `displayName` in `info.ini`, or `name` if there is none; for Deep Space Pawn Shop, `<Name>` in `manifest.xml`.
+3. **Neither**: `Workshop mod <ID>`.
+
+The top of the detail page says whether the name came from "the Steam Workshop" or "the mod files".
+
+### Name sync
+
+- A sync is tried once at start-up, then again every 10 minutes when needed, and you can click "Sync names" above the list.
+- The sync goes through the running Steam client and is read-only. For each game it caches the 1000 most recently published mods, the 1000 with the most subscribers, and the mods installed on this computer (which may not be in the first two groups, so they are queried by ID).
+- While the game is running ModSift does not open a Steam session, and the list says "The game is running; will try again later." When Steam is not running it says "Cannot reach Steam", and it keeps showing the cached names or the names in the mod files.
+- Scanning does not depend on this sync and still works without a network.

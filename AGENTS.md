@@ -6,7 +6,7 @@ Inherits all behavior from `/AGENTS.md` at the monorepo root. Local rules extend
 
 ## Project Context
 
-This repository is the ModSift documentation site, built with Astro and Starlight. ModSift v0.1 scans the Steam Workshop mods installed on the local machine for Escape from Duckov and Deep Space Storehouse, on Windows x64 and Linux x64. Binding of Isaac is not supported.
+This repository is the ModSift documentation site, built with Astro and Starlight. ModSift scans the Steam Workshop mods installed on the local machine for Escape from Duckov and Deep Space Pawn Shop (Probably Stolen on Steam), on Windows x64 and Linux x64. Binding of Isaac is not supported.
 
 The site was replicated from `repos/SuperDucky.Docs` (see below). Only the infrastructure was carried over; all content is ModSift's own.
 
@@ -110,20 +110,23 @@ Workflow files added, and the Cloudflare side is connected (see the Cloudflare b
 1. ~~Site domain~~: decided, `modsift.hagicode.com` (see above).
 2. Google Analytics: disabled, pending the hagilight shared measurement ID decision.
 3. ~~Deployment method~~: decided and live, gh-pages plus Cloudflare Worker `modsift-docs`.
-4. Download location for the Windows and Linux installers, which depends on the release channel.
-5. Feedback channel (named in the FAQ and the welcome post).
+4. ~~Download location~~: decided, the release mirror `HagiCode-org/ModSift.Release` (`RELEASES_URL` in `site.config.mjs`).
+5. ~~Feedback channel~~: decided, GitHub Issues of the release mirror (`ISSUES_URL`) and QQ group 755123281.
 6. Logo, favicon and brand colours: neutral placeholders in `src/assets/logo.svg`, `public/logo.svg`, `public/favicon.svg` and `src/styles/starlight-override.css`.
 
 ## Items to confirm
 
 Each statement below is kept out of the pages until it is confirmed:
 
-- Offline use (`user-guide/offline-use`): the offline acceptance check of `modsift-v0-1-offline-workshop-scanner` has not run yet, so the page makes no claim.
-- Privacy (`user-guide/privacy`) and the licence agreement (`user-guide/terms`): written 2026-12-06 from SuperDucky's in-app agreements (same sections), with the analytics parts replaced by what the ModSift code does: no telemetry, no network requests of its own (the renderer CSP allows only `'self'`), local reports, a staging copy deleted after each scan, names read through the Steam client. Microsoft Store uses these pages as its privacy policy and terms. Re-check the privacy page whenever the app gains a network call, telemetry or an updater. The contact line points to the Store page's support contact until a feedback channel is decided (pending decision 5). The licence clauses (no modification or distribution) come from SuperDucky and must be reconciled with the AGPL-3.0 code listed in the app's NOTICE before public release.
-- UI labels in the quick start (for example "Scan all unscanned mods") must match the shipped application.
-- The scope tables in `user-guide/scan-scope-and-coverage` are carried over from the SuperDucky scan document. Confirm them against the ModSift v0.1 scanner adapters.
-- The English game names "Deep Space Storehouse" and "Escape from Duckov" follow the change proposal; confirm the official English titles.
-- Whether a runtime is needed on the system: the pages do not say, until the packaging check confirms it.
+- Offline use (`user-guide/offline-use`): only the 0.1.0 Linux x64 acceptance numbers are recorded. Windows x64 has not been accepted, and later scanner and rule-set versions were not re-accepted. Update the page when either is done.
+- Privacy (`user-guide/privacy`) and the licence agreement (`user-guide/terms`): written from SuperDucky's in-app agreements, with the analytics parts replaced by what the ModSift code does: no telemetry, no network requests of its own (the renderer CSP allows only `'self'`), local reports, a staging copy deleted after each scan, names read through the Steam client, and links opened in the system browser only when the user clicks (section 3.2). Microsoft Store uses these pages as its privacy policy and terms. Re-check the privacy page whenever the app gains a network call, telemetry or an updater. ModSift is proprietary; the licence page says so, and the FAQ answers "not open source".
+- Pages mark features that exist only after 0.2.0 with a `:::note[...]` aside (interface languages, grouped matches, feedback tray, large-batch panel). The docs describe `main` of `repos/ModSift`, not the 0.2.0 release; remove the asides when the next version ships. `repos/ModSift/package.json` says 0.1.0 while the release mirror shows 0.2.0.
+- The interface language is saved on the machine (`modsift.language` in localStorage) and defaults to Simplified Chinese on the first start; this is on `main` after 0.2.0 (FAQ and `interface-language-and-sound` say so).
+- UI labels (for example "Scan mods…", "Which mods to scan?", "Needs attention", "Earlier report outdated") come from `repos/ModSift/src/renderer/i18n/en.json` and `zh.json`. Re-check them against those files when the app changes.
+- English game names: Escape from Duckov, and Deep Space Pawn Shop as ModSift's English interface shows it. The game's Steam name is Probably Stolen (the product overview names both).
+- Release links: content files may not contain hosts, so MDX pages import `RELEASES_URL` and `ISSUES_URL` from `site.config.mjs` and render `<a href={...}>`. `scripts/residue-patterns.mjs` exempts `HagiCode-org/ModSift.Release` (and only that) from the residue gate; keep the exemption that narrow.
+- The scan-scope tables in `user-guide/scan-scope-and-coverage` follow the ModSift scanner adapters (Duckov `info.ini` and `<name>.dll`, Pawn Shop `manifest.xml` `<Assemblies>`). Re-check them when the adapters change.
+- Screenshots: the pages carry none by design. `repos/shutter` captures the ModSift app (29 pages, `targets/modsift/`) if pages ever need images.
 
 ## Repository workflow (NAS sync-main reminder)
 

@@ -1,0 +1,44 @@
+---
+title: "Attention Levels"
+description: "Where the Notice, Caution, Look closely and Obfuscated levels come from, what they say and what they do not."
+sidebar:
+  order: 4
+---
+
+Next to every rule match is an attention level. It answers one question: how closely is this match worth reading? It does not answer whether you should enable the mod.
+
+## Where it comes from
+
+The level is taken straight from the level the built-in rule set gives each rule. ModSift adds no score and no weighting of its own:
+
+| Rule level | Attention level |
+| --- | --- |
+| `notice` | Notice |
+| `warning` | Caution |
+| `critical` | Look closely |
+
+A match with no known rule level shows no attention level. In the list it counts as "Hits, no level" and is never taken for one of the levels.
+
+## Obfuscated
+
+When a rule finds an assembly obfuscated (machine-renamed names, the marker of a known obfuscator, or flattened control flow), ModSift records that assembly as "Obfuscated". It ranks above the other three, because the code cannot be read.
+
+Matches inside an obfuscated assembly are not counted by rule level; the assembly as a whole shows as "Obfuscated". If the mod has no other matches, its status in the list reads "Obfuscated code".
+
+## The highest level of a mod
+
+A mod's highest attention level is the highest among all its matches. It shows beside the status in the list and at the top of the detail page. The ledger bar above the list splits by it, and so does the attention filter.
+
+In the detail page's match table, every match has its own level, and inside a group the higher levels come first.
+
+## The game's own judgement
+
+Deep Space Pawn Shop judges some behaviors itself. If the game refuses a behavior, the match carries "Refused by the game"; if the game will soon stop supporting it, "The game will soon stop supporting this behavior". These labels are shown in a neutral color and state the game's judgement; they are not ModSift's conclusion.
+
+## What it does not say
+
+- A high or low level is not a judgement of the mod. It only says how closely this match is worth reading.
+- It is not a risk score. ModSift has no risk score.
+- The colors are shades of one amber, and there is no green, because ModSift will not tell you that everything is fine.
+
+See [A Rule Match Is Not a Verdict](/en-US/user-guide/rule-hit-is-not-a-verdict/).

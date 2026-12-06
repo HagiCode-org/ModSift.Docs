@@ -1,30 +1,63 @@
 ---
 title: "Understanding the Scan Report"
-description: "The parts of a scan report, what each part states, and what it does not state."
+description: "What the parts of a scan report are, what each one says and what it does not say."
 sidebar:
-  order: 2
+  order: 3
 ---
 
-A scan report has three parts: rule matches, coverage, and the scan outcome. They are shown separately and do not stand in for one another.
+Open a mod's detail page and its report is on the right. The report has three parts: rule matches, coverage, and scan result with fingerprint. They are shown separately and do not stand in for one another.
+
+## The top of the page
+
+The mod's name, its game, its Workshop ID, and where the name came from (the Steam Workshop, or the mod files; see [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/)). When there are rule matches, "Highest attention" appears too. The button on the right reads "Scan", "Retry" or "Rescan".
 
 ## Rule matches
 
-Each rule match includes:
+The "Rule matches" table sorts matches into groups by behavior: File operations, Network connections, Processes and threads, Dynamic code and loading, Native calls, Cryptography, Input capture, Steam, Credential access, System probing and persistence, Obfuscation and anti-analysis, and Other.
 
-- the rule ID;
-- the assembly and method where the match occurs;
-- the IL offset, or the metadata location for a declaration-only match.
+- Groups with the highest attention come first; with equal attention, the group with more matches comes first. Each group title shows how many matches it holds.
+- When matches fall in more than one group, "Jump to group" sits above the table; click one to scroll to it.
+- Every match gives the rule ID, the attention level, the method and assembly, and the IL offset, or for a declarative match the metadata location.
+- A declarative match (a reference to an assembly, a field or a resource) has no method, so the method column shows "-" and there is no C# code.
 
-A rule match states a location in the code. It carries no intent, risk level or conclusion.
+:::note[Groups]
+Grouping by behavior is available in versions after 0.2.0. Earlier versions list the matches in one ungrouped table.
+:::
+
+### Folded matches
+
+When one rule matches the same target several times in one file, the matches are merged into one row with ×N after the rule ID. Hover over it and it says "N matches of this kind in this file. The first one is shown."
+
+### Async methods and iterators
+
+After compilation, the code of an async method or an iterator lives in a type the compiler generates. The match still shows the method name the author wrote; hover over the method and the tooltip also names the generated type and method that actually hold the code.
+
+### Viewing the C# code
+
+Click the button at the right end of the row and ModSift decompiles that method to C# with ILSpy and shows it below the row. When it cannot show the code, it gives the reason:
+
+- the mod's files changed after the scan, so it must be scanned again;
+- the mod has too many or too large files to confirm that nothing was changed, so no code is shown;
+- the files changed while they were being read; you can try again;
+- the scanner was updated, so it must scan again;
+- this match has no code to show.
+
+The C# is reconstructed from the compiled program and may differ from the author's source.
+
+A rule match states only a location in the code. It carries no intent and no conclusion.
 
 ## Coverage
 
-Coverage states how many assemblies were analyzed. If an assembly was not analyzed, the report names it and gives the reason. Matches in the analyzed parts still stand, but they say nothing about the parts that were not analyzed.
+"Coverage" says how many assemblies were analyzed and the status: complete, partial or not analyzed. "Coverage gaps" on the right lists each part that was not analyzed and why, in plain words, for example "This is a native program (not .NET). Its contents cannot be checked here."
 
-When no assembly can be analyzed, the mod shows "needs attention", not "no matches".
+Matches in the analyzed parts remain valid, but they say nothing about the parts that were not analyzed. When no assembly could be analyzed, the mod shows "Needs attention", not "No matches".
 
-## Outcome and fingerprint
+### Public libraries it refers to
 
-The outcome states whether the scan finished. The report also carries the SHA-256 fingerprint of the snapshot that was analyzed. When the files change, the fingerprint changes too, and the old report is marked outdated until you scan again.
+When a mod refers to a well-known public library (such as 0Harmony) and does not ship it, "Coverage gaps" says "Refers to …, a well-known public library that the mod does not ship. The mod's own calls into it were checked; the library itself was not." This is not a coverage gap and does not turn the coverage into "partial".
 
-The report contains no risk level and draws no conclusion about a mod.
+## Scan result and fingerprint
+
+The scan result says whether this scan finished. The report also carries the SHA-256 fingerprint of the analyzed snapshot and the scanner and rule-set versions that produced it. When the files change, the fingerprint changes with them and the old report is marked outdated and needs a new scan; see [When to Scan Again](/en-US/user-guide/when-to-rescan/).
+
+A report gives no risk score and draws no conclusion about the mod.

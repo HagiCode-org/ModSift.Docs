@@ -1,26 +1,56 @@
 ---
 title: "FAQ"
-description: "Common questions about ModSift: supported games, why a report says \"needs attention\", and what a rule match means."
+description: "Common questions about ModSift: supported games and platforms, whether it needs a network, why a report says \"needs attention\" or \"outdated\", what a rule match means, and where to give feedback."
 sidebar:
   order: 1
 ---
 
+import { RELEASES_URL, ISSUES_URL } from "../../../../../site.config.mjs"
+
 ## Which games and platforms does ModSift support?
 
-Escape from Duckov and Deep Space Storehouse, on Windows x64 and Linux x64. Binding of Isaac is not supported.
+Escape from Duckov and Deep Space Pawn Shop, on Windows x64 and Linux x64. The Binding of Isaac is not supported. Offline scanning has so far been accepted only on Linux x64; see [Offline Use](/en-US/user-guide/offline-use/).
 
-## Why does a report say "needs attention"?
+## Where do I download it?
 
-A scan failed, the report did not pass validation, or no part of the mod could be analyzed. This does not mean there are no matches. Check the scan details or scan again.
+On the <a href={RELEASES_URL}>releases page</a>; see [Download and Install](/en-US/quick-start/download-and-install/).
+
+## Does scanning need a network?
+
+No. Scanning runs on your computer with the scanner packaged in the app, and it needs no separate .NET install. A network appears in one optional place: syncing mod names through the Steam client; see [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/).
+
+## Why is the list empty, or why is my mod missing?
+
+ModSift lists only the Workshop mods Steam has downloaded to this computer. Subscribed mods that are not downloaded are not listed. When the list says "Steam was not found", start Steam once on this computer and click "Refresh". See [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/).
+
+## Why does a report say "Needs attention"?
+
+A mod shows "Needs attention" when a scan failed or was cancelled, or when no assembly could be analyzed. It does not mean there are no matches. Open the detail page for the reason, then click "Retry".
+
+## Why does a report say "Earlier report outdated"?
+
+The mod files or the scanner changed after the report was made, so the old report no longer describes the current files. The mod counts as not scanned; scan it again. See [When to Scan Again](/en-US/user-guide/when-to-rescan/).
 
 ## Does a rule match mean the mod has a problem?
 
-No. A rule match only means the code references an API. See [A rule match is not a verdict](/en-US/user-guide/rule-hit-is-not-a-verdict/).
+No. A rule match only means the code refers to an API; see [A Rule Match Is Not a Verdict](/en-US/user-guide/rule-hit-is-not-a-verdict/).
 
-## Why did a report become "outdated"?
+## Is "attention" a risk score?
 
-The mod's files changed, so the old report no longer describes the current files. Scan again.
+No. It comes from the rule's own level and says how closely a match is worth reading; see [Attention levels](/en-US/user-guide/attention-levels/).
+
+## Does "No matches" mean the mod is fine?
+
+No. It describes only the analyzed code and the rules built in today. It says nothing about the parts in the coverage gaps that were not analyzed; see [Scan Scope and Coverage Gaps](/en-US/user-guide/scan-scope-and-coverage/).
+
+## Why does the interface start in Chinese?
+
+On the first start, before you have chosen a language, ModSift uses Simplified Chinese. Switch with the language button at the top right; your choice is saved on this computer and used at the next start. See [Interface language and sound](/en-US/user-guide/interface-language-and-sound/).
+
+## Is ModSift open source?
+
+No. ModSift is proprietary software and all rights are reserved. You may download and run the officially released versions; see the [End User License Agreement](/en-US/user-guide/terms/).
 
 ## Where do I report a problem?
 
-The feedback channel is not yet decided. Until it is, report problems through the channel you used to get the installer.
+Open an issue on <a href={ISSUES_URL}>GitHub Issues</a>, or join QQ group 755123281. What to include is in [Feedback and Community](/en-US/user-guide/get-help/).

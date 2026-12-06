@@ -1,12 +1,25 @@
 ---
 title: "Offline Use"
-description: "This page records only offline behaviour that has been confirmed by acceptance."
+description: "ModSift scans without a network; this page records the offline behaviour that has been accepted and what has not been accepted yet."
 sidebar:
-  order: 6
+  order: 10
 ---
 
-This page records only offline behaviour that has been confirmed by acceptance.
+ModSift scans on your own computer with the scanner and runtime packaged in the app. It needs no network and no separate .NET install. The interface loads only resources packaged with the app.
 
-Until offline acceptance is complete, this page makes no promise about offline use. Once acceptance passes, the confirmed statements are added here.
+The one use of the Steam client is syncing mod names. It is optional and does not affect scanning; see [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/).
 
-Statements still awaiting confirmation are listed in the repository's `AGENTS.md`, and they are added to this page only after confirmation.
+## What has been accepted
+
+This is the offline acceptance run on the packaged 0.1.0 Linux x64 app: it ran in a network namespace with no route out, the environment variables cleared, no `dotnet` on `PATH`, and real Escape from Duckov Workshop mods as the input.
+
+- Escape from Duckov mods installed: 630.
+- Scans completed: 628, of which 541 had rule matches and 87 had none.
+- Coverage "partial": 627, because the game's own assemblies are not in the mods' folders; "not analyzed": 1.
+- Not completed: 2. Their root folders have no `info.ini`, and the scan reported that the layout was not recognised.
+- With no `dotnet` and no network, the scans still completed and standard error stayed empty.
+
+## What has not been accepted
+
+- Windows x64 has not had the same offline acceptance. The Windows installers can be downloaded and used, but this page makes no promise about offline behaviour on Windows.
+- The record above is for 0.1.0. Later versions upgraded the scanner and the rule set, so the numbers would differ, and the full acceptance has not been repeated.

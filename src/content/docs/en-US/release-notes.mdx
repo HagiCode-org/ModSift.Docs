@@ -1,8 +1,42 @@
 ---
 title: "Release Notes"
-description: "Release history for ModSift."
+description: "What changed in each ModSift version, and the changes that are done but not yet released."
 sidebar:
   order: 5
 ---
 
-There are no release notes yet. After the first release, this page lists changes by version.
+import { RELEASES_URL } from "../../../../site.config.mjs"
+
+The installers and the full notes of each version are on the <a href={RELEASES_URL}>releases page</a>.
+
+## Changes not yet released
+
+These changes are done and will appear in versions after 0.2.0:
+
+- **Ten interface languages**: 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Français, Español, Português (Brasil), Русский, and your choice is saved on this computer; see [Interface language and sound](/en-US/user-guide/interface-language-and-sound/).
+- **Rule matches grouped by behavior**: file operations, network connections, processes and threads and so on, with "Jump to group"; see [Understanding the Scan Report](/en-US/user-guide/understanding-scan-report/).
+- **Feedback tray**: QQ group and GitHub Issues entries at the bottom of the window, with environment info that contains no paths to copy; see [Feedback and Community](/en-US/user-guide/get-help/).
+- **Large-batch scan panel**: a batch of more than 15 mods shows a full-width progress panel; see [Scan My Workshop Mods](/en-US/user-guide/scan-workshop-mods/).
+
+## 0.2.0
+
+6 December 2026.
+
+- **Scan scope**: choose the scope before a batch scan (unscanned, scanned or all mods); a batch scans in parallel and shows progress; see [Scan My Workshop Mods](/en-US/user-guide/scan-workshop-mods/).
+- **Search and filters**: narrow the list by name, game, status and attention level; see [Find and Filter Mods](/en-US/user-guide/find-and-filter-mods/).
+- **Attention**: each match carries Notice, Caution or Look closely, and an obfuscated assembly is recorded separately as "Obfuscated"; see [Attention levels](/en-US/user-guide/attention-levels/).
+- **Folded matches and known libraries**: repeated matches at one place show as ×N; public libraries a mod refers to are listed separately and no longer count as coverage gaps; see [Understanding the Scan Report](/en-US/user-guide/understanding-scan-report/).
+- **Async methods and iterators**: a match still shows the method name the author wrote, and the tooltip names the generated type and method.
+- **Coverage notes in plain words**, and renamed programs are recognised by their content; see [Scan Scope and Coverage Gaps](/en-US/user-guide/scan-scope-and-coverage/).
+- **Stricter outdated-report check**: reports are checked against the recorded file hashes, and a change of scanner or rule set also makes a report outdated; see [When to Scan Again](/en-US/user-guide/when-to-rescan/).
+- Updated the packaged scanner and host.
+
+## 0.1.0
+
+6 December 2026, the first version.
+
+- Reads the Workshop mods of Escape from Duckov and Deep Space Pawn Shop and scans them on your own computer.
+- Scans offline with the packaged scanner and runtime; no network needed.
+- For each rule match shows the API, the assembly, the method and the code location, and says whether coverage is partial.
+- English and Chinese interface.
+- Installers for Windows x64 and Linux x64.

@@ -1,0 +1,45 @@
+---
+title: "Steam 目录与模组名称"
+description: "ModSift 怎样找到 Steam 和创意工坊模组，怎样判断模组已安装，以及列表里的名称从哪里来。"
+sidebar:
+  order: 8
+---
+
+ModSift 不接受任意路径。它自己找 Steam，只读取创意工坊目录 `steamapps/workshop/content/<AppID>/<创意工坊 ID>/`，支持的游戏 AppID 是 `3167020`（逃离鸭科夫）和 `4348910`（深空当铺）。
+
+## 怎样找到 Steam
+
+Steam 根目录按以下顺序查找：
+
+- **Windows 注册表**：`HKCU\Software\Valve\Steam` 的 `SteamPath`，其次 `HKLM\SOFTWARE\WOW6432Node\Valve\Steam` 的 `InstallPath`，再试默认的 `C:\Program Files (x86)\Steam` 和 `C:\Program Files\Steam`。
+- **Linux 默认位置**：`~/.local/share/Steam`、`~/.steam/steam`、`~/.steam/root`。
+- **Flatpak**：`~/.var/app/com.valvesoftware.Steam/.local/share/Steam` 和 `~/.var/app/com.valvesoftware.Steam/data/Steam`。
+
+找到 Steam 根目录后，ModSift 读取 `steamapps/libraryfolders.vdf` 里的每一个库，包括根目录自己的库。路径不存在的库会被跳过，其他库照常查找。
+
+找不到 Steam 时，列表为空并显示“未找到 Steam”，不弹出错误。在这台电脑上启动一次 Steam，然后点“刷新”。
+
+## 怎样判断模组已安装
+
+文件夹里有文件，并且 `steamapps/workshop/appworkshop_<AppID>.acf` 记录了这个创意工坊 ID，才算已安装。
+
+- 只在 ACF 里有记录、但没有文件的模组不会显示。已订阅但没有下载的模组同样不会列出。
+- 有文件、但 ACF 没有记录的文件夹，仍会列出，并写着“Steam 的记录中没有这个文件夹，内容可能不完整”。
+- Steam 在，但没有任何已下载的模组时，列表显示“没有找到已下载的创意工坊模组”。
+
+## 模组名称从哪里来
+
+列表里的名称按以下顺序取得：
+
+1. **Steam 创意工坊标题**：缓存在应用数据目录的 `workshop-titles.json`。
+2. **模组文件里的名称**：逃离鸭科夫读 `info.ini` 的 `displayName`，没有则读 `name`；深空当铺读 `manifest.xml` 的 `<Name>`。
+3. **都没有**：显示`创意工坊模组 <ID>`。
+
+详情页顶部会写明名称来自“Steam 创意工坊”还是“模组文件”。
+
+### 名称同步
+
+- 启动时尝试同步一次，之后每 10 分钟在需要时再试，也可以点列表上方的“同步名称”。
+- 同步通过正在运行的 Steam 客户端进行，只读取。每个游戏缓存最新发布的 1000 个、订阅数最多的 1000 个，以及本机已安装的模组（它们可能不在前两组里，所以按 ID 单独查询）。
+- 游戏正在运行时不打开 Steam 会话，列表写着“游戏正在运行，稍后再试”。Steam 没有运行时，写着“无法连接 Steam”，同时继续显示缓存或模组文件里的名称。
+- 扫描不依赖这个同步，没有网络时仍可扫描。

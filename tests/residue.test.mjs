@@ -41,6 +41,18 @@ test("a hard-coded host outside site.config.mjs is detected", () => {
   }
 })
 
+test("the release mirror is the one repository of the parent brand a file may name", () => {
+  const org = "Hagi" + "Code-org"
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "modsift-mirror-"))
+  try {
+    fs.writeFileSync(path.join(tmp, "page.mdx"), `mirror ${org}/ModSift.Release/releases\nother ${org}/ModSift\nother ${org}/ModSift.Docs\n`, "utf8")
+    const lines = [...new Set(scanResidue(tmp, ["page.mdx"]).map((hit) => hit.line))]
+    assert.deepEqual(lines, [2, 3])
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
 test("every residue rule has a name", () => {
   for (const pattern of RESIDUE_PATTERNS) assert.ok(pattern.name.length > 0)
 })

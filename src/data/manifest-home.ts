@@ -132,7 +132,7 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
           {
             id: "match-2",
             code: "MS-FS-003",
-            subject: "StorehouseSync.dll · CacheWriter.Flush",
+            subject: "PawnSync.dll · CacheWriter.Flush",
             detail: "IL_0048",
             statusKind: "match",
             statusLabel: "代码引用",
@@ -233,7 +233,7 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
     tracePrefix: "字段解读",
     scopeSection: {
       heading: "支持的游戏范围与程序集入口",
-      intro: "ModSift v0.1 仅扫描下列两款游戏在本机已安装的 Steam 创意工坊模组，不夸大覆盖边界。",
+      intro: "ModSift 仅扫描下列两款游戏在本机已安装的 Steam 创意工坊模组，不夸大覆盖边界。",
       columns: ["支持游戏", "读取入口与扫描程序集", "附加事实说明"],
       games: [
         {
@@ -242,13 +242,13 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
           notes: "Windows x64 / Linux x64 已安装创意工坊模组",
         },
         {
-          name: "深空当铺（Deep Space Storehouse）",
+          name: "深空当铺（Probably Stolen）",
           entry: "manifest.xml 的 <Assemblies> 所列 DLL",
           notes: "同步读取 <Capabilities>，标明命中映射能力是否已声明",
         },
       ],
       unsupportedLabel: "明确不支持",
-      unsupportedValue: "以撒的结合（Binding of Isaac）不在 ModSift v0.1 支持范围内。",
+      unsupportedValue: "以撒的结合（Binding of Isaac）不在 ModSift 支持范围内。",
     },
     workflowSection: {
       heading: "从安装到看懂报告的三步路径",
@@ -278,23 +278,23 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
       ],
     },
     boundariesSection: {
-      heading: "尚待确认的产品说明范围",
-      intro: "以下信息在 ModSift v0.1 最终确认前保持留白，文档不提前作未验证承诺：",
+      heading: "下载、反馈与验证状态",
+      intro: "下面是已经确定的渠道，以及还没有验证完的部分：",
       items: [
         {
           label: "下载渠道",
-          status: "待确定",
-          detail: "Windows x64 与 Linux x64 安装包正式发布位置尚待确立。",
+          status: "已确定",
+          detail: "Windows x64 与 Linux x64 安装包在发布页，见“下载与安装”。",
         },
         {
           label: "反馈入口",
-          status: "待确定",
-          detail: "统一问题反馈渠道确定前，请通过获取安装包的渠道提交问题。",
+          status: "已确定",
+          detail: "GitHub Issues 和 QQ 群 755123281，见“反馈与社区”。",
         },
         {
-          label: "离线与隐私声明",
-          status: "待验收",
-          detail: "离线使用验收与数据出机核查尚在进行中，相关指南页暂不作绝对声明。",
+          label: "离线使用",
+          status: "仅 Linux 已验收",
+          detail: "离线扫描已在 Linux x64 上验收，Windows x64 尚未完成同样的验收。",
         },
       ],
     },
@@ -327,7 +327,7 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
     primaryCta: { label: "Run Your First Scan", path: "en-US/quick-start/first-scan/" },
     secondaryCta: { label: "Read Product Overview", path: "en-US/product-overview/" },
     specRows: [
-      { term: "Games", value: "Escape from Duckov · Deep Space Storehouse" },
+      { term: "Games", value: "Escape from Duckov · Deep Space Pawn Shop" },
       { term: "Platforms", value: "Windows x64 · Linux x64" },
       { term: "Report Policy", value: "Facts only, no verdicts" },
     ],
@@ -356,7 +356,7 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
           {
             id: "match-2",
             code: "MS-FS-003",
-            subject: "StorehouseSync.dll · CacheWriter.Flush",
+            subject: "PawnSync.dll · CacheWriter.Flush",
             detail: "IL_0048",
             statusKind: "match",
             statusLabel: "API Ref",
@@ -373,7 +373,7 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
             statusKind: "match",
             statusLabel: "Declared",
             traceExplanation:
-              "Declaration-only matches cite the metadata location. For Deep Space Storehouse, mapped hits also note whether the capability is declared.",
+              "Declaration-only matches cite the metadata location. For Deep Space Pawn Shop, mapped hits also note whether the capability is declared.",
             guidePath: "en-US/user-guide/scan-scope-and-coverage/",
             guideLabel: "Read: Scan scope and coverage",
           },
@@ -457,7 +457,7 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
     tracePrefix: "Field note",
     scopeSection: {
       heading: "Supported Games and Assembly Entry Points",
-      intro: "ModSift v0.1 scans installed Steam Workshop mods only for the two games listed below.",
+      intro: "ModSift scans installed Steam Workshop mods only for the two games listed below.",
       columns: ["Supported Game", "Entry Point & Assemblies", "Additional Scope Fact"],
       games: [
         {
@@ -466,13 +466,13 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
           notes: "Installed Steam Workshop mods on Windows x64 / Linux x64",
         },
         {
-          name: "Deep Space Storehouse",
+          name: "Deep Space Pawn Shop",
           entry: "DLLs listed in <Assemblies> inside manifest.xml",
           notes: "Reads <Capabilities> to show whether mapped hits are declared",
         },
       ],
       unsupportedLabel: "Not supported",
-      unsupportedValue: "Binding of Isaac is not supported in ModSift v0.1.",
+      unsupportedValue: "Binding of Isaac is not supported in ModSift.",
     },
     workflowSection: {
       heading: "Three Steps from Install to Reading a Report",
@@ -488,7 +488,7 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
         {
           step: "2",
           title: "Run your first scan",
-          detail: "Choose Escape from Duckov or Deep Space Storehouse, pick an installed mod, and scan (cancellable anytime).",
+          detail: "Choose Escape from Duckov or Deep Space Pawn Shop, pick an installed mod, and scan (cancellable anytime).",
           linkLabel: "Your first scan",
           path: "en-US/quick-start/first-scan/",
         },
@@ -502,23 +502,23 @@ export const MANIFEST_HOME_CONTENT: Record<HomeLocale, ManifestHomeContent> = {
       ],
     },
     boundariesSection: {
-      heading: "Pending Scope & Unconfirmed Claims",
-      intro: "The items below remain intentionally open until verified against the ModSift v0.1 release:",
+      heading: "Download, Feedback and Verification Status",
+      intro: "These are the channels that are settled, and what has not been verified yet:",
       items: [
         {
           label: "Download location",
-          status: "Pending",
-          detail: "Official Windows x64 and Linux x64 installer locations depend on the finalized release channel.",
+          status: "Settled",
+          detail: "The Windows x64 and Linux x64 installers are on the releases page; see Download and Install.",
         },
         {
           label: "Feedback channel",
-          status: "Pending",
-          detail: "Until a dedicated channel is finalized, use the same channel where you obtained the package.",
+          status: "Settled",
+          detail: "GitHub Issues and QQ group 755123281; see Feedback and Community.",
         },
         {
-          label: "Offline & privacy claims",
-          status: "Pending check",
-          detail: "Offline acceptance and zero-egress verification are still open; those guide pages make no unverified claims.",
+          label: "Offline use",
+          status: "Linux only",
+          detail: "Offline scanning has been accepted on Linux x64; Windows x64 has not had the same acceptance.",
         },
       ],
     },

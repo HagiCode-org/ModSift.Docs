@@ -1,0 +1,50 @@
+---
+title: "Find and Filter Mods"
+description: "Narrow the mod list with search, game, status and attention level, and how the list is ordered."
+sidebar:
+  order: 2
+---
+
+When you have many mods, narrow the list above it. Conditions of different kinds combine with "and"; inside one kind, the values you choose combine with "or".
+
+## Search
+
+Type part of a name or a Workshop ID into "Search mods". With several words, separate them with spaces; every word has to appear in the name or the ID. Press Esc to clear the search.
+
+## Game
+
+The "All games", "Escape from Duckov" and "Deep Space Pawn Shop" buttons, each with the number of mods of that game.
+
+## Status
+
+Status buttons can be combined:
+
+| Status | Meaning |
+| --- | --- |
+| Not scanned | No usable report, including mods whose report is outdated |
+| Has rule matches | A completed scan with at least one rule match, or an obfuscated assembly |
+| No matches | A completed scan whose analyzed code has no rule match |
+| Needs attention | The scan failed or was cancelled, or no assembly could be analyzed |
+
+"No matches" describes only the analyzed code. It does not mean the whole mod is fine; see [Scan Scope and Coverage Gaps](/en-US/user-guide/scan-scope-and-coverage/).
+
+## Attention
+
+The attention buttons apply only to mods with rule matches: choosing a level keeps the mods whose highest level is exactly that one. The levels are in [Attention levels](/en-US/user-guide/attention-levels/). "Hits, no level" is for mods whose matches have no known level.
+
+## The result of filtering
+
+- "Showing N of M" tells you how many are shown now.
+- The number beside each button is how many mods you would get by choosing it. A button with 0 cannot be clicked.
+- "Clear filters" removes every condition at once.
+- When no mod matches, the list says "No mods match these filters".
+
+## Order and the ledger bar
+
+The list puts what needs a look first: mods with rule matches, higher attention and more matches first; then mods that need attention, then unscanned ones, and last the ones with no matches. Mods that tie keep the order in which they were discovered.
+
+The ledger bar above the list reads "Scanned N of M", splits the mods with matches by highest attention level, and gives the unscanned ones a segment of their own.
+
+## Filters and batch scans
+
+When the list is narrowed, "Scan mods…" can scan just the current list. See [Scan My Workshop Mods](/en-US/user-guide/scan-workshop-mods/).

@@ -1,27 +1,41 @@
 ---
 title: "下载与安装"
-description: "在 Windows x64 或 Linux x64 上下载并安装 ModSift。"
+description: "从发布页下载适合你系统的 ModSift，并在 Windows x64 或 Linux x64 上安装或直接运行。"
 sidebar:
   order: 1
 ---
 
-ModSift 为 Windows x64 和 Linux x64 各提供一个安装包。
+import { RELEASES_URL } from "../../../../site.config.mjs"
+
+ModSift 为 Windows x64 和 Linux x64 提供安装包。每个版本的全部文件都发布在<a href={RELEASES_URL}>发布页</a>。
 
 ## 选择安装包
 
-| 系统 | 安装包 |
-| --- | --- |
-| Windows x64 | Windows 安装程序 |
-| Linux x64 | Linux 安装包 |
+以下以 `<版本>` 代表版本号，文件名中的版本号与发布页的版本一致。
+
+| 系统 | 文件 | 怎么用 |
+| --- | --- | --- |
+| Windows x64 | `ModSift.Setup.<版本>.exe` | 安装程序，按提示安装 |
+| Windows x64 | `ModSift.<版本>.exe` | 便携版，下载后直接运行 |
+| Windows x64 | `ModSift-win32-x64-<版本>.zip` | 压缩包，解压后运行 |
+| Linux x64 | `ModSift-<版本>-x64.AppImage` | 赋予可执行权限后直接运行 |
+| Linux x64 | `ModSift-<版本>-linux-x64.tar.gz` | 压缩包，解压后运行 |
+| Linux x64 | `ModSift-linux-x64-<版本>.zip` | 压缩包，解压后运行 |
+
+发布页里还有一个以 `-unsigned.msix` 结尾的文件。它是提交给 Microsoft Store 的包，由 Store 签名，不是给你直接安装用的，下载安装程序或压缩包即可。
 
 如果你的系统不是 Windows x64 或 Linux x64，ModSift 暂不支持。
 
-## 下载地址
-
-下载地址尚待发布渠道确定，在确定前本页不提供具体链接。请以最终发布页面为准。
-
 ## 安装步骤
 
-1. 下载与你的系统对应的安装包。
-2. Windows：运行安装程序，按提示完成安装。Linux：按安装包说明完成安装。
+1. 在发布页选择最新版本，下载与你的系统对应的文件。
+2. Windows：运行安装程序，或直接运行便携版 `.exe`。Linux：运行 AppImage，或解压压缩包后启动其中的 ModSift。
 3. 首次启动后，继续阅读[第一次扫描](/quick-start/first-scan/)。
+
+## 需要先安装什么
+
+ModSift 自带扫描器和运行时，使用前不需要另外安装 .NET。它需要的是已经通过 Steam 创意工坊下载了模组的游戏环境：ModSift 在本机查找 Steam，并只读取创意工坊目录，见[Steam 目录与模组名称](/user-guide/mod-names-and-steam/)。
+
+:::note[验证状态]
+离线扫描已在 Linux x64 上验收，Windows x64 尚未完成同样的验收，见[离线使用](/user-guide/offline-use/)。
+:::

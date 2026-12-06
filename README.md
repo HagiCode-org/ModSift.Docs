@@ -1,6 +1,6 @@
 # ModSift Docs
 
-The documentation site for ModSift, a tool that scans the Steam Workshop mods installed on your computer and produces a scan report you can check yourself. It covers Escape from Duckov and Deep Space Storehouse on Windows x64 and Linux x64.
+The documentation site for ModSift, a tool that scans the Steam Workshop mods installed on your computer and produces a scan report you can check yourself. It covers Escape from Duckov and Deep Space Pawn Shop on Windows x64 and Linux x64.
 
 The site is built with Astro and Starlight. Chinese (zh-CN) is the root locale and English (en-US) is under `/en-US/`.
 

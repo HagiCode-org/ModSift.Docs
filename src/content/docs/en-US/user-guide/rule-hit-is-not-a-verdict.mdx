@@ -1,16 +1,20 @@
 ---
 title: "A Rule Match Is Not a Verdict"
-description: "Why one rule match does not show that a mod is malicious or unsafe, and how to use the information."
+description: "Why a rule match cannot tell you that a mod is malicious or unsafe, and how to use the information."
 sidebar:
-  order: 3
+  order: 5
 ---
 
-A rule match is not a verdict that a mod is malicious. ModSift reports that the analyzed code references an API that a rule watches, and where that reference is. It does not decide what the code does or why it exists, and it does not decide whether the mod is malicious or unsafe.
+A rule match does not mean a mod is malicious. What ModSift reports is that the analyzed code refers to an API a rule watches, and where that reference is. It does not judge what the code does or why it is there, and it does not judge whether the mod is malicious or unsafe.
 
-Many ordinary mods reference the same APIs, for example to read or write files, use the network, or call system features. So when you see a rule match:
+Many ordinary mods refer to these APIs too, for example to read and write files, reach the network or call system functions. So when you see a rule match:
 
-1. Open the method the match points to and see what it does;
-2. Judge it against the mod's purpose, its author and how you use it;
-3. Whether to enable the mod is your decision.
+1. open the method the match points to and see what it does;
+2. weigh it against the mod's purpose, its author and how you use it;
+3. whether to enable the mod is your decision.
 
-ModSift does not turn a rule match into a risk level, and does not label a mod as safe or unsafe.
+The same reminder sits at the bottom of the ModSift window all the time: a rule match does not mean the mod is malicious; it only shows where a watched API is called in the mod's code.
+
+## Attention is not a verdict
+
+The [attention level](/en-US/user-guide/attention-levels/) beside each match comes from the rule's own level and says how closely the match is worth reading. ModSift never combines matches into a risk score and never says "safe" or "unsafe". "No matches" likewise describes only the analyzed code; see [Scan Scope and Coverage Gaps](/en-US/user-guide/scan-scope-and-coverage/).

@@ -1,39 +1,51 @@
 ---
 title: "Scan Scope and Coverage Gaps"
-description: "Which files each game's scan reads, what ModSift does not cover, and how coverage gaps appear."
+description: "Which files are scanned for each game, what ModSift does not cover, and how coverage gaps are shown."
 sidebar:
-  order: 4
+  order: 6
 ---
 
-This page states which files ModSift scans and what it does not cover. The coverage in a report follows the rules described here.
+This page says which files ModSift scans and what it does not cover. The coverage in a report matches what is described here.
 
-## Scan scope by game
+## What is scanned for each game
 
-| Game | What is scanned |
+| Game | Scan scope |
 | --- | --- |
-| Escape from Duckov | The root-folder `<name>.dll`, where `<name>` is the `name` in the root `info.ini` |
-| Deep Space Storehouse | The DLLs listed under `<Assemblies>` in `manifest.xml` |
+| Escape from Duckov | The root `<name>.dll` named by `name` in the root `info.ini` |
+| Deep Space Pawn Shop | The DLLs listed under `<Assemblies>` in `manifest.xml` |
 
-For Deep Space Storehouse, ModSift also reads `<Capabilities>` in the same manifest, and for a match with a confirmed mapping it shows whether the matching capability is declared.
+For Deep Space Pawn Shop, ModSift also reads `<Capabilities>` from the same manifest and, for matches with a confirmed mapping, shows whether the matching capability was declared.
 
 ## Coverage gaps
 
-The following cases are written into the report as gaps, with a reason:
+These cases are written into the report as gaps, with the reason in plain words:
 
-- a DLL listed in the manifest is missing;
-- a prerequisite is outside the scan scope;
-- a reference cannot be resolved;
-- a native binary is not covered;
-- a capability declaration is not available.
+| Case | What the report says |
+| --- | --- |
+| A DLL listed in the manifest is missing, or a file cannot be read, is too large or is rejected | The assembly is marked missing, corrupt, too large or rejected, with the reason |
+| It refers to a library that cannot be found | Usually from the game or another mod; it does not affect the checks that finished |
+| Several assemblies share a name | It is unclear which one is meant |
+| A native program (not .NET) | Its contents cannot be checked here |
+| A renamed assembly or native program | The file was renamed but its content is a .NET assembly or a native program; not checked or cannot be checked |
+| The code looks obfuscated | It may do more than the checks could see |
+| Some methods cannot be read, or are implemented in native code | Those methods were not checked |
+| Too many matches | Only some are shown |
+| The mod has too many files, or files that cannot be read | Only the first part was checked, or it is unknown whether some files are renamed programs |
+| It could not be decided which assemblies to check | Nothing was analyzed |
+| Capability declarations are unavailable | The matches cannot be compared with the declarations |
 
-When gaps exist, rule matches in the analyzed assemblies still stand.
+When there are gaps, rule matches in the analyzed assemblies remain valid.
+
+Two kinds of file are described as what they are, not treated as "hidden code": backup copies of a mod's own library (extensions such as `.bak` or `.pending`, which the game does not normally load) are reported as backup copies, and Python extensions (`.pyd`) are reported as native programs.
+
+When a mod refers to a well-known public library (such as 0Harmony) and does not ship it, the report lists that library and says the mod's own calls into it were checked and the library itself was not. This is not a coverage gap.
 
 ## What is not covered
 
-ModSift does not scan the following, and makes no judgement about them:
+ModSift does not scan the following and makes no judgement about them:
 
-- local mods made outside the Workshop, content from the mod marketplace, configuration profiles and save files;
-- assemblies outside the scope above;
-- Binding of Isaac.
+- locally made mods, content from mod markets, configuration presets and save files;
+- assemblies outside the scope in the table above;
+- The Binding of Isaac.
 
-If a report says "no built-in rule matches in the analyzed code", it describes only the analyzed code and the current built-in rules. It does not mean the whole mod has no issues.
+When a report says there are no built-in rule matches in the analyzed code, that describes only the analyzed code and the rules built in today. It does not mean the whole mod is free of problems.

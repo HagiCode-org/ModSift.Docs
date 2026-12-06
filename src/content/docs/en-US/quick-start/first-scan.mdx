@@ -1,23 +1,35 @@
 ---
 title: "Your First Scan"
-description: "Choose an installed Workshop mod, run a scan, and read the first part of the report."
+description: "Start ModSift, scan one mod or all of them, and read the first screen of a report."
 sidebar:
   order: 2
 ---
 
-This page walks you through your first scan. Before you start, make sure the mod is already installed on this computer from the Steam Workshop.
+This page walks you through your first scan. Before you start, make sure the game's Workshop mods have been downloaded to this computer through Steam.
 
-1. Start ModSift and choose a game: Escape from Duckov or Deep Space Storehouse.
-2. Select an installed Workshop mod in the list.
-3. Start the scan and wait for it to finish. You can cancel while it runs.
-4. Open the mod's report. Read the coverage first, then the rule matches.
+## Scan one mod
 
-## What to look at first
+1. Start ModSift. The "My Workshop Mods" list shows the mods downloaded on this computer. Both games share one list; use the game buttons above it to switch.
+2. Click "Scan" on the mod's row. While it runs, the row reads "Scanning...".
+3. When it finishes, click the mod's name to open its detail page. The report is on the right.
 
-- **Coverage**: check which assemblies were analyzed. If something was not analyzed, the report names it and gives the reason.
-- **Rule matches**: each one gives a rule ID and a code location. A match only means the code references an API.
-- **Snapshot fingerprint**: compare it when you need to confirm which copy of the files the report describes.
+## Scan a batch
 
-When a scan fails, the report does not pass validation, or no part of the mod could be analyzed, the mod shows "needs attention", not "no matches".
+Click "Scan mods…" above the list. In the "Which mods to scan?" dialog choose what to scan, then click "Scan N mods". The first time, "Unscanned mods" is selected, which means all of them. The scopes are explained in [Scan My Workshop Mods](/en-US/user-guide/scan-workshop-mods/).
 
-See [Scan my Workshop mods](/en-US/user-guide/scan-workshop-mods/) and [Understanding the scan report](/en-US/user-guide/understanding-scan-report/) for more.
+## What to read first in a report
+
+1. **Highest attention**: at the top of the detail page. It is the highest level among the mod's matches. See [Attention levels](/en-US/user-guide/attention-levels/).
+2. **Coverage**: N of M assemblies analyzed. When there are gaps, "Coverage gaps" on the right gives the reasons.
+3. **Rule matches**: grouped by behavior; each one gives the rule ID and the code location. A match only says that the code references an API.
+4. **Snapshot fingerprint**: compare the SHA-256 fingerprint when you need to confirm which files a report belongs to.
+
+To read the code behind a match, click the C# button at the right end of its row; ModSift generates the C# of that method.
+
+## When you do not see "No matches"
+
+- "Needs attention": the scan failed or was cancelled, or no assembly could be analyzed. It does not mean there were no matches. Open the detail page for the reason, then click "Retry".
+- "Earlier report outdated": the mod's files or the scanner changed after the report was made. The mod counts as not scanned; scan it again.
+- "Not scanned": there is no usable report yet.
+
+More in [Understanding the Scan Report](/en-US/user-guide/understanding-scan-report/) and [When to Scan Again](/en-US/user-guide/when-to-rescan/).

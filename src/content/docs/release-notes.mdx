@@ -1,8 +1,42 @@
 ---
 title: "版本更新说明"
-description: "ModSift 的版本更新记录。"
+description: "ModSift 各版本的变化，以及已经完成、尚未发布的更改。"
 sidebar:
   order: 5
 ---
 
-本页暂时没有版本记录。发布第一个版本后，这里会按版本列出变化。
+import { RELEASES_URL } from "../../../site.config.mjs"
+
+每个版本的安装包和完整说明在<a href={RELEASES_URL}>发布页</a>。
+
+## 尚未发布的更改
+
+以下更改已经完成，会出现在 0.2.0 之后的版本里：
+
+- **十种界面语言**：简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español、Português (Brasil)、Русский，选择会保存在本机，见[界面语言和音效](/user-guide/interface-language-and-sound/)。
+- **规则命中按行为分组**：文件操作、网络连接、进程与线程等，并有“跳转到分组”，见[理解扫描报告](/user-guide/understanding-scan-report/)。
+- **反馈托盘**：窗口底部的 QQ 群和 GitHub Issues 入口，可复制不含路径的环境信息，见[反馈与社区](/user-guide/get-help/)。
+- **大批量扫描面板**：超过 15 个模组的批量扫描显示全宽进度面板，见[扫描我的创意工坊模组](/user-guide/scan-workshop-mods/)。
+
+## 0.2.0
+
+2026 年 12 月 6 日。
+
+- **扫描范围**：批量扫描前选择扫描范围，扫描未扫描的、已扫描的或全部模组；批量扫描并行处理并显示进度，见[扫描我的创意工坊模组](/user-guide/scan-workshop-mods/)。
+- **搜索和筛选**：按名称、游戏、状态和关注度缩小列表，见[查找和筛选模组](/user-guide/find-and-filter-mods/)。
+- **关注度**：每条命中带有留意、注意、重点关注，被混淆的程序集单独记为“混淆”，见[关注度](/user-guide/attention-levels/)。
+- **折叠的命中和已知库**：同一处的重复命中显示为 ×N；引用的公开库单独列出，不再算覆盖缺口，见[理解扫描报告](/user-guide/understanding-scan-report/)。
+- **异步方法和迭代器**：命中仍显示作者写的方法名，提示里写出生成的类型和方法。
+- **覆盖说明改用白话**，并按文件内容识别被改名的程序，见[扫描范围和覆盖缺口](/user-guide/scan-scope-and-coverage/)。
+- **报告过期的判断更严**：按记录的文件哈希校验，扫描器或规则集变化也会使报告过期，见[什么时候需要重新扫描](/user-guide/when-to-rescan/)。
+- 更新随包的扫描器和宿主。
+
+## 0.1.0
+
+2026 年 12 月 6 日，首个版本。
+
+- 读取逃离鸭科夫和深空当铺的创意工坊模组，在你自己的电脑上扫描。
+- 使用随包的扫描器和运行时离线扫描，不需要网络。
+- 对每条规则命中显示命中的 API、程序集、方法和代码位置，并标明覆盖是否为部分。
+- 英文和中文界面。
+- 提供 Windows x64 和 Linux x64 的安装包。

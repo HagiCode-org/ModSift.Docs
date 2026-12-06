@@ -1,25 +1,36 @@
 ---
 title: "Product Overview"
-description: "What ModSift does, which games and platforms it supports, and what it does not cover."
+description: "What ModSift does, which games and platforms it supports, what a report contains, and what it does not cover."
 sidebar:
   order: 1
 ---
 
-ModSift does one job: it scans the Steam Workshop mods already installed on your computer and produces a scan report you can check yourself.
+ModSift does one thing: it scans the mods you have downloaded through the Steam Workshop on your computer and lists the API calls worth a look and where they are in the code, so you decide whether to enable a mod.
+
+Scanning runs on your own computer with the scanner that ships inside the app. It needs no network.
 
 ## Supported scope
 
-- Games: Escape from Duckov and Deep Space Storehouse.
+- Games: Escape from Duckov and Probably Stolen (shown as "Deep Space Pawn Shop" in ModSift's English interface).
 - Platforms: Windows x64 and Linux x64.
 - Not supported: Binding of Isaac.
 
+## What you can do with it
+
+- **List the Workshop mods you have downloaded**, and filter them by game, name, status and attention level. See [Find and filter mods](/en-US/user-guide/find-and-filter-mods/).
+- **Scan one mod or a batch.** Choose the scope before a batch; a batch shows its progress and result. See [Scan my Workshop mods](/en-US/user-guide/scan-workshop-mods/).
+- **Read the report.** Rule matches are grouped by behavior, each with an attention level and a code location, and a C# snippet can be opened. See [Understanding a scan report](/en-US/user-guide/understanding-scan-report/).
+- **See the coverage.** Which assemblies were analyzed, which were not, and why. See [Scan scope and coverage gaps](/en-US/user-guide/scan-scope-and-coverage/).
+- **Know whether a report still holds.** After the mod's files or the scanner change, the old report is marked outdated. See [When to rescan](/en-US/user-guide/when-to-rescan/).
+
 ## What a report contains
 
-- **Rule matches**: the rule ID, and the assembly, method and IL offset where the match occurs; declaration-only matches give the metadata location.
-- **Coverage**: which assemblies were analyzed, and each part that was not, with its reason.
-- **Snapshot fingerprint**: the SHA-256 fingerprint of the files that were analyzed, so you can confirm which copy the report describes.
+- **Rule matches**: the rule ID and the assembly, method and IL offset of the match; for a declaration-only match, the metadata location.
+- **Attention level**: taken straight from the rule's own level: Notice, Caution, Look closely, and Obfuscated. It says how closely a match is worth reading; it is not a conclusion about the mod. See [Attention levels](/en-US/user-guide/attention-levels/).
+- **Coverage**: which assemblies were actually analyzed, and each part that was not, with the reason.
+- **Snapshot fingerprint**: the SHA-256 fingerprint of the analyzed files, so you can confirm which files a report belongs to.
 
-A report states facts only. It does not assign a risk level and does not draw a conclusion about a mod. A rule match means the analyzed code references an API that a rule watches; see [A rule match is not a verdict](/en-US/user-guide/rule-hit-is-not-a-verdict/).
+ModSift gives no score, and it does not tell you "go ahead" or "do not enable it". A rule match means the analyzed code references an API a rule watches. See [What a rule match means](/en-US/user-guide/rule-hit-is-not-a-verdict/).
 
 ## Next steps
 

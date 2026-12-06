@@ -1,18 +1,34 @@
 ---
 title: "When to Scan Again"
-description: "When a mod's files change, its report becomes outdated. How to tell, and how to scan again."
+description: "A report goes outdated when the mod files or the scanner change: how ModSift decides, and how to scan again."
 sidebar:
-  order: 5
+  order: 7
 ---
 
-A report describes the files as they were when the scan ran. When the files change, the old report no longer describes the current files. ModSift marks it "outdated" and offers a new scan.
+A report belongs to the set of files as they were when the scan ran. When the files change, the old report no longer describes the current files, and ModSift marks it outdated.
 
-## When to scan again
+## When a report counts as outdated
 
-- Steam updated the mod's files and the report shows "outdated";
-- the report shows that the current copy cannot be verified;
-- you want a newer scanner or rule version to produce the report.
+- the mod's file list, sizes or modification times changed;
+- any file recorded during the scan now has a different SHA-256 than the one recorded;
+- the scanner or rule-set version that made the report is not the one installed now, for example after you upgrade ModSift.
 
-## How to check that a report is current
+## How an outdated report is shown
 
-Open the report and compare the snapshot fingerprint. If it does not match the current files, the report is outdated and you should scan again. A new scan replaces the old report.
+- In the list, the mod's status becomes "Not scanned", with "Earlier report outdated" beside it.
+- It no longer counts toward "Scanned N of M", and it is no longer split by attention level or filtered by it.
+- In a batch scan it belongs to "Unscanned mods".
+- The top of the detail page says: "This report is outdated: the mod files or the scanner changed after it was made. The mod counts as not scanned. Scan again to refresh it."
+
+An outdated report is not used as evidence of what the mod is like now, so its match count and attention level are no longer shown.
+
+## The mod changes while its page is open
+
+If the files change on disk after you open a mod's detail page (for example because Steam updated it), the page tells you that the mod files changed while it was open and asks you to rescan.
+
+## How to scan again
+
+- One mod: click "Scan" in the list, or "Rescan" on the detail page. A rescan replaces the old report.
+- A batch: use "Scan mods…". "Unscanned mods" scans only the outdated and never-scanned ones; "Scanned mods" or "All mods" rescans them all. See [Scan My Workshop Mods](/en-US/user-guide/scan-workshop-mods/).
+
+To confirm which files a report belongs to, compare the snapshot fingerprint in the report.

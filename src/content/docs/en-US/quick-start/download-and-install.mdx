@@ -1,27 +1,41 @@
 ---
 title: "Download and Install"
-description: "Download and install ModSift on Windows x64 or Linux x64."
+description: "Download the ModSift build for your system from the releases page and install or run it on Windows x64 or Linux x64."
 sidebar:
   order: 1
 ---
 
-ModSift provides one installer for Windows x64 and one for Linux x64.
+import { RELEASES_URL } from "../../../../../site.config.mjs"
 
-## Choose the installer
+ModSift ships packages for Windows x64 and Linux x64. Every file of every version is on the <a href={RELEASES_URL}>releases page</a>.
 
-| System | Installer |
-| --- | --- |
-| Windows x64 | Windows installer |
-| Linux x64 | Linux package |
+## Choose a package
 
-ModSift does not support other systems yet.
+`<version>` stands for the version number; it matches the version on the releases page.
 
-## Download location
+| System | File | How to use it |
+| --- | --- | --- |
+| Windows x64 | `ModSift.Setup.<version>.exe` | Installer; follow the prompts |
+| Windows x64 | `ModSift.<version>.exe` | Portable build; run it after downloading |
+| Windows x64 | `ModSift-win32-x64-<version>.zip` | Archive; unzip and run |
+| Linux x64 | `ModSift-<version>-x64.AppImage` | Make it executable and run it |
+| Linux x64 | `ModSift-<version>-linux-x64.tar.gz` | Archive; extract and run |
+| Linux x64 | `ModSift-linux-x64-<version>.zip` | Archive; unzip and run |
 
-The download location depends on the release channel, which is not yet decided. This page gives no link until it is. Use the final release page.
+The releases page also has a file ending in `-unsigned.msix`. It is the package submitted to the Microsoft Store, which signs it. It is not meant for you to install directly; download the installer or an archive instead.
 
-## Install steps
+If your system is not Windows x64 or Linux x64, ModSift does not support it yet.
 
-1. Download the installer for your system.
-2. Windows: run the installer and follow the prompts. Linux: follow the instructions that come with the package.
-3. After the first start, continue with [Your first scan](/en-US/quick-start/first-scan/).
+## Install
+
+1. On the releases page, pick the newest version and download the file for your system.
+2. Windows: run the installer, or run the portable `.exe` directly. Linux: run the AppImage, or extract the archive and start ModSift from it.
+3. After the first start, continue with [Your First Scan](/en-US/quick-start/first-scan/).
+
+## What you need first
+
+ModSift brings its own scanner and runtime; you do not need to install .NET. What it needs is a Steam setup where the game's Workshop mods are downloaded: ModSift looks for Steam on the computer and reads only the Workshop folder. See [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/).
+
+:::note[Verification status]
+Offline scanning has been accepted on Linux x64. The same acceptance has not been done on Windows x64. See [Offline Use](/en-US/user-guide/offline-use/).
+:::
