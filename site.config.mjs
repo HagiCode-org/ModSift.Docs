@@ -5,5 +5,6 @@ export const SITE_BASE = "/"
 
 // The public release mirror of ModSift: the installers and the issue tracker. The one place that names it (the residue
 // gate allows exactly `<org>/ModSift.Release`); pages import these instead of writing the address.
+export const RELEASE_REPO_URL = "https://github.com/HagiCode-org/ModSift.Release"
 export const RELEASES_URL = "https://github.com/HagiCode-org/ModSift.Release/releases"
 export const ISSUES_URL = "https://github.com/HagiCode-org/ModSift.Release/issues"
