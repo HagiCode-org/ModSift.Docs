@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { RESIDUE_PATTERNS, scanHardcodedHosts, scanResidue } from "../scripts/residue-patterns.mjs"
+import { ANALYTICS_PATTERNS, RESIDUE_PATTERNS, scanBuiltDirectory, scanHardcodedHosts, scanResidue } from "../scripts/residue-patterns.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
@@ -55,4 +55,40 @@ test("the release mirror is the one repository of the parent brand a file may na
 
 test("every residue rule has a name", () => {
   for (const pattern of RESIDUE_PATTERNS) assert.ok(pattern.name.length > 0)
+})
+
+test("the shared HagiLight shell is not read by the built residue check, the authored page is", () => {
+  const brand = "Hagi" + "Code"
+  const shell = `<header class="header">${brand}</header>`
+  const footer = `<div class="hagilight-brand-host"><p>${brand} and its sister products</p></div>`
+  const page = (body) => `<html><body>${shell}<main><div class="content">${body}</div>${footer}</main></body></html>`
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "modsift-shell-"))
+  try {
+    fs.mkdirSync(path.join(tmp, "_astro"))
+    fs.writeFileSync(path.join(tmp, "clean.html"), page("<p>ModSift scans mods.</p>"), "utf8")
+    fs.writeFileSync(path.join(tmp, "leak.html"), page(`<p>${brand} wrote this</p>`), "utf8")
+    fs.writeFileSync(path.join(tmp, "_astro", "shared.js"), `const name = "${brand}"\n`, "utf8")
+    const hits = scanBuiltDirectory(tmp, RESIDUE_PATTERNS, { stripShell: true })
+    assert.deepEqual(hits.map((hit) => [hit.file, hit.pattern]), [["leak.html", "former brand name"]])
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
+test("analytics: a measurement ID is caught in any file, a library marker only in page HTML", () => {
+  const loader = "https" + "://www.googletagmanager.com/gtag/js" // built at runtime so this test file names no host
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "modsift-analytics-"))
+  try {
+    fs.mkdirSync(path.join(tmp, "_astro"))
+    // Inert shared bundle: library markers only, no ID.
+    fs.writeFileSync(path.join(tmp, "_astro", "consent-gate.js"), `const src = '${loader}'; gtag('js', new Date())\n`, "utf8")
+    fs.writeFileSync(path.join(tmp, "ok.html"), "<html><body>no analytics</body></html>", "utf8")
+    assert.deepEqual(scanBuiltDirectory(tmp, ANALYTICS_PATTERNS), [])
+    fs.writeFileSync(path.join(tmp, "_astro", "config.js"), "const id = 'G-ABCDEFGH12'\n", "utf8")
+    fs.writeFileSync(path.join(tmp, "tag.html"), `<script src="${loader}"></script>`, "utf8")
+    const found = scanBuiltDirectory(tmp, ANALYTICS_PATTERNS).map((hit) => [hit.file, hit.pattern]).sort()
+    assert.deepEqual(found, [["_astro/config.js", "Google Analytics measurement ID"], ["tag.html", "Google tag manager script"]])
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
+  }
 })

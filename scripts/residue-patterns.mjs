@@ -12,16 +12,19 @@ export const RESIDUE_PATTERNS = [
   // Two hosts of the parent brand are allowed: the site's own subdomain, and the public release mirror of this product
   // (`<org>/ModSift.Release`, the one place the installers and the issue tracker live; named only in site.config.mjs).
   { name: "former site or repository", regex: new RegExp("(?<!modsift\\.)hagi" + "code\\.com|hagi" + "code-org(?!/ModSift\\.Release\\b)|sd\\." + "hagi" + "code", "i") },
-  { name: "shared analytics library", regex: new RegExp("hagi" + "light", "i") },
   { name: "Steam store product link", regex: /store\.steampowered\.com\/app\// },
 ]
 
-// Analytics markers that must be absent from the built site (D5).
+// Analytics markers that must be absent from the built site (D5). HagiLight ships its analytics scripts as inert shared
+// bundles under _astro/ even when every provider is off, so the library markers (the Google tag loader, `gtag(`, a PostHog
+// mention) are checked in page HTML only, where a provider that is switched on would write its loader. The measurement ID and
+// the PostHog project key are checked everywhere: they exist only when a provider is configured.
 export const ANALYTICS_PATTERNS = [
-  { name: "Google tag manager script", regex: /googletagmanager\.com/i },
-  { name: "gtag call", regex: /\bgtag\s*\(/ },
+  { name: "Google tag manager script", regex: /googletagmanager\.com/i, htmlOnly: true },
+  { name: "gtag call", regex: /\bgtag\s*\(/, htmlOnly: true },
+  { name: "PostHog loader", regex: /posthog/i, htmlOnly: true },
   { name: "Google Analytics measurement ID", regex: /\bG-[A-Z0-9]{8,12}\b/ },
-  { name: "analytics library", regex: new RegExp("hagi" + "light|" + "posthog", "i") },
+  { name: "PostHog project key", regex: /\bphc_[A-Za-z0-9]{20,}/ },
 ]
 
 // Files that may carry the residue words legitimately (replication source and attribution).
@@ -128,18 +131,41 @@ export function scanWording(root, contentDir = path.join(root, "src/content/docs
   return violations
 }
 
-// Analytics absence check over the built site (D5).
-export function scanBuiltDirectory(distDir, patterns) {
+// The shared HagiLight shell (D8): the header, and the footer block (brand statement, family links, copyright) that the plugin
+// appends to every page up to the end of <main>, name the parent brand and its sister products by design. The built residue
+// check does not read them; it reads the authored page around them.
+export function stripSharedShell(html) {
+  let text = html.replace(/<header\b[\s\S]*?<\/header>/g, "")
+  const marker = text.indexOf("hagilight-brand-host")
+  if (marker !== -1) {
+    const start = text.lastIndexOf("<div", marker)
+    const end = text.indexOf("</main>", marker)
+    if (start !== -1 && end !== -1) text = text.slice(0, start) + text.slice(end)
+  }
+  return text
+}
+
+// Shared bundles and generator files that belong to HagiLight, not to this site's content.
+const SHARED_BUILT_PATHS = [/^_astro\//, /^\.well-known\//]
+
+// Scans the built site. `options.stripShell` removes the shared HagiLight shell and skips the shared bundles first (residue
+// check); without it every file is read (analytics check). A pattern with `htmlOnly` is matched in .html files only.
+export function scanBuiltDirectory(distDir, patterns, options = {}) {
   const hits = []
   const walkDist = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name)
+      const relative = path.relative(distDir, full).replace(/\\/g, "/")
       if (entry.isDirectory()) walkDist(full)
       else if (/\.(html|js|mjs|css|json|xml|txt|svg)$/.test(entry.name)) {
-        const text = fs.readFileSync(full, "utf8")
+        if (options.stripShell && SHARED_BUILT_PATHS.some((shared) => shared.test(relative))) continue
+        const isHtml = entry.name.endsWith(".html")
+        let text = fs.readFileSync(full, "utf8")
+        if (options.stripShell && isHtml) text = stripSharedShell(text)
         for (const pattern of patterns) {
+          if (pattern.htmlOnly && !isHtml) continue
           const match = pattern.regex.exec(text)
-          if (match) hits.push({ file: path.relative(distDir, full), pattern: pattern.name, sample: match[0] })
+          if (match) hits.push({ file: relative, pattern: pattern.name, sample: match[0] })
         }
       }
     }
