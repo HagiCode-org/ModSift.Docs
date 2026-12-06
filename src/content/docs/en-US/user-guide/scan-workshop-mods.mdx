@@ -1,0 +1,24 @@
+---
+title: "Scan My Workshop Mods"
+description: "Scan the Steam Workshop mods installed on this computer, and what a scan reads."
+sidebar:
+  order: 1
+---
+
+ModSift scans the Steam Workshop mods installed on this computer. A scan starts from the mod's identifier and reads a read-only snapshot of the mod's folder.
+
+## Scan one mod
+
+Select a mod in the list and start the scan. When the scan finishes, the report is kept on this computer, so you can open it later.
+
+## Scan all unscanned mods
+
+Choose "Scan all unscanned mods" to scan only the mods that have no report yet. Mods with a current report are skipped. If one mod's scan fails, that mod shows "needs attention" and the other mods are still scanned.
+
+## What a scan reads
+
+- Only files in the mod's folder are read. ModSift records the SHA-256 fingerprint of the bytes it read.
+- Path traversal, symbolic links and directory junctions are rejected, and the report gives the reason.
+- A scan only covers mods that ModSift has discovered; it does not accept an arbitrary path.
+
+See also [Understanding the scan report](/en-US/user-guide/understanding-scan-report/) and [Scan scope and coverage gaps](/en-US/user-guide/scan-scope-and-coverage/).

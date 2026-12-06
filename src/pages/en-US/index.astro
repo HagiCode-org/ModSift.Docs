@@ -1,0 +1,29 @@
+---
+import { DOCS_LOCALE_RESOURCES } from "../../i18n/generated/docs-locale-resources.mjs"
+
+const ui = DOCS_LOCALE_RESOURCES["en-US"].starlight
+const base = import.meta.env.BASE_URL
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{ui.site.title}</title>
+    <meta name="description" content={ui.site.description} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="alternate" hreflang="zh-CN" href={`${base}`} />
+  </head>
+  <body>
+    <main>
+      <h1>ModSift Docs</h1>
+      <p>ModSift scans the Steam Workshop mods installed on your computer and produces a scan report you can check yourself.</p>
+      <ul>
+        <li><a href={`${base}en-US/product-overview/`}>Product Overview</a></li>
+        <li><a href={`${base}en-US/quick-start/download-and-install/`}>Quick Start</a></li>
+        <li><a href={`${base}en-US/user-guide/scan-workshop-mods/`}>User Guide</a></li>
+        <li><a href={`${base}`}>简体中文</a></li>
+      </ul>
+    </main>
+  </body>
+</html>

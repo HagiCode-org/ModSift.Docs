@@ -1,0 +1,7 @@
+site:
+  title: ModSift Docs
+  description: "ModSift documentation: how to scan the Steam Workshop mods installed on your computer, how to read a scan report, and what a scan does and does not cover."
+social:
+  githubRepository: GitHub repository
+languageSelect:
+  accessibleLabel: Select language

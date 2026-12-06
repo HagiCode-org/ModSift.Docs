@@ -1,0 +1,175 @@
+# ModSift Docs - Agent Configuration
+
+## Root Configuration
+
+Inherits all behavior from `/AGENTS.md` at the monorepo root. Local rules extend or override the root file for this repository.
+
+## Project Context
+
+This repository is the ModSift documentation site, built with Astro and Starlight. ModSift v0.1 scans the Steam Workshop mods installed on the local machine for Escape from Duckov and Deep Space Storehouse, on Windows x64 and Linux x64. Binding of Isaac is not supported.
+
+The site was replicated from `repos/SuperDucky.Docs` (see below). Only the infrastructure was carried over; all content is ModSift's own.
+
+## Replication source
+
+- Source: `repos/SuperDucky.Docs` at commit `844f9d9` (`build: migrate to Vite+`), read-only during this change.
+- Infrastructure copied by allowlist and then pruned: Astro + Starlight shell, `hagi18n.yaml` and the i18n generator, `pnpm-workspace.yaml`, `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`, the local `starlight-blog-no-tags` integration, the blog verification scripts, and the registry-neutrality check.
+- Authored fresh: all content under `src/content/docs/`, the landing pages, the residue, wording and analytics gates, and this file.
+
+## Replication inventory (task 1.1)
+
+Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means the file is the reference copy with no change.
+
+| Entry | Decision |
+| --- | --- |
+| `.codex` | omit: agent configuration of the source repository |
+| `.env.example` | omit: no environment override is needed |
+| `.gitea` | omit: hub relay workflow of the source repository |
+| `.github` | rewrite: docs-ci.yml only; docs-deploy-gh-pages.yml, indexnow.yml and gh-pages/ omitted |
+| `.gitignore` | copy |
+| `.hagicode` | omit: MonoSpecs and task configuration |
+| `.hagihub` | omit: hub settings |
+| `.impeccable` | omit: design context of the source repository |
+| `.node-dev-host.yaml` | omit: local dev host setting |
+| `AGENTS.md` | rewrite: this file |
+| `DESIGN.md` | omit: leftover (D3) |
+| `PRODUCT.md` | omit: SuperDucky product definition |
+| `README.md` | rewrite: ModSift docs site and commands |
+| `README_cn.md` | omit: SuperDucky Chinese readme |
+| `SCREENSHOT_METADATA_WORKFLOW.md` | omit: screenshot workflow of the source repository |
+| `SEO_ARTICLE_WORKFLOW.md` | omit: leftover (D3) |
+| `astro.config.mjs` | rewrite: placeholder domain, no analytics, two locales |
+| `esa.jsonc` | omit: ESA deployment settings |
+| `hagi18n.yaml` | rewrite: zh-CN content baseline, en-US and zh-CN locales |
+| `package.json` | rewrite: @hagicode/modsift-docs and the reduced script set |
+| `pnpm-lock.yaml` | regenerate with pnpm install |
+| `pnpm-workspace.yaml` | copy, trimmed allowBuilds |
+| `prompts` | omit: leftover (D3) |
+| `public` | rewrite: placeholder logo and favicon; version-index.json, .htaccess and IndexNow key omitted |
+| `r2-images.manifest.json` | omit: R2 image library |
+| `readme-assets` | omit: README media of the source repository |
+| `redirects.json` | copy: empty map, no legacy paths |
+| `screenshot-staging` | omit: screenshot staging |
+| `scripts` | partial: 13 generic gates kept, residue/wording/analytics gates added; others omitted |
+| `shared` | omit: leftover (D3) |
+| `src` | rewrite: shell, locales and content; components, lib, scripts, styles, utils, types, R2 and tips omitted |
+| `store-screenshots` | omit: store pages |
+| `templates` | omit: SEO article templates |
+| `test` | omit: RSS output test (site RSS is still built by the blog integration) |
+| `tests` | partial: 4 generic tests kept, residue/wording/sidebar tests added |
+| `translations` | omit: leftover (D3) |
+| `tsconfig.json` | copy |
+| `vite.config.ts` | copy |
+| `vitest.config.ts` | rewrite: alias and include paths |
+| `LICENSE` (ModSift) | kept: ModSift's own MIT license |
+
+## Differences from SuperDucky.Docs
+
+- Package `@hagicode/modsift-docs`; no GitHub repository, no `editLink`, no social link.
+- Two locales only: `zh-CN` at the root route (content baseline) and `en-US`. The generator's UI strings base is `en-US` (its hard constraint), with `zh-CN` as the target locale in `hagi18n.yaml`.
+- Content is ModSift's own: product overview, quick start (2), user guide (7), FAQ, release notes (empty), one welcome blog post, in both locales with identical slugs.
+- Sidebar is built by `src/config/sidebar.ts`, which omits any category with no pages (task 1.7).
+- No hagilight plugin, no hagilight discovery integration, no partytown, no React, no custom component overrides, no link-check cache, no tips snapshot, no structured articles, no R2 images, no screenshots, no store pages, no DLC, legal or wizard material.
+- The blog integration no longer generates a tags route (`src/integrations/starlight-blog-no-tags/index.mjs`), since ModSift publishes no tags.
+- The landing pages and `robots.txt` read the placeholder domain from `site.config.mjs`; neither hard-codes a host.
+- Content collection IDs keep the directory case, so `en-US/` pages route to `/en-US/`.
+
+## Leftover decisions (D3)
+
+| Leftover | Decision |
+| --- | --- |
+| `public/version-index.json` | Omitted. No kept script or page reads it. |
+| `SEO_ARTICLE_WORKFLOW.md` | Omitted. It describes the HagiCode SEO article flow. |
+| `prompts/` | Omitted. Reintroduce only with ModSift wording when needed. |
+| `DESIGN.md` | Omitted. ModSift has no design system yet. |
+| `shared/` | Omitted. Its files are desktop and store helpers that no kept code imports. |
+| `translations/` tooling | Omitted. en-US pages are authored directly under `src/content/docs/en-US/`. |
+
+## Placeholder domain
+
+- Location: `site.config.mjs` (`SITE_URL`, `SITE_BASE`). It is the only file that may name a host (`verify-residue`).
+- Value: `https://modsift-docs.placeholder.invalid`. The `.invalid` TLD never resolves, so no build can ship a real address by accident.
+- Replace it before any deployment. Canonical links, sitemap, RSS and `robots.txt` all follow it.
+
+## Analytics status (D5)
+
+Disabled. There is no measurement ID, tag, hagilight plugin or analytics component. `pnpm run verify:analytics-absent` fails if `dist/` contains a Google tag, a `gtag(` call, a `G-` measurement ID or an analytics library. Google Analytics stays off until the shared measurement ID decision is made; do not configure a new property here.
+
+## Deployment workflow status (D6)
+
+Not enabled. `docs-deploy-gh-pages.yml` was not copied, so the repository has no deploy trigger. `.github/workflows/docs-ci.yml` only builds and verifies on push and pull request. `indexnow.yml` was not copied.
+
+## Pending decisions
+
+1. Site domain: placeholder in `site.config.mjs` (see above).
+2. Google Analytics: disabled, pending the hagilight shared measurement ID decision.
+3. Deployment method: none enabled.
+4. Download location for the Windows and Linux installers, which depends on the release channel.
+5. Feedback channel (named in the FAQ and the welcome post).
+6. Logo, favicon and brand colours: neutral placeholders in `src/assets/logo.svg`, `public/logo.svg`, `public/favicon.svg` and `src/styles/starlight-override.css`.
+
+## Items to confirm
+
+Each statement below is kept out of the pages until it is confirmed:
+
+- Offline use (`user-guide/offline-use`): the offline acceptance check of `modsift-v0-1-offline-workshop-scanner` has not run yet, so the page makes no claim.
+- Privacy (`user-guide/privacy`): whether any data leaves the machine is not confirmed, so the page makes no claim.
+- UI labels in the quick start (for example "Scan all unscanned mods") must match the shipped application.
+- The scope tables in `user-guide/scan-scope-and-coverage` are carried over from the SuperDucky scan document. Confirm them against the ModSift v0.1 scanner adapters.
+- The English game names "Deep Space Storehouse" and "Escape from Duckov" follow the change proposal; confirm the official English titles.
+- Whether a runtime is needed on the system: the pages do not say, until the packaging check confirms it.
+
+## Repository workflow (NAS sync-main reminder)
+
+This repository follows the `local-hub-source` form: the NAS is the source and relays to GitHub. Before any deployment workflow creates a `gh-pages` branch or tags on GitHub, the NAS-to-GitHub sync must change from a whole-repository push mirror to sync-main (scenario 2). The user performs that change on the NAS.
+
+## Working Directory
+
+Run commands from the repository root (`repos/ModSift.Docs/`).
+
+## Key Commands
+
+```bash
+pnpm install
+pnpm run dev
+pnpm run build
+pnpm run build:ci          # build + blog sidebar i18n + analytics absence + built residue
+pnpm run preview
+pnpm run typecheck         # also what test:fast runs
+pnpm run i18n:check        # audit + doctor + generated-resource check
+pnpm run i18n:generate     # refresh src/i18n/generated
+pnpm run verify:blog       # blog headings, SEO descriptions, i18n completeness
+pnpm run verify:residue    # no product residue and no hard-coded host in tracked files
+pnpm run verify:wording    # conclusion and scope wording only on their allowed pages
+pnpm run check:registry    # registry neutrality (no mirror host in tracked files or the lockfile)
+pnpm run test:residue
+pnpm run test:wording
+pnpm run test:sidebar
+pnpm run test:generate-i18n-resources
+pnpm run test:blog-heading-validation
+pnpm run test:blog-seo-description
+pnpm run test:blog-i18n-completeness
+```
+
+## Content rules
+
+- Facts only: a finding is an API and a location that matched a rule. Do not write conclusion wording ("malicious", "unsafe", or the Chinese equivalents) except on `user-guide/rule-hit-is-not-a-verdict`.
+- Do not mention local mods, the mod marketplace, configuration profiles or save files except on `user-guide/scan-scope-and-coverage`, where they are named as not covered.
+- Do not overstate coverage: two games, Windows and Linux x64 only, Binding of Isaac not supported.
+- Authoring order: write the zh-CN page first, then the en-US page with the same slug.
+
+## Key Paths
+
+- `src/content/docs/`: zh-CN content at the root, en-US under `en-US/`.
+- `src/config/sidebar.ts`: sidebar builder that hides empty categories.
+- `src/i18n/locales/`: source-of-truth YAML UI strings for `en-US` and `zh-CN`.
+- `src/i18n/generated/`: generated locale resources imported by `astro.config.mjs`; do not edit.
+- `src/integrations/starlight-blog-no-tags/`: local blog integration without a tags route.
+- `scripts/`: i18n generator, blog verifiers, residue, wording, analytics and registry checks.
+- `tests/`: node tests for the gates and generator.
+
+## Package management
+
+- pnpm is pinned in `package.json` (`packageManager`). `pnpm-lock.yaml` is the only lockfile.
+- Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists only the reviewed install scripts.
+- A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` enforces this.

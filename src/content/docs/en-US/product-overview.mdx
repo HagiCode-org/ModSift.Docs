@@ -1,0 +1,28 @@
+---
+title: "Product Overview"
+description: "What ModSift does, which games and platforms it supports, and what it does not cover."
+sidebar:
+  order: 1
+---
+
+ModSift does one job: it scans the Steam Workshop mods already installed on your computer and produces a scan report you can check yourself.
+
+## Supported scope
+
+- Games: Escape from Duckov and Deep Space Storehouse.
+- Platforms: Windows x64 and Linux x64.
+- Not supported: Binding of Isaac.
+
+## What a report contains
+
+- **Rule matches**: the rule ID, and the assembly, method and IL offset where the match occurs; declaration-only matches give the metadata location.
+- **Coverage**: which assemblies were analyzed, and each part that was not, with its reason.
+- **Snapshot fingerprint**: the SHA-256 fingerprint of the files that were analyzed, so you can confirm which copy the report describes.
+
+A report states facts only. It does not assign a risk level and does not draw a conclusion about a mod. A rule match means the analyzed code references an API that a rule watches; see [A rule match is not a verdict](/en-US/user-guide/rule-hit-is-not-a-verdict/).
+
+## Next steps
+
+- [Download and install](/en-US/quick-start/download-and-install/)
+- [Your first scan](/en-US/quick-start/first-scan/)
+- [User guide](/en-US/user-guide/scan-workshop-mods/)

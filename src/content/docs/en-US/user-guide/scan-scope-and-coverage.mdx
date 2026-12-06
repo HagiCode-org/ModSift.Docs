@@ -1,0 +1,39 @@
+---
+title: "Scan Scope and Coverage Gaps"
+description: "Which files each game's scan reads, what ModSift does not cover, and how coverage gaps appear."
+sidebar:
+  order: 4
+---
+
+This page states which files ModSift scans and what it does not cover. The coverage in a report follows the rules described here.
+
+## Scan scope by game
+
+| Game | What is scanned |
+| --- | --- |
+| Escape from Duckov | The root-folder `<name>.dll`, where `<name>` is the `name` in the root `info.ini` |
+| Deep Space Storehouse | The DLLs listed under `<Assemblies>` in `manifest.xml` |
+
+For Deep Space Storehouse, ModSift also reads `<Capabilities>` in the same manifest, and for a match with a confirmed mapping it shows whether the matching capability is declared.
+
+## Coverage gaps
+
+The following cases are written into the report as gaps, with a reason:
+
+- a DLL listed in the manifest is missing;
+- a prerequisite is outside the scan scope;
+- a reference cannot be resolved;
+- a native binary is not covered;
+- a capability declaration is not available.
+
+When gaps exist, rule matches in the analyzed assemblies still stand.
+
+## What is not covered
+
+ModSift does not scan the following, and makes no judgement about them:
+
+- local mods made outside the Workshop, content from the mod marketplace, configuration profiles and save files;
+- assemblies outside the scope above;
+- Binding of Isaac.
+
+If a report says "no built-in rule matches in the analyzed code", it describes only the analyzed code and the current built-in rules. It does not mean the whole mod has no issues.

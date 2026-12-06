@@ -1,0 +1,23 @@
+---
+title: "Your First Scan"
+description: "Choose an installed Workshop mod, run a scan, and read the first part of the report."
+sidebar:
+  order: 2
+---
+
+This page walks you through your first scan. Before you start, make sure the mod is already installed on this computer from the Steam Workshop.
+
+1. Start ModSift and choose a game: Escape from Duckov or Deep Space Storehouse.
+2. Select an installed Workshop mod in the list.
+3. Start the scan and wait for it to finish. You can cancel while it runs.
+4. Open the mod's report. Read the coverage first, then the rule matches.
+
+## What to look at first
+
+- **Coverage**: check which assemblies were analyzed. If something was not analyzed, the report names it and gives the reason.
+- **Rule matches**: each one gives a rule ID and a code location. A match only means the code references an API.
+- **Snapshot fingerprint**: compare it when you need to confirm which copy of the files the report describes.
+
+When a scan fails, the report does not pass validation, or no part of the mod could be analyzed, the mod shows "needs attention", not "no matches".
+
+See [Scan my Workshop mods](/en-US/user-guide/scan-workshop-mods/) and [Understanding the scan report](/en-US/user-guide/understanding-scan-report/) for more.

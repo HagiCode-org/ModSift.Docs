@@ -1,0 +1,30 @@
+---
+title: "Understanding the Scan Report"
+description: "The parts of a scan report, what each part states, and what it does not state."
+sidebar:
+  order: 2
+---
+
+A scan report has three parts: rule matches, coverage, and the scan outcome. They are shown separately and do not stand in for one another.
+
+## Rule matches
+
+Each rule match includes:
+
+- the rule ID;
+- the assembly and method where the match occurs;
+- the IL offset, or the metadata location for a declaration-only match.
+
+A rule match states a location in the code. It carries no intent, risk level or conclusion.
+
+## Coverage
+
+Coverage states how many assemblies were analyzed. If an assembly was not analyzed, the report names it and gives the reason. Matches in the analyzed parts still stand, but they say nothing about the parts that were not analyzed.
+
+When no assembly can be analyzed, the mod shows "needs attention", not "no matches".
+
+## Outcome and fingerprint
+
+The outcome states whether the scan finished. The report also carries the SHA-256 fingerprint of the snapshot that was analyzed. When the files change, the fingerprint changes too, and the old report is marked outdated until you scan again.
+
+The report contains no risk level and draws no conclusion about a mod.

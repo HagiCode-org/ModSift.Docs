@@ -1,0 +1,28 @@
+---
+title: "产品概览"
+description: "ModSift 做什么、支持哪些游戏和平台，以及它不覆盖的内容。"
+sidebar:
+  order: 1
+---
+
+ModSift 只做一件事：扫描你电脑上已经通过 Steam 创意工坊安装的模组，生成一份可以自行核对的扫描报告。
+
+## 支持范围
+
+- 游戏：逃离鸭科夫（Escape from Duckov）和深空当铺（Deep Space Storehouse）。
+- 平台：Windows x64 和 Linux x64。
+- 不支持：以撒的结合（Binding of Isaac）。
+
+## 报告包含什么
+
+- **规则命中**：规则编号，以及命中所在的程序集、方法和 IL 偏移；声明性的命中给出元数据位置。
+- **覆盖范围**：实际分析了哪些程序集，每个未分析的部分及其原因。
+- **快照指纹**：被分析文件的 SHA-256 指纹，用来确认报告对应的是哪一份文件。
+
+报告只陈述事实，不给出风险等级，也不对模组下结论。规则命中表示被分析的代码引用了某条规则关注的 API，详见[规则命中的含义](/user-guide/rule-hit-is-not-a-verdict/)。
+
+## 下一步
+
+- [下载与安装](/quick-start/download-and-install/)
+- [第一次扫描](/quick-start/first-scan/)
+- [使用指南](/user-guide/scan-workshop-mods/)
