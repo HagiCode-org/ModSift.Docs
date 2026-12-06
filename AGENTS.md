@@ -25,7 +25,7 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 | `.codex` | omit: agent configuration of the source repository |
 | `.env.example` | omit: no environment override is needed |
 | `.gitea` | copy: `workflows/sync-main.yml` only (added with the deployment workflow) |
-| `.github` | rewrite: docs-ci.yml, docs-deploy-gh-pages.yml (no warmup) and gh-pages/wrangler.jsonc; indexnow.yml and gh-pages/esa.jsonc omitted |
+| `.github` | rewrite: docs-ci.yml, docs-deploy-gh-pages.yml (with the domain warmup) and gh-pages/wrangler.jsonc; indexnow.yml and gh-pages/esa.jsonc omitted |
 | `.gitignore` | copy |
 | `.hagicode` | omit: MonoSpecs and task configuration |
 | `.hagihub` | omit: hub settings |
@@ -99,10 +99,10 @@ Disabled. There is no measurement ID, tag, hagilight plugin or analytics compone
 
 Workflow files added; the Cloudflare side is not connected yet.
 
-- `.github/workflows/docs-deploy-gh-pages.yml`: on push to `main` (and manually) it runs the same gates as CI, builds, and publishes `dist/` plus `.github/gh-pages/wrangler.jsonc` to the `gh-pages` branch (orphan, force). It never calls Cloudflare.
+- `.github/workflows/docs-deploy-gh-pages.yml`: on push to `main` (and manually) it runs the same gates as CI, builds, and publishes `dist/` plus `.github/gh-pages/wrangler.jsonc` to the `gh-pages` branch (orphan, force), then warms the Worker's workers.dev address and the site domain with `scripts/warm-deployment-domains.mjs` (4 attempts each; a warmup failure does not roll back the publication). It never calls the Cloudflare API.
 - `.github/gh-pages/wrangler.jsonc`: Worker `modsift-docs`, static assets from `./dist`. No `esa.jsonc` (no Alibaba ESA target) and no custom domain in the file.
 - `.gitea/workflows/sync-main.yml`: the hub relay (NAS `main` to GitHub `main`, fast-forward only, needs the secret `GH_SYNC_TOKEN`). Copied from `repos/SuperDucky.Docs`.
-- Cloudflare (done 2026-12-06): Worker `modsift-docs` exists and is connected to this repository with Workers Builds (branch `gh-pages`, deploy command `npx wrangler deploy`, same build token and settings as `superducky-docs`). The custom domain `modsift.hagicode.com` is attached to the Worker (it was created with `cf deploy` and a `domains` entry, not through `wrangler.jsonc`). workers.dev is disabled. The first Workers Build from `gh-pages` succeeded and the site answers on the domain.
+- Cloudflare (done 2026-12-06): Worker `modsift-docs` exists and is connected to this repository with Workers Builds (branch `gh-pages`, deploy command `npx wrangler deploy`, same build token and settings as `superducky-docs`). The custom domain `modsift.hagicode.com` is attached to the Worker (it was created with `cf deploy` and a `domains` entry, not through `wrangler.jsonc`). workers.dev stays enabled (`workers_dev: true` in `.github/gh-pages/wrangler.jsonc`) because the deploy workflow warms it. The first Workers Build from `gh-pages` succeeded and the site answers on the domain.
 - `indexnow.yml` was not copied.
 
 ## Pending decisions
@@ -151,6 +151,7 @@ pnpm run check:registry    # registry neutrality (no mirror host in tracked file
 pnpm run test:residue
 pnpm run test:wording
 pnpm run test:sidebar
+pnpm run test:warm-deployment-domains
 pnpm run test:generate-i18n-resources
 pnpm run test:blog-heading-validation
 pnpm run test:blog-seo-description
