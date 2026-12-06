@@ -63,7 +63,7 @@ ModSift Docs 定位为聚焦双语（`zh-CN` / `en-US`）产品说明、快速�
   - 英文入口与文档：`src/pages/en-US/index.astro`、`src/content/docs/en-US/product-overview.mdx`、`src/content/docs/en-US/release-notes.mdx`。
 - **站点配置与校验资产**：`README.md`、`AGENTS.md`、`astro.config.mjs`、`site.config.mjs`、`src/config/sidebar.ts`、`hagi18n.yaml`、`src/i18n/locales/{zh-CN,en-US}/*.yml`、`scripts/residue-patterns.mjs`。
 - **占位资产**：`src/assets/logo.svg`、`public/logo.svg`、`public/favicon.svg`、`src/styles/starlight-override.css`。
-- **明确缺失的证据（不得自行虚构）**：ModSift 真实软件截图、用户证言、使用案例、性能基准数据、定价信息、正式安装包下载地址、正式反馈入口与正式站点域名。
+- **明确缺失的证据（不得自行虚构）**：用户证言、使用案例、性能基准数据、定价信息、正式安装包下载地址、正式反馈入口与正式站点域名。
 
 ## Product Principles
 

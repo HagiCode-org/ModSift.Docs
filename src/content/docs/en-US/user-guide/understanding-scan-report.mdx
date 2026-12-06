@@ -24,6 +24,10 @@ The "Rule matches" table sorts matches into groups by behavior: File operations,
 Grouping by behavior is available in versions after 0.2.0. Earlier versions list the matches in one ungrouped table.
 :::
 
+![The rule-match table grouped by behavior, with a match count beside each group title and the rule ID, attention level, method and assembly on every row](../../../../assets/screenshots/detail-matches.en-US.png)
+
+*The screenshot is from a version after 0.2.0. The mod names and reports in it are made up for the demonstration.*
+
 ### Folded matches
 
 When one rule matches the same target several times in one file, the matches are merged into one row with ×N after the rule ID. Hover over it and it says "N matches of this kind in this file. The first one is shown."
@@ -45,6 +49,10 @@ Click the button at the right end of the row and ModSift decompiles that method 
 The C# is reconstructed from the compiled program and may differ from the author's source.
 
 A rule match states only a location in the code. It carries no intent and no conclusion.
+
+![The decompiled method code shown below a row after its C# button is clicked](../../../../assets/screenshots/detail-snippet.en-US.png)
+
+*The screenshot is from a version after 0.2.0. The mod names and reports in it are made up for the demonstration.*
 
 ## Coverage
 

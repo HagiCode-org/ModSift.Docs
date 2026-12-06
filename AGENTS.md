@@ -126,7 +126,7 @@ Each statement below is kept out of the pages until it is confirmed:
 - English game names: Escape from Duckov, and Deep Space Pawn Shop as ModSift's English interface shows it. The game's Steam name is Probably Stolen (the product overview names both).
 - Release links: content files may not contain hosts, so MDX pages import `RELEASES_URL` and `ISSUES_URL` from `site.config.mjs` and render `<a href={...}>`. `scripts/residue-patterns.mjs` exempts `HagiCode-org/ModSift.Release` (and only that) from the residue gate; keep the exemption that narrow.
 - The scan-scope tables in `user-guide/scan-scope-and-coverage` follow the ModSift scanner adapters (Duckov `info.ini` and `<name>.dll`, Pawn Shop `manifest.xml` `<Assemblies>`). Re-check them when the adapters change.
-- Screenshots: the pages carry none by design. `repos/shutter` captures the ModSift app (29 pages, `targets/modsift/`) if pages ever need images.
+- Screenshots: `src/assets/screenshots/<page>.<lang>.png` (11 views, zh-CN and en-US, 1920x1080, dark) come from `repos/shutter` (`pnpm`-less: `node scripts/modsift/capture.mjs --page=<id> --lang=<zh-CN|en-US> --size=1920x1080`; see `repos/shutter/docs/testing.md`). They use the fixtures' made-up mods and are from `main` after 0.2.0, so each caption says so. Retake them when the UI changes, and keep the caption in step with the release.
 
 ## Repository workflow (NAS sync-main reminder)
 
