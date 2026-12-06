@@ -22,7 +22,7 @@ See `AGENTS.md` for the full command list, the replication source, the pending d
 
 ## Status
 
-Placeholders remain for the site domain (`site.config.mjs`), the download location, the feedback channel and the logo and colours. Google Analytics is disabled, and no deployment workflow is enabled.
+The site is deployed at `https://modsift.hagicode.com` (set in `site.config.mjs`). The Cloudflare Worker `modsift-docs` deploys the `gh-pages` branch, which `.github/workflows/docs-deploy-gh-pages.yml` publishes on push to `main`. Placeholders remain for the download location, the feedback channel and the logo and colours. Google Analytics is disabled.
 
 ## License
 

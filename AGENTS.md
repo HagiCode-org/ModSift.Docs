@@ -97,7 +97,7 @@ Disabled. There is no measurement ID, tag, hagilight plugin or analytics compone
 
 ## Deployment workflow status (D6)
 
-Workflow files added; the Cloudflare side is not connected yet.
+Workflow files added, and the Cloudflare side is connected (see the Cloudflare bullet below).
 
 - `.github/workflows/docs-deploy-gh-pages.yml`: on push to `main` (and manually) it runs the same gates as CI, builds, and publishes `dist/` plus `.github/gh-pages/wrangler.jsonc` to the `gh-pages` branch (orphan, force), then warms the Worker's workers.dev address and the site domain with `scripts/warm-deployment-domains.mjs` (4 attempts each; a warmup failure does not roll back the publication). It never calls the Cloudflare API.
 - `.github/gh-pages/wrangler.jsonc`: Worker `modsift-docs`, static assets from `./dist`. No `esa.jsonc` (no Alibaba ESA target) and no custom domain in the file.
