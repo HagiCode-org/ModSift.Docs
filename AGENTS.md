@@ -24,8 +24,8 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 | --- | --- |
 | `.codex` | omit: agent configuration of the source repository |
 | `.env.example` | omit: no environment override is needed |
-| `.gitea` | omit: hub relay workflow of the source repository |
-| `.github` | rewrite: docs-ci.yml only; docs-deploy-gh-pages.yml, indexnow.yml and gh-pages/ omitted |
+| `.gitea` | copy: `workflows/sync-main.yml` only (added with the deployment workflow) |
+| `.github` | rewrite: docs-ci.yml, docs-deploy-gh-pages.yml (no warmup) and gh-pages/wrangler.jsonc; indexnow.yml and gh-pages/esa.jsonc omitted |
 | `.gitignore` | copy |
 | `.hagicode` | omit: MonoSpecs and task configuration |
 | `.hagihub` | omit: hub settings |
@@ -85,11 +85,11 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 | `shared/` | Omitted. Its files are desktop and store helpers that no kept code imports. |
 | `translations/` tooling | Omitted. en-US pages are authored directly under `src/content/docs/en-US/`. |
 
-## Placeholder domain
+## Site domain
 
 - Location: `site.config.mjs` (`SITE_URL`, `SITE_BASE`). It is the only file that may name a host (`verify-residue`).
-- Value: `https://modsift-docs.placeholder.invalid`. The `.invalid` TLD never resolves, so no build can ship a real address by accident.
-- Replace it before any deployment. Canonical links, sitemap, RSS and `robots.txt` all follow it.
+- Value: `https://modsift.hagicode.com`, served by the Cloudflare Worker `modsift-docs` as its custom domain. Canonical links, sitemap, RSS and `robots.txt` all follow it.
+- The hostname had no DNS record on 2026-12-06; the custom domain is attached to the Worker in Cloudflare after the Worker exists.
 
 ## Analytics status (D5)
 
@@ -97,13 +97,19 @@ Disabled. There is no measurement ID, tag, hagilight plugin or analytics compone
 
 ## Deployment workflow status (D6)
 
-Not enabled. `docs-deploy-gh-pages.yml` was not copied, so the repository has no deploy trigger. `.github/workflows/docs-ci.yml` only builds and verifies on push and pull request. `indexnow.yml` was not copied.
+Workflow files added; the Cloudflare side is not connected yet.
+
+- `.github/workflows/docs-deploy-gh-pages.yml`: on push to `main` (and manually) it runs the same gates as CI, builds, and publishes `dist/` plus `.github/gh-pages/wrangler.jsonc` to the `gh-pages` branch (orphan, force). It never calls Cloudflare.
+- `.github/gh-pages/wrangler.jsonc`: Worker `modsift-docs`, static assets from `./dist`. No `esa.jsonc` (no Alibaba ESA target) and no custom domain in the file.
+- `.gitea/workflows/sync-main.yml`: the hub relay (NAS `main` to GitHub `main`, fast-forward only, needs the secret `GH_SYNC_TOKEN`). Copied from `repos/SuperDucky.Docs`.
+- Cloudflare: the Worker `modsift-docs` (custom domain `modsift.hagicode.com`) must be created in the account and connected to this repository with Workers Builds (branch `gh-pages`, deploy command `npx wrangler deploy`), the same way as `superducky-docs`. Not done yet; it needs a dry run and the owner's yes (see the `cloudflare` skill).
+- `indexnow.yml` was not copied.
 
 ## Pending decisions
 
-1. Site domain: placeholder in `site.config.mjs` (see above).
+1. ~~Site domain~~: decided, `modsift.hagicode.com` (see above).
 2. Google Analytics: disabled, pending the hagilight shared measurement ID decision.
-3. Deployment method: none enabled.
+3. Deployment method: gh-pages plus Cloudflare Worker `modsift-docs` (workflow written; Worker connection and first `gh-pages` publication pending).
 4. Download location for the Windows and Linux installers, which depends on the release channel.
 5. Feedback channel (named in the FAQ and the welcome post).
 6. Logo, favicon and brand colours: neutral placeholders in `src/assets/logo.svg`, `public/logo.svg`, `public/favicon.svg` and `src/styles/starlight-override.css`.
@@ -121,7 +127,7 @@ Each statement below is kept out of the pages until it is confirmed:
 
 ## Repository workflow (NAS sync-main reminder)
 
-This repository follows the `local-hub-source` form: the NAS is the source and relays to GitHub. Before any deployment workflow creates a `gh-pages` branch or tags on GitHub, the NAS-to-GitHub sync must change from a whole-repository push mirror to sync-main (scenario 2). The user performs that change on the NAS.
+This repository follows the `local-hub-source` form: the NAS is the source and relays to GitHub. `.github/workflows/docs-deploy-gh-pages.yml` creates a `gh-pages` branch on GitHub, so the NAS-to-GitHub sync must first change from a whole-repository push mirror to sync-main (scenario 2), which `.gitea/workflows/sync-main.yml` implements. Otherwise the mirror would delete `gh-pages`. The user performs that change on the NAS (secret `GH_SYNC_TOKEN`, mirror removal).
 
 ## Working Directory
 

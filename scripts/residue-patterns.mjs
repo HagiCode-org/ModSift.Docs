@@ -8,7 +8,8 @@ export const RESIDUE_PATTERNS = [
   { name: "previous product name", regex: new RegExp("Super" + "Ducky", "i") },
   { name: "previous product name (zh)", regex: new RegExp("超级" + "丫丫") },
   { name: "former brand name", regex: new RegExp("Hagi" + "Code") },
-  { name: "former site or repository", regex: new RegExp("hagi" + "code\\.com|hagi" + "code-org|sd\\." + "hagi" + "code", "i") },
+  // The site's own domain is a subdomain of the parent brand domain, so that one host is allowed.
+  { name: "former site or repository", regex: new RegExp("(?<!modsift\\.)hagi" + "code\\.com|hagi" + "code-org|sd\\." + "hagi" + "code", "i") },
   { name: "shared analytics library", regex: new RegExp("hagi" + "light", "i") },
   { name: "Steam store product link", regex: /store\.steampowered\.com\/app\// },
 ]
