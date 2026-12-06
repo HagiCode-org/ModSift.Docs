@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T05:45:00Z",
+  "title": "Design System: ModSift Docs",
+  "extensions": {
+    "colorMeta": {
+      "seal-accent": {
+        "role": "primary",
+        "displayName": "Tamper Seal Terracotta",
+        "canonical": "#a83c1a",
+        "tonalRamp": [
+          "oklch(22% 0.06 34)",
+          "oklch(32% 0.09 34)",
+          "oklch(42% 0.12 34)",
+          "oklch(50% 0.14 34)",
+          "oklch(60% 0.13 34)",
+          "oklch(72% 0.10 34)",
+          "oklch(85% 0.05 34)",
+          "oklch(96% 0.015 34)"
+        ]
+      },
+      "seal-accent-hover": {
+        "role": "primary",
+        "displayName": "Seal Terracotta Deep",
+        "canonical": "#8f3214",
+        "tonalRamp": [
+          "oklch(20% 0.06 33)",
+          "oklch(29% 0.09 33)",
+          "oklch(38% 0.12 33)",
+          "oklch(45% 0.13 33)",
+          "oklch(56% 0.12 33)",
+          "oklch(69% 0.09 33)",
+          "oklch(83% 0.05 33)",
+          "oklch(95% 0.015 33)"
+        ]
+      },
+      "seal-accent-ink": {
+        "role": "primary",
+        "displayName": "Seal White Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(16% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(82% 0 0)",
+          "oklch(92% 0 0)",
+          "oklch(99% 0 0)"
+        ]
+      },
+      "seal-tint": {
+        "role": "primary",
+        "displayName": "Seal Paper Tint",
+        "canonical": "#fdf6f3",
+        "tonalRamp": [
+          "oklch(20% 0.02 35)",
+          "oklch(32% 0.025 35)",
+          "oklch(44% 0.03 35)",
+          "oklch(58% 0.03 35)",
+          "oklch(72% 0.025 35)",
+          "oklch(84% 0.02 35)",
+          "oklch(92% 0.015 35)",
+          "oklch(97% 0.01 35)"
+        ]
+      },
+      "desk-ground": {
+        "role": "neutral",
+        "displayName": "Harbor Desk Ground",
+        "canonical": "#eef1f2",
+        "tonalRamp": [
+          "oklch(18% 0.008 220)",
+          "oklch(30% 0.009 220)",
+          "oklch(44% 0.010 220)",
+          "oklch(58% 0.010 220)",
+          "oklch(72% 0.009 220)",
+          "oklch(84% 0.007 220)",
+          "oklch(92% 0.005 220)",
+          "oklch(96% 0.004 220)"
+        ]
+      },
+      "manifest-surface": {
+        "role": "neutral",
+        "displayName": "Manifest Sheet Surface",
+        "canonical": "#fafbfc",
+        "tonalRamp": [
+          "oklch(18% 0.005 230)",
+          "oklch(30% 0.006 230)",
+          "oklch(44% 0.006 230)",
+          "oklch(58% 0.006 230)",
+          "oklch(72% 0.005 230)",
+          "oklch(85% 0.004 230)",
+          "oklch(93% 0.003 230)",
+          "oklch(98% 0.002 230)"
+        ]
+      },
+      "manifest-recessed": {
+        "role": "neutral",
+        "displayName": "Recessed Dock Slate",
+        "canonical": "#e3e8eb",
+        "tonalRamp": [
+          "oklch(18% 0.010 225)",
+          "oklch(30% 0.011 225)",
+          "oklch(44% 0.012 225)",
+          "oklch(58% 0.012 225)",
+          "oklch(71% 0.011 225)",
+          "oklch(83% 0.009 225)",
+          "oklch(91% 0.008 225)",
+          "oklch(95% 0.005 225)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Harbor Ink Primary",
+        "canonical": "#101923",
+        "tonalRamp": [
+          "oklch(16% 0.022 245)",
+          "oklch(24% 0.024 245)",
+          "oklch(34% 0.024 245)",
+          "oklch(46% 0.022 245)",
+          "oklch(58% 0.018 245)",
+          "oklch(72% 0.014 245)",
+          "oklch(84% 0.009 245)",
+          "oklch(95% 0.004 245)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Slate Ink Secondary",
+        "canonical": "#3c4b59",
+        "tonalRamp": [
+          "oklch(18% 0.024 240)",
+          "oklch(28% 0.028 240)",
+          "oklch(40% 0.030 240)",
+          "oklch(52% 0.028 240)",
+          "oklch(64% 0.022 240)",
+          "oklch(76% 0.016 240)",
+          "oklch(87% 0.010 240)",
+          "oklch(95% 0.005 240)"
+        ]
+      },
+      "ink-quiet": {
+        "role": "neutral",
+        "displayName": "Quiet Label Ink",
+        "canonical": "#536270",
+        "tonalRamp": [
+          "oklch(18% 0.020 240)",
+          "oklch(29% 0.024 240)",
+          "oklch(41% 0.026 240)",
+          "oklch(49% 0.026 240)",
+          "oklch(62% 0.022 240)",
+          "oklch(75% 0.015 240)",
+          "oklch(86% 0.009 240)",
+          "oklch(95% 0.004 240)"
+        ]
+      },
+      "harbor-rule": {
+        "role": "neutral",
+        "displayName": "Harbor Hairline Rule",
+        "canonical": "#c7d1d8",
+        "tonalRamp": [
+          "oklch(18% 0.014 235)",
+          "oklch(30% 0.016 235)",
+          "oklch(44% 0.017 235)",
+          "oklch(58% 0.017 235)",
+          "oklch(72% 0.016 235)",
+          "oklch(85% 0.014 235)",
+          "oklch(91% 0.009 235)",
+          "oklch(96% 0.004 235)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline with balanced wrapping across desktop and mobile."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major below-the-fold section titles for game scope, workflow, and pending boundaries."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Inspector ledger header and ordered workflow step headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bilingual explanatory copy and scope descriptions with CJK-first font precedence."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabular monospace rule codes, IL offsets, column headers, and SHA-256 digests."
+      }
+    },
+    "shadows": [
+      {
+        "name": "inset-seal-hairline",
+        "value": "inset 0 1px 0 #a83c1a, inset 0 -1px 0 #a83c1a",
+        "purpose": "Marks the active selected report row inside the inspector ledger without drop shadows or layout shift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary deceleration curve for color transitions, panel entries, and View Transitions."
+      },
+      {
+        "name": "duration-ui",
+        "value": "180ms",
+        "purpose": "Interactive hover and selection color transitions on links, buttons, tabs, and report rows."
+      },
+      {
+        "name": "duration-panel-entry",
+        "value": "220ms",
+        "purpose": "Opacity and 6px vertical settle on newly revealed inspector tab panels via @starting-style."
+      },
+      {
+        "name": "duration-view-transition-panel",
+        "value": "240ms",
+        "purpose": "Crossfade duration for the inspector body View Transition group."
+      },
+      {
+        "name": "duration-view-transition-seal",
+        "value": "260ms",
+        "purpose": "Morph duration for the active tab seal code badge across inspector tabs."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Collapses transitions and disables View Transitions when prefers-reduced-motion: reduce is active."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "980px"
+      },
+      {
+        "name": "mobile",
+        "value": "680px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Seal Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary hero CTA reserved for launching the first-scan path with a tamper-seal terracotta fill.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#first-scan\"><span>开始第一次扫描</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 8h10M9.5 4.5L13 8l-3.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.8rem 1.35rem; background-color: var(--seal-accent, #a83c1a); color: var(--seal-accent-ink, #ffffff); border: 1.5px solid var(--seal-accent, #a83c1a); border-radius: 6px; font-family: var(--font-display, \"Barlow\", system-ui, sans-serif); font-weight: 600; font-size: 1rem; text-decoration: none; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background-color: var(--seal-accent-hover, #8f3214); border-color: var(--seal-accent-hover, #8f3214); color: var(--seal-accent-ink, #ffffff); } .ds-btn-primary:focus-visible { outline: 2px solid var(--seal-accent, #a83c1a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Manifest Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined paper-surface secondary button inverting to deep harbor ink on hover.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#product-overview\"><span>阅读产品概览</span></a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.78rem 1.15rem; background-color: var(--manifest-surface, #fafbfc); color: var(--ink-primary, #101923); border: 1px solid var(--harbor-rule-strong, #101923); border-radius: 6px; font-family: var(--font-display, \"Barlow\", system-ui, sans-serif); font-weight: 600; font-size: 0.96875rem; text-decoration: none; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background-color: var(--ink-primary, #101923); color: var(--manifest-surface, #fafbfc); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--seal-accent, #a83c1a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Masthead & Locale Switch",
+      "kind": "nav",
+      "refersTo": "locale-switch",
+      "description": "Single-row top masthead with geometric seal mark, quiet navigation links, and bordered locale toggle.",
+      "html": "<header class=\"ds-masthead\"><div class=\"ds-masthead-inner\"><a class=\"ds-brand-mark\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" fill=\"none\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"25\" height=\"25\" rx=\"4\" stroke=\"#101923\" stroke-width=\"2\" /><path d=\"M7 9.5H21M7 14H16M7 18.5H13\" stroke=\"#101923\" stroke-width=\"1.75\" stroke-linecap=\"round\" /><circle cx=\"19.5\" cy=\"18.5\" r=\"3\" fill=\"#a83c1a\" /></svg><span>ModSift Docs</span></a><nav class=\"ds-nav\"><a href=\"#overview\">产品概览</a><a href=\"#start\">快速开始</a><a class=\"ds-locale-switch\" href=\"#en\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\" stroke=\"currentColor\" stroke-width=\"1.5\" /><path d=\"M2 8h12M8 1.75c1.8 1.8 1.8 10.7 0 12.5M8 1.75c-1.8 1.8-1.8 10.7 0 12.5\" stroke=\"currentColor\" stroke-width=\"1.35\" /></svg><span>English</span></a></nav></div></header>",
+      "css": ".ds-masthead { border-bottom: 1.5px solid var(--ink-primary, #101923); background-color: var(--manifest-surface, #fafbfc); padding-inline: 1.25rem; } .ds-masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4rem; } .ds-brand-mark { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--ink-primary, #101923); text-decoration: none; font-family: var(--font-display, \"Barlow\", system-ui, sans-serif); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.015em; } .ds-nav { display: flex; align-items: center; gap: 0.25rem 1.25rem; } .ds-nav a { color: var(--ink-secondary, #3c4b59); text-decoration: none; font-size: 0.9375rem; font-weight: 500; padding-block: 0.35rem; transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover { color: var(--seal-accent, #a83c1a); } .ds-nav a:focus-visible { outline: 2px solid var(--seal-accent, #a83c1a); outline-offset: 3px; } .ds-nav .ds-locale-switch { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.32rem 0.7rem; border: 1px solid var(--harbor-rule-strong, #101923); border-radius: 4px; color: var(--ink-primary, #101923); font-family: var(--font-display, \"Barlow\", system-ui, sans-serif); font-weight: 600; font-size: 0.875rem; } .ds-nav .ds-locale-switch:hover { background-color: var(--ink-primary, #101923); color: var(--manifest-surface, #fafbfc); }"
+    },
+    {
+      "name": "Inspector Slice Tabs",
+      "kind": "nav",
+      "refersTo": "inspector-tab",
+      "description": "Three-column docked tab bar with inverted ink active slice and terracotta seal code badge.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button type=\"button\" role=\"tab\" class=\"ds-tab\" aria-selected=\"true\"><span>规则命中</span><span class=\"ds-tab-code\">MATCHES</span></button><button type=\"button\" role=\"tab\" class=\"ds-tab\" aria-selected=\"false\"><span>覆盖范围</span><span class=\"ds-tab-code\">COVERAGE</span></button><button type=\"button\" role=\"tab\" class=\"ds-tab\" aria-selected=\"false\"><span>快照指纹</span><span class=\"ds-tab-code\">SHA-256</span></button></div>",
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--ink-primary, #101923); background-color: var(--manifest-recessed, #e3e8eb); } .ds-tab { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; padding: 0.75rem 0.95rem; border: 0; border-right: 1px solid var(--harbor-rule, #c7d1d8); background-color: transparent; color: var(--ink-quiet, #536270); font-size: 0.9rem; font-weight: 600; cursor: pointer; text-align: left; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tab:last-child { border-right: 0; } .ds-tab:hover { color: var(--ink-primary, #101923); background-color: var(--manifest-surface, #fafbfc); } .ds-tab:focus-visible { outline: 2px solid var(--seal-accent, #a83c1a); outline-offset: -2px; } .ds-tab[aria-selected=\"true\"] { background-color: var(--ink-primary, #101923); color: var(--manifest-surface, #fafbfc); } .ds-tab-code { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.78; } .ds-tab[aria-selected=\"true\"] .ds-tab-code { color: var(--seal-accent-ink, #ffffff); background-color: var(--seal-accent, #a83c1a); padding: 0.12rem 0.4rem; border-radius: 3px; opacity: 1; }"
+    },
+    {
+      "name": "Report Row & Gap Ledger",
+      "kind": "card",
+      "refersTo": "status-badge",
+      "description": "Interactive report rows distinguishing active solid analyzed items from dashed coverage gap entries.",
+      "html": "<div class=\"ds-report-rows\"><button type=\"button\" class=\"ds-report-row\" aria-pressed=\"true\" data-status=\"analyzed\"><span class=\"ds-row-code\">ANALYZED</span><span class=\"ds-row-subject\">DuckovHud.dll（info.ini 指定入口）</span><span class=\"ds-row-meta\"><span class=\"ds-row-detail\">已分析</span><span class=\"ds-row-badge\">实线已覆</span></span></button><button type=\"button\" class=\"ds-report-row\" aria-pressed=\"false\" data-status=\"gap\"><span class=\"ds-row-code\">GAP-01</span><span class=\"ds-row-subject\">NativeAudioBridge.dll</span><span class=\"ds-row-meta\"><span class=\"ds-row-detail\">未覆盖的本机二进制文件</span><span class=\"ds-row-badge\">虚线缺口</span></span></button></div>",
+      "css": ".ds-report-rows { display: flex; flex-direction: column; border: 1.5px solid var(--ink-primary, #101923); border-radius: 10px; overflow: hidden; } .ds-report-row { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; gap: 0.65rem 0.85rem; align-items: center; width: 100%; padding: 0.78rem 1.15rem; background-color: var(--manifest-surface, #fafbfc); border: 0; border-bottom: 1px solid var(--harbor-rule, #c7d1d8); color: var(--ink-primary, #101923); text-align: left; cursor: pointer; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-report-row:last-child { border-bottom: 0; } .ds-report-row[data-status=\"gap\"] { border-bottom-style: dashed; border-bottom-color: var(--ink-quiet, #536270); background-color: var(--desk-ground, #eef1f2); } .ds-report-row:hover { background-color: var(--manifest-recessed, #e3e8eb); } .ds-report-row:focus-visible { outline: 2px solid var(--seal-accent, #a83c1a); outline-offset: -2px; } .ds-report-row[aria-pressed=\"true\"] { background-color: #fdf6f3; box-shadow: inset 0 1px 0 var(--seal-accent, #a83c1a), inset 0 -1px 0 var(--seal-accent, #a83c1a); } .ds-report-row[aria-pressed=\"false\"] { opacity: 0.84; } .ds-row-code, .ds-row-subject, .ds-row-detail { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-variant-numeric: tabular-nums; } .ds-row-code { font-size: 0.8125rem; font-weight: 500; } .ds-row-subject { font-size: 0.84375rem; } .ds-row-meta { display: inline-flex; align-items: center; gap: 0.45rem; } .ds-row-detail { font-size: 0.78125rem; color: var(--ink-secondary, #3c4b59); } .ds-row-badge { display: inline-flex; align-items: center; padding: 0.16rem 0.48rem; border-radius: 3px; border: 1px solid var(--harbor-rule, #c7d1d8); font-size: 0.75rem; font-weight: 600; color: var(--ink-secondary, #3c4b59); background-color: var(--desk-ground, #eef1f2); } .ds-report-row[aria-pressed=\"true\"] .ds-row-badge { background-color: var(--seal-accent, #a83c1a); border-color: var(--seal-accent, #a83c1a); color: var(--seal-accent-ink, #ffffff); }"
+    },
+    {
+      "name": "SHA-256 Snapshot Seal Box",
+      "kind": "custom",
+      "description": "Docked snapshot integrity strip toggling between solid valid match and dashed terracotta stale state.",
+      "html": "<div class=\"ds-seal-box\" data-stale=\"false\"><div class=\"ds-seal-top\"><span class=\"ds-seal-status\">有效报告 · 指纹匹配</span><button type=\"button\" class=\"ds-seal-toggle\">模拟模组更新后</button></div><p class=\"ds-seal-hash\">e3b0c442 98fc1c14 9afbf4c8 996fb924 27ae41e4 649b934c a495991b 7852b855</p><p class=\"ds-seal-subnote\">当前本地文件与报告快照 SHA-256 一致，可核对本份报告内容。</p></div>",
+      "css": ".ds-seal-box { padding: 0.9rem 1.15rem; background-color: var(--desk-ground, #eef1f2); border-top: 1px solid var(--harbor-rule, #c7d1d8); } .ds-seal-box[data-stale=\"true\"] { border-top: 1.5px dashed var(--seal-accent, #a83c1a); background-color: #fdf6f3; } .ds-seal-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.55rem; } .ds-seal-status { font-family: var(--font-display, \"Barlow\", system-ui, sans-serif); font-size: 0.875rem; font-weight: 700; color: var(--ink-primary, #101923); } .ds-seal-box[data-stale=\"true\"] .ds-seal-status { color: var(--seal-accent, #a83c1a); } .ds-seal-toggle { padding: 0.3rem 0.7rem; border: 1px solid var(--ink-primary, #101923); border-radius: 4px; background-color: var(--manifest-surface, #fafbfc); color: var(--ink-primary, #101923); font-size: 0.8125rem; font-weight: 600; cursor: pointer; } .ds-seal-toggle:hover { background-color: var(--ink-primary, #101923); color: var(--manifest-surface, #fafbfc); } .ds-seal-toggle:focus-visible { outline: 2px solid var(--seal-accent, #a83c1a); outline-offset: 3px; } .ds-seal-hash { margin: 0; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.8125rem; line-height: 1.5; font-variant-numeric: tabular-nums; word-break: break-all; color: var(--ink-primary, #101923); } .ds-seal-subnote { margin: 0.45rem 0 0; font-size: 0.84375rem; color: var(--ink-secondary, #3c4b59); }"
+    },
+    {
+      "name": "Spec Ledger",
+      "kind": "card",
+      "description": "Flush-edged definition ledger with strong top rule and tabular monospace factual summary rows.",
+      "html": "<dl class=\"ds-spec-ledger\"><div class=\"ds-spec-row\"><dt>支持游戏</dt><dd>逃离鸭科夫 · 深空当铺</dd></div><div class=\"ds-spec-row\"><dt>运行平台</dt><dd>Windows x64 · Linux x64</dd></div><div class=\"ds-spec-row\"><dt>输出原则</dt><dd>仅陈述事实，不作结论</dd></div></dl>",
+      "css": ".ds-spec-ledger { margin: 0; padding: 0; border-top: 1.5px solid var(--ink-primary, #101923); background-color: var(--manifest-surface, #fafbfc); border-inline: 1px solid var(--harbor-rule, #c7d1d8); border-bottom: 1px solid var(--harbor-rule, #c7d1d8); } .ds-spec-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.65rem 0.9rem; border-top: 1px solid var(--harbor-rule, #c7d1d8); align-items: baseline; } .ds-spec-row:first-child { border-top: 0; } .ds-spec-row dt { font-size: 0.8125rem; font-weight: 600; color: var(--ink-quiet, #536270); } .ds-spec-row dd { margin: 0; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--ink-primary, #101923); }"
+    },
+    {
+      "name": "Workflow Step Card",
+      "kind": "card",
+      "description": "Ordered onboarding card pairing a crisp 4px-radius step counter with explanatory text and guide link.",
+      "html": "<div class=\"ds-workflow-card\"><div><div class=\"ds-workflow-head\"><span class=\"ds-workflow-num\">1</span><h3>准备与安装</h3></div><p>确认对应游戏与模组已通过 Steam 创意工坊安装在本机，获取 ModSift 并启动。</p></div><a class=\"ds-workflow-link\" href=\"#install\"><span>下载与安装</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8h9M9 4.5L12.5 8 9 11.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></div>",
+      "css": ".ds-workflow-card { background-color: var(--manifest-surface, #fafbfc); border: 1px solid var(--harbor-rule, #c7d1d8); border-radius: 8px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; } .ds-workflow-head { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.55rem; } .ds-workflow-num { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--ink-primary, #101923); border-radius: 4px; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.875rem; font-weight: 500; color: var(--ink-primary, #101923); } .ds-workflow-card h3 { margin: 0; font-family: var(--font-display, \"Barlow\", system-ui, sans-serif); font-size: 1.125rem; font-weight: 700; color: var(--ink-primary, #101923); } .ds-workflow-card p { margin: 0; font-size: 0.9375rem; color: var(--ink-secondary, #3c4b59); } .ds-workflow-link { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.9375rem; color: var(--ink-primary, #101923); } .ds-workflow-link:hover { color: var(--seal-accent, #a83c1a); } .ds-workflow-link:focus-visible { outline: 2px solid var(--seal-accent, #a83c1a); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Customs Manifest & Seal Desk",
+    "overview": "ModSift Docs translates technical mod-inspection documentation into the tactile clarity of a harbor inspection manifest and tamper-seal ledger. Rather than dressing documentation in promotional gradients or alarmist severity colors, the interface rests on cool mineral paper grounds and deep navy-charcoal ink, letting structural borders, fixed-width coordinates, and explicit solid-versus-dashed coverage lines carry the analytical weight.\n\nInformation density is calibrated for players verifying Steam Workshop mods without reverse-engineering expertise. A single terracotta seal accent is withheld from passive decoration and reserved strictly for the primary scan action, active inspection seals, keyboard focus rings, and snapshot mismatch indicators, ensuring every chromatic signal reads as an operational state rather than a subjective risk rating.",
+    "keyCharacteristics": [
+      "Cool harbor paper surfaces paired with high-contrast navy-charcoal ink and zero ambient drop shadows.",
+      "Single-hue terracotta tamper-seal accent reserved exclusively for primary action, active selection locks, focus indicators, and stale snapshot states.",
+      "Solid versus dashed hairline rule grammar distinguishing verified analyzed assemblies from uncovered gaps and pending boundaries.",
+      "Self-hosted geometric sans display headings paired with CJK-first body typography and tabular monospace coordinates."
+    ],
+    "rules": [
+      {
+        "name": "The Single Seal Accent Rule",
+        "body": "Keep the terracotta seal color confined to primary actions, active inspection locks, keyboard focus rings, and stale-hash warnings; never introduce secondary status hues such as green, amber, or red ratings.",
+        "section": "colors"
+      },
+      {
+        "name": "The Solid-vs-Dashed Rule",
+        "body": "Use solid `1px` or `1.5px` rules for analyzed assemblies and confirmed structures, and dashed `1px` or `1.5px` rules exclusively for coverage gaps, unsupported notices, stale snapshots, and pending documentation boundaries.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Coordinate Rule",
+        "body": "Render every rule code, IL offset, spec ledger value, and SHA-256 digest in `JetBrains Mono` with `tabular-nums` so columns align vertically across rows without jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Ledger Rule",
+        "body": "Never apply ambient or offset drop shadows to cards, buttons, or panels; separate overlapping planes strictly with tonal paper contrast and crisp solid or dashed hairline borders.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Tamper Seal Terracotta (`#a83c1a`) restricted to primary action, active tab/row selection, focus outlines, and stale-hash warnings so it retains operational authority.",
+      "Do mark coverage gaps, unsupported items, stale snapshots, and pending boundaries with dashed borders (`1px` or `1.5px` dashed) in contrast to solid analyzed rows.",
+      "Do render every rule ID, IL offset, entry point, and SHA-256 digest in `JetBrains Mono` with `tabular-nums` alignment.",
+      "Do pair every interactive inspector row and button with explicit `:hover` and `2px` `:focus-visible` states and collapse motion to `0.01ms` under `prefers-reduced-motion`.",
+      "Do use inline SVGs for structural icons and geometric brand marks without external icon font dependencies."
+    ],
+    "donts": [
+      "Don't introduce ambient or hard offset drop shadows on cards, buttons, or inspector frames.",
+      "Don't add secondary semantic status colors (such as green, yellow, or red badges) that imply risk grades or automated conclusions.",
+      "Don't use decorative kickers, uppercase eyebrow slogans above headlines, or promotional feature-card grids.",
+      "Don't leave placeholder neutral gray tokens (`#374151`, `#4b5563`, `#6b7280`) unmigrated on documentation surfaces or brand assets."
+    ]
+  }
+}
