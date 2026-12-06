@@ -119,7 +119,7 @@ Workflow files added; the Cloudflare side is not connected yet.
 Each statement below is kept out of the pages until it is confirmed:
 
 - Offline use (`user-guide/offline-use`): the offline acceptance check of `modsift-v0-1-offline-workshop-scanner` has not run yet, so the page makes no claim.
-- Privacy (`user-guide/privacy`): whether any data leaves the machine is not confirmed, so the page makes no claim.
+- Privacy (`user-guide/privacy`) and the licence agreement (`user-guide/terms`): written 2026-12-06 from SuperDucky's in-app agreements (same sections), with the analytics parts replaced by what the ModSift code does: no telemetry, no network requests of its own (the renderer CSP allows only `'self'`), local reports, a staging copy deleted after each scan, names read through the Steam client. Microsoft Store uses these pages as its privacy policy and terms. Re-check the privacy page whenever the app gains a network call, telemetry or an updater. The contact line points to the Store page's support contact until a feedback channel is decided (pending decision 5). The licence clauses (no modification or distribution) come from SuperDucky and must be reconciled with the AGPL-3.0 code listed in the app's NOTICE before public release.
 - UI labels in the quick start (for example "Scan all unscanned mods") must match the shipped application.
 - The scope tables in `user-guide/scan-scope-and-coverage` are carried over from the SuperDucky scan document. Confirm them against the ModSift v0.1 scanner adapters.
 - The English game names "Deep Space Storehouse" and "Escape from Duckov" follow the change proposal; confirm the official English titles.

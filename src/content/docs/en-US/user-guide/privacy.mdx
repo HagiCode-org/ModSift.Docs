@@ -1,10 +1,88 @@
 ---
-title: "Privacy"
-description: "This page records only data behaviour that has been confirmed."
+title: "Privacy Policy"
+description: "ModSift collects no data: no telemetry, no accounts, no ads. Where data lives on your computer, and when the app reads Workshop names through the Steam client."
 sidebar:
   order: 7
 ---
 
-This page records only data behaviour that has been confirmed.
+**Last updated**: December 2026
+**Version**: 0.1.0
 
-Until it is confirmed, this page says nothing about whether data leaves this computer. Statements still awaiting confirmation are listed in the repository's `AGENTS.md`, and they are added to this page only after confirmation.
+Welcome to ModSift. We take your privacy seriously. This privacy policy explains what information ModSift handles, where it stays, and what we do with it.
+
+By using this software, you confirm that you have read, understood and agreed to all of the terms of this privacy policy.
+
+## 1. We do not collect data
+
+ModSift does not send any data to us:
+
+- no telemetry, usage statistics or crash reports;
+- no accounts, sign-in or user identifiers;
+- no advertising and no third-party analytics service;
+- the app itself does not send scan content to the internet. The interface loads only resources that ship inside the app.
+
+### 1.1 Data we do not collect
+
+- **Personally identifiable information**: name, email address, phone number, postal address and similar details
+- **User identifiers**: user IDs, device IDs and similar values that persist between launches
+- **Sensitive information**: passwords, keys, credit card information and similar data
+- **Content and paths**: file paths, folder names, mod names, Steam Workshop titles and search text
+- **Error text**: error messages and stack traces
+
+## 2. Data on your device
+
+ModSift keeps the following on your computer. None of it is sent to us:
+
+- scan reports: rule matches, coverage, the SHA-256 fingerprint of the scanned files, scanner and rule versions, and the C# snippets of the matched code;
+- the Workshop name cache (`workshop-titles.json`);
+- a temporary copy of a mod's files while it is being scanned. The copy is deleted when the scan ends.
+
+The data is kept in the app's data folder. The Microsoft Store version is a packaged app, and Windows may redirect what it writes into the app's own storage. You can remove the data by uninstalling the app and deleting its data folder.
+
+ModSift only reads Steam Workshop content (`steamapps/workshop/content`) and never changes your mod files.
+
+## 3. Network requests
+
+ModSift itself sends no requests to us or to any analytics service. Scanning runs on your computer with the scanner that ships with the app and needs no network connection.
+
+### 3.1 Steam Workshop
+
+To show mod names, ModSift reads Workshop information through your running Steam client (read-only queries). When Steam is not running, this is skipped and retried later. Scanning is not affected.
+
+- We do not control Steam's data handling practices
+- Steam's privacy policy is set independently by Valve Corporation
+- We recommend reading Steam's privacy policy to understand how it handles data
+
+### 3.2 Third-party components
+
+The software includes third-party components, such as the .NET runtime and the scanning components that ship with the app. They are subject to their own licences; see NOTICE in the repository.
+
+## 4. Children's privacy
+
+The software is not intended for children under 16. Because ModSift does not collect personal information, it does not knowingly collect personal information from children under 16.
+
+## 5. Your rights
+
+Because ModSift does not collect personal information, there is no data about you held by us to access, correct or delete. Data stored on your device remains under your control.
+
+## 6. Changes to this privacy policy
+
+We reserve the right to amend this privacy policy at any time. An amended policy takes effect when it is published on this page. Continuing to use the software means you accept the amended privacy policy.
+
+## 7. Contact us
+
+If you have any questions, comments or suggestions about this privacy policy, please contact us through the support contact shown on the ModSift page in the Microsoft Store. We will reply within a reasonable time.
+
+## 8. Validity and scope
+
+### 8.1 Scope
+
+This privacy policy applies to the ModSift application and its related services.
+
+### 8.2 Relationship to other agreements
+
+This privacy policy supplements the [End User License Agreement](/en-US/user-guide/terms/). If the two conflict, this privacy policy prevails.
+
+### 8.3 Entire agreement
+
+This privacy policy constitutes the entire agreement between you and the ModSift development team regarding privacy protection.
