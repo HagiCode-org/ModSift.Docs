@@ -45,7 +45,7 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 | `pnpm-lock.yaml` | regenerate with pnpm install |
 | `pnpm-workspace.yaml` | copy, trimmed allowBuilds |
 | `prompts` | omit: leftover (D3) |
-| `public` | rewrite: placeholder logo and favicon; version-index.json, .htaccess and IndexNow key omitted |
+| `public` | rewrite: the ModSift logo, favicon and apple-touch icon; version-index.json, .htaccess and IndexNow key omitted |
 | `r2-images.manifest.json` | omit: R2 image library |
 | `readme-assets` | omit: README media of the source repository |
 | `redirects.json` | copy: empty map, no legacy paths |
@@ -69,7 +69,7 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 - Two locales only: `zh-CN` at the root route (content baseline) and `en-US`. The generator's UI strings base is `en-US` (its hard constraint), with `zh-CN` as the target locale in `hagi18n.yaml`.
 - Content is ModSift's own: product overview, quick start (2), user guide (7), FAQ, release notes (empty), one welcome blog post, in both locales with identical slugs.
 - Sidebar is built by `src/config/sidebar.ts`, which omits any category with no pages (task 1.7).
-- No hagilight plugin, no hagilight discovery integration, no partytown, no React, no custom component overrides, no link-check cache, no tips snapshot, no structured articles, no R2 images, no screenshots, no store pages, no DLC, legal or wizard material.
+- HagiLight (`@hagicode/hagilight`, `-core`, `-starlight`, pinned to the same version as `repos/SuperDucky.Docs`) supplies the shared header, footer, language chooser, theme picker, 404 page, SEO, RSS, `llms.txt` and site metadata; see "HagiLight" below. No partytown, no React, no custom component overrides, no link-check cache, no tips snapshot, no structured articles, no R2 images, no screenshots, no store pages, no DLC, legal or wizard material.
 - The blog integration no longer generates a tags route (`src/integrations/starlight-blog-no-tags/index.mjs`), since ModSift publishes no tags.
 - The landing pages and `robots.txt` read the placeholder domain from `site.config.mjs`; neither hard-codes a host.
 - Content collection IDs keep the directory case, so `en-US/` pages route to `/en-US/`.
@@ -91,9 +91,33 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 - Value: `https://modsift.hagicode.com`, served by the Cloudflare Worker `modsift-docs` as its custom domain. Canonical links, sitemap, RSS and `robots.txt` all follow it.
 - The custom domain is attached to the Worker in Cloudflare (see Deployment workflow status).
 
+## HagiLight
+
+`astro.config.mjs` registers the `@hagicode/hagilight-starlight` plugin (with `hagilightSchema` added to the docs schema in `src/content.config.ts`) and the `@hagicode/hagilight/integration` discovery integration. Locales are the HagiLight entry for each language, overridden by this site's own label and lang, so `zh-CN` stays on the root route.
+
+Configuration decisions:
+
+- `links.siteId` is `modsift-docs`. The shared footer catalog points at the parent product, so `links` removes its download, Docker and product-docs links (`downloadClient`, `microsoftStore`, `dockerCompose`, `productDocs`), the parent's QQ group and Discord (`qqGroup`, `discord`) and the sister product's store listing, and overrides `github`, `issueFeedback` and `support` to the release mirror (`RELEASE_REPO_URL`, `ISSUES_URL` in `site.config.mjs`) and `/user-guide/get-help/`. What stays is the family structure: header, related sites, about, blog, sitemap and RSS, filings and the copyright line.
+- `hagicodePromotion` (end-of-article introduction) and `promoto` (floating banner) are off: both promote the parent product.
+- The footer brand statement and the related-site names are HagiLight's own text and name the parent product and its sister products by design.
+- Residue gate (D8): the `hagilight` word is no longer residue. `pnpm run verify:built-residue` does not read the shared shell (the header, and the footer block from `hagilight-brand-host` to the end of `<main>`) or `_astro/` and `.well-known/`; it reads the authored page around them. Source files still may not name the parent brand or the sister product, which is why `astro.config.mjs` builds the store-listing id from parts.
+- To upgrade, change the three package versions together (they pin one version) and run `pnpm run build:ci` and `node --test tests/*.test.mjs`.
+
+## Landing page
+
+Both landing pages (`/` and `/en-US/`) render `src/components/CinemaHome.astro`, a dark, image-led page with six parts: hero, flow, games, report, seal, closing call to action. It is outside Starlight and uses none of its components.
+
+- Copy: `src/data/home-content.ts`, one block per locale, kept short on purpose. Add words there, not in the component. Every link target must exist in both locales (checked by hand against `src/content/docs/`).
+- Behaviour: `src/scripts/home-interactions.ts` (hero X-ray lens, scroll-linked steps, game panels, report zoom with autoplay tour, seal toggle). Everything degrades without JavaScript and under `prefers-reduced-motion`.
+- Styles: `src/styles/home.css`. Tokens are at the top of the file; the page is dark only.
+- Report zoom regions: the rectangles and pin positions in `home-content.ts` are pixels of `src/assets/screenshots/detail-matches.<lang>.png` (1920x1080). Retake the screenshot in the same layout, or re-measure the rectangles.
+- Art in `src/assets/home/` (no text in any image, so both locales share them): `hero.avif`, `duckov.avif`, `pawn.avif` and `seal.avif` were generated with the Codex image tool (`personal-agent-skills/img-gen/scripts/codex-image.mjs`), then compressed to AVIF; `seal.avif` also had its black background turned into an alpha channel. `hero-xray.avif` is not generated: it is a Sobel edge map of `hero.avif` tinted cyan, so it lines up with the hero pixel for pixel. Regenerate it whenever `hero.avif` changes.
+- The two game pictures are original illustrations, not game screenshots or official art, and the page says so (`games.artNote`).
+- The screenshots on the page are the fixtures' made-up mods, and the page labels them as sample data.
+
 ## Analytics status (D5)
 
-Disabled. There is no measurement ID, tag, hagilight plugin or analytics component. `pnpm run verify:analytics-absent` fails if `dist/` contains a Google tag, a `gtag(` call, a `G-` measurement ID or an analytics library. Google Analytics stays off until the shared measurement ID decision is made; do not configure a new property here.
+Disabled. HagiLight turns Google Analytics, PostHog and 51LA on unless each provider is switched off, so `astro.config.mjs` sets `analytics.googleAnalytics`, `analytics.posthog` and `analytics.fiftyOneLa` to `{ enabled: false }`; do not remove those lines. HagiLight still ships its analytics scripts as inert bundles under `_astro/`, so `pnpm run verify:analytics-absent` checks the library markers (Google tag loader, `gtag(`, PostHog) in page HTML only, and a `G-` measurement ID or a `phc_` PostHog key in every file. Analytics stay off until the shared measurement ID decision is made; do not configure a new property here. The two hand-written landing pages (`CinemaHome.astro`) do not use HagiLight and carry no analytics.
 
 ## Deployment workflow status (D6)
 
@@ -108,11 +132,11 @@ Workflow files added, and the Cloudflare side is connected (see the Cloudflare b
 ## Pending decisions
 
 1. ~~Site domain~~: decided, `modsift.hagicode.com` (see above).
-2. Google Analytics: disabled, pending the hagilight shared measurement ID decision.
+2. Google Analytics: disabled, pending the HagiLight shared measurement ID decision.
 3. ~~Deployment method~~: decided and live, gh-pages plus Cloudflare Worker `modsift-docs`.
 4. ~~Download location~~: decided, the release mirror `HagiCode-org/ModSift.Release` (`RELEASES_URL` in `site.config.mjs`).
 5. ~~Feedback channel~~: decided, GitHub Issues of the release mirror (`ISSUES_URL`) and QQ group 755123281.
-6. Logo, favicon and brand colours: neutral placeholders in `src/assets/logo.svg`, `public/logo.svg`, `public/favicon.svg` and `src/styles/starlight-override.css`.
+6. ~~Logo and favicon~~: decided, one logo everywhere. It is the ModSift product icon (`repos/ModSift/resources/msix/source/icon-1024.png`) redrawn as SVG: `src/assets/logo.svg`, `public/logo.svg` and `public/favicon.svg` are identical, `public/apple-touch-icon.png` (180 px) is rendered from it, and the landing nav and the Starlight header use the same file. When the product icon changes, redraw all four from it. Colours come from the HagiLight theme picker (Forest by default); `src/styles/starlight-override.css` holds no palette.
 
 ## Items to confirm
 

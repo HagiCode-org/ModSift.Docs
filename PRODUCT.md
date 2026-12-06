@@ -54,7 +54,7 @@ ModSift Docs 定位为聚焦双语（`zh-CN` / `en-US`）产品说明、快速�
 - **名称与许可**：产品名称为 **ModSift**，文档站名称为 **ModSift 文档** / **ModSift Docs**；仓库遵循 MIT 协议（`LICENSE`）。
 - **表达基调与透明声明**：客观、克制、事实导向，不夸大覆盖范围，不替用户做出安全或风险判断；站内保留 AI 翻译与 AI 参与的披露文案（`src/i18n/locales/*/common.yml` 中的 `aiDisclosure`）。
 - **站内链接策略**：不配置 `editLink` 与社交链接；正文只链接到发布镜像的发布页和 Issues 页（`RELEASES_URL`、`ISSUES_URL`）。
-- **品牌视觉占位状态**：`src/assets/logo.svg`、`public/logo.svg`、`public/favicon.svg` 与 `src/styles/starlight-override.css` 目前均为中性占位实现，尚无 `DESIGN.md` 或已拍板的品牌标识与配色方案。
+- **品牌标识**：全站只用一个标识，即 ModSift 产品图标（`repos/ModSift/resources/msix/source/icon-1024.png`）的 SVG 重绘版：`src/assets/logo.svg`、`public/logo.svg`、`public/favicon.svg` 内容一致，`public/apple-touch-icon.png` 由其渲染；首页导航与 Starlight 页头使用同一文件。`src/styles/starlight-override.css` 仍不含配色，配色由 HagiLight 主题选择器提供。
 
 ## Evidence on Hand
 
@@ -62,7 +62,7 @@ ModSift Docs 定位为聚焦双语（`zh-CN` / `en-US`）产品说明、快速�
   - 中文入口与文档：`src/pages/index.astro`、`src/content/docs/product-overview.mdx`、`src/content/docs/quick-start/*.mdx`、`src/content/docs/user-guide/*.mdx`、`src/content/docs/faq/index.mdx`、`src/content/docs/release-notes.mdx`、`src/content/docs/blog/2026-12-05-welcome.mdx`。
   - 英文入口与文档：`src/pages/en-US/index.astro`、`src/content/docs/en-US/product-overview.mdx`、`src/content/docs/en-US/release-notes.mdx`。
 - **站点配置与校验资产**：`README.md`、`AGENTS.md`、`astro.config.mjs`、`site.config.mjs`、`src/config/sidebar.ts`、`hagi18n.yaml`、`src/i18n/locales/{zh-CN,en-US}/*.yml`、`scripts/residue-patterns.mjs`。
-- **占位资产**：`src/assets/logo.svg`、`public/logo.svg`、`public/favicon.svg`、`src/styles/starlight-override.css`。
+- **标识资产**：`src/assets/logo.svg`、`public/logo.svg`、`public/favicon.svg`、`public/apple-touch-icon.png`。
 - **明确缺失的证据（不得自行虚构）**：用户证言、使用案例、性能基准数据、定价信息、正式安装包下载地址、正式反馈入口与正式站点域名。
 
 ## Product Principles

@@ -102,6 +102,8 @@ components:
 
 # Design System: ModSift Docs
 
+> **The landing page no longer follows this document (2026-12-06).** `/` and `/en-US/` were redesigned as a dark, image-led page (`src/components/CinemaHome.astro`, `src/styles/home.css`): near-black ground `#05080c`, cyan scan light `#3fd0c9`, a rust seal accent (`#c9431c` for buttons, `#ef6a3a` for glow), amber for the "outdated" state, Barlow for display type and JetBrains Mono for coordinates. The paper-and-ledger system below, with its light surfaces and flat "inspector" cards, described the previous landing page and is kept as history until it is rewritten. The documentation pages themselves are Starlight and follow its theme.
+
 ## Overview
 
 **Creative North Star: "Customs Manifest & Seal Desk"**
