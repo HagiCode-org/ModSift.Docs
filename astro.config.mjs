@@ -28,8 +28,8 @@ const DOCS_LOCALE_CONFIG = Object.fromEntries(
 )
 
 // https://astro.build/config
-// Analytics stay off (D5): HagiLight enables Google Analytics, PostHog and 51LA unless each provider is switched off
-// below, so all three are disabled explicitly. `pnpm run verify:analytics-absent` checks the built site.
+// Analytics stay on with HagiLight's defaults, the same defaults as the other docs sites in this family: Google Analytics, PostHog and 51LA load only
+// after a visitor accepts them in the cookie popup. `pnpm run verify:analytics-consent` checks the built site.
 export default defineConfig({
   site: SITE_URL,
   base: SITE_BASE,
@@ -90,11 +90,6 @@ export default defineConfig({
               // The sister product's store listing. Built from parts because the residue gate (D8) bans its name in source.
               relatedSites: ["super" + "ducky-store"],
             },
-          },
-          analytics: {
-            googleAnalytics: { enabled: false },
-            posthog: { enabled: false },
-            fiftyOneLa: { enabled: false },
           },
           // The end-of-article introduction and the floating banner promote the parent product, not ModSift.
           hagicodePromotion: { enabled: false },
