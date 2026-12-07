@@ -8,6 +8,7 @@ import duckovArt from "../assets/home/duckov.avif"
 import pawnArt from "../assets/home/pawn.avif"
 import sealArt from "../assets/home/seal.avif"
 import { HOME_CONTENT, type HomeLocale } from "../data/home-content"
+import { MICROSOFT_STORE_URL } from "../../site.config.mjs"
 import "../styles/home.css"
 
 interface Props {
@@ -112,6 +113,7 @@ const marqueeItems = [...copy.marquee, ...copy.marquee]
               <span>{copy.hero.primary.label}</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
+            <a class="btn btn-ghost" data-magnetic href={MICROSOFT_STORE_URL}><span>{copy.hero.microsoftStore}</span></a>
             <a class="btn btn-ghost" data-magnetic href={href(copy.hero.secondary.path)}><span>{copy.hero.secondary.label}</span></a>
           </div>
         </div>

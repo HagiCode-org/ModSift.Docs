@@ -21,6 +21,7 @@ export interface HomeContent {
     lead: [string, string]
     primary: HomeLink
     secondary: HomeLink
+    microsoftStore: string
     lensHint: string
     lensLabel: string
     sampleBadge: string
@@ -108,6 +109,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
       lead: ["扫描你已安装的创意工坊模组。", "只陈述事实，不下结论。"],
       primary: { label: "开始第一次扫描", path: "quick-start/first-scan/" },
       secondary: { label: "下载与安装", path: "quick-start/download-and-install/" },
+      microsoftStore: "通过 Microsoft Store 下载",
       lensHint: "移动指针，透视模组",
       lensLabel: "透视",
       sampleBadge: "示意图",
@@ -248,6 +250,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
       lead: ["Scan your installed Workshop mods.", "Facts only, no verdicts."],
       primary: { label: "Run your first scan", path: "en-US/quick-start/first-scan/" },
       secondary: { label: "Download & install", path: "en-US/quick-start/download-and-install/" },
+      microsoftStore: "Download from Microsoft Store",
       lensHint: "Move your pointer to look inside",
       lensLabel: "X-RAY",
       sampleBadge: "Illustration",
