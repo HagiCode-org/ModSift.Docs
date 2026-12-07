@@ -38,7 +38,7 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 | `README_cn.md` | omit: SuperDucky Chinese readme |
 | `SCREENSHOT_METADATA_WORKFLOW.md` | omit: screenshot workflow of the source repository |
 | `SEO_ARTICLE_WORKFLOW.md` | omit: leftover (D3) |
-| `astro.config.mjs` | rewrite: placeholder domain, no analytics, two locales |
+| `astro.config.mjs` | rewrite: placeholder domain, analytics on with HagiLight defaults (consent-gated), two locales |
 | `esa.jsonc` | omit: ESA deployment settings |
 | `hagi18n.yaml` | rewrite: zh-CN content baseline, en-US and zh-CN locales |
 | `package.json` | rewrite: @hagicode/modsift-docs and the reduced script set |
@@ -115,9 +115,9 @@ Both landing pages (`/` and `/en-US/`) render `src/components/CinemaHome.astro`,
 - The two game pictures are original illustrations, not game screenshots or official art, and the page says so (`games.artNote`).
 - The screenshots on the page are the fixtures' made-up mods, and the page labels them as sample data.
 
-## Analytics status (D5)
+## Analytics status
 
-Disabled. HagiLight turns Google Analytics, PostHog and 51LA on unless each provider is switched off, so `astro.config.mjs` sets `analytics.googleAnalytics`, `analytics.posthog` and `analytics.fiftyOneLa` to `{ enabled: false }`; do not remove those lines. HagiLight still ships its analytics scripts as inert bundles under `_astro/`, so `pnpm run verify:analytics-absent` checks the library markers (Google tag loader, `gtag(`, PostHog) in page HTML only, and a `G-` measurement ID or a `phc_` PostHog key in every file. Analytics stay off until the shared measurement ID decision is made; do not configure a new property here. The two hand-written landing pages (`CinemaHome.astro`) do not use HagiLight and carry no analytics.
+On, with HagiLight's defaults, the same as the other documentation sites in this family. Google Analytics (shared measurement ID `G-EN03FMT2Q4`), PostHog (default project key) and 51LA are offered through the cookie popup and load only after a visitor accepts them. `astro.config.mjs` has no `analytics` block; do not add `enabled: false` to turn them off. `pnpm run verify:analytics-consent` checks the built site: every provider is offered in some page, no page carries a static `googletagmanager.com/gtag/js` loader, and the shared ID is present. The website FAQ ("官网会收集数据吗？" / "Does the website collect data?") states this policy, so keep the two in step. The app itself collects nothing; see the privacy page. The FAQ and the privacy page (section 1.2) describe the website's analytics; keep them in step. The two hand-written landing pages (`CinemaHome.astro`) do not use HagiLight and carry no analytics: `.impeccable/surfaces/src-pages-index-astro.md` records "zero external hosts or analytics" for them, so adding analytics there is a design decision for the owner, and the FAQ says the home page is not measured.
 
 ## Deployment workflow status (D6)
 
@@ -132,7 +132,7 @@ Workflow files added, and the Cloudflare side is connected (see the Cloudflare b
 ## Pending decisions
 
 1. ~~Site domain~~: decided, `modsift.hagicode.com` (see above).
-2. Google Analytics: disabled, pending the HagiLight shared measurement ID decision.
+2. ~~Google Analytics~~: decided, on with HagiLight defaults (shared measurement ID `G-EN03FMT2Q4`, loaded only after consent).
 3. ~~Deployment method~~: decided and live, gh-pages plus Cloudflare Worker `modsift-docs`.
 4. ~~Download location~~: decided, the release mirror `HagiCode-org/ModSift.Release` (`RELEASES_URL` in `site.config.mjs`).
 5. ~~Feedback channel~~: decided, GitHub Issues of the release mirror (`ISSUES_URL`) and QQ group 755123281.
@@ -166,7 +166,7 @@ Run commands from the repository root (`repos/ModSift.Docs/`).
 pnpm install
 pnpm run dev
 pnpm run build
-pnpm run build:ci          # build + blog sidebar i18n + analytics absence + built residue
+pnpm run build:ci          # build + blog sidebar i18n + analytics consent + built residue
 pnpm run preview
 pnpm run typecheck         # also what test:fast runs
 pnpm run i18n:check        # audit + doctor + generated-resource check

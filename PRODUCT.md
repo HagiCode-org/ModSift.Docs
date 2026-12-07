@@ -29,7 +29,7 @@ ModSift Docs 定位为聚焦双语（`zh-CN` / `en-US`）产品说明、快速�
 
 - **运行底座**：基于 Astro 与 Starlight 构建的静态 Web 文档站点（开发服务器默认端口 `31265`），提供简体中文根路径 `/`、`/en-US/` 英文路径、无标签博客以及自动隐藏空分类的侧边栏（`src/config/sidebar.ts`）。
 - **双语 authoring 流程**：以 `zh-CN` 为内容基线优先编写与维护页面，再按相同 slug 编写对应 `en-US` 页面；界面 UI 文案统一在 `src/i18n/locales/` 的 YAML 文件中维护，通过 `hagi18n` 与 `pnpm run i18n:generate` 生成至 `src/i18n/generated/`。
-- **质量与事实门禁**：通过 `pnpm run verify:wording`、`pnpm run verify:residue`、`pnpm run verify:analytics-absent`、`pnpm run verify:blog`、`pnpm run i18n:check` 与 `pnpm run build:ci` 校验用词边界、残留清理、统计代码禁用及双语一致性。
+- **质量与事实门禁**：通过 `pnpm run verify:wording`、`pnpm run verify:residue`、`pnpm run verify:analytics-consent`、`pnpm run verify:blog`、`pnpm run i18n:check` 与 `pnpm run build:ci` 校验用词边界、残留清理、统计代码经同意后加载及双语一致性。
 
 ## Capabilities and Constraints
 
@@ -47,7 +47,7 @@ ModSift Docs 定位为聚焦双语（`zh-CN` / `en-US`）产品说明、快速�
   - **下载与反馈渠道**：已定。下载在发布镜像 `HagiCode-org/ModSift.Release` 的发布页，反馈走它的 GitHub Issues 和 QQ 群 755123281；链接常量在 `site.config.mjs`。
   - **离线使用与隐私声明**：离线验收只做过 0.1.0 的 Linux x64，Windows x64 尚未验收，`user-guide/offline-use` 只记录已验收的部分；隐私页按应用代码的实际行为书写。
   - **应用细节与译名核对**：界面文案取自 ModSift 的 `en.json` 与 `zh.json`；英文游戏名用界面里的 Deep Space Pawn Shop，Steam 上的名称是 Probably Stolen。
-  - **统计与部署**：Google Analytics 当前处于禁用状态（`verify:analytics-absent` 强制禁止内置任何追踪代码）；自动部署工作流尚未启用。
+  - **统计与部署**：Google Analytics、PostHog 与 51LA 已开启（HagiLight 默认值），仅在访问者通过 Cookie 弹窗同意后加载（`verify:analytics-consent` 检查同意门控）；自动部署工作流尚未启用。
 
 ## Brand Commitments
 

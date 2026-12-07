@@ -22,7 +22,7 @@ See `AGENTS.md` for the full command list, the replication source, the pending d
 
 ## Status
 
-The site is deployed at `https://modsift.hagicode.com` (set in `site.config.mjs`). The Cloudflare Worker `modsift-docs` deploys the `gh-pages` branch, which `.github/workflows/docs-deploy-gh-pages.yml` publishes on push to `main`. The shared header, footer, theme picker and language chooser come from HagiLight (`@hagicode/hagilight-starlight`). The logo and favicon are the ModSift product icon redrawn as SVG. Google Analytics, PostHog and 51LA are disabled.
+The site is deployed at `https://modsift.hagicode.com` (set in `site.config.mjs`). The Cloudflare Worker `modsift-docs` deploys the `gh-pages` branch, which `.github/workflows/docs-deploy-gh-pages.yml` publishes on push to `main`. The shared header, footer, theme picker and language chooser come from HagiLight (`@hagicode/hagilight-starlight`). The logo and favicon are the ModSift product icon redrawn as SVG. Google Analytics, PostHog and 51LA are on with HagiLight defaults and load only after a visitor accepts them in the cookie popup.
 
 ## License
 
