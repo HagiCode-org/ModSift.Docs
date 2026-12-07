@@ -1,0 +1,62 @@
+---
+title: "Rule Guide & How to Judge"
+description: "What the 78 built-in static rules across 11 behavior categories check, common legitimate uses, what to watch for, and how players can judge findings in context."
+sidebar:
+  order: 6
+---
+
+ModSift ships 78 static analysis rules (rule set `1.8.1`) organized into 11 behavior categories. The in-app **Rule Guide** translates those rules into player-friendly language—explaining what each category checks, why ordinary mods trigger it, and what to inspect before enabling a mod.
+
+:::note[Rule Guide]
+The built-in Rule Guide and direct jump links from rule IDs are available in versions after `0.2.0`.
+:::
+
+## Opening the Rule Guide
+
+You can open the **Rule Guide** in two ways:
+
+1. Click **Rule Guide** in the top navigation bar to browse all 11 behavior dossiers and the 78-rule reference table anytime.
+2. Inside any mod's scan report, click a rule ID button (such as `SD-NET-001`) in the **Rule matches** table to jump directly to its behavior category with that rule row highlighted.
+
+![Rule Guide opened from the top bar, showing the sticky category rail on the left and the four-part judgment primer on the right](../../../../assets/screenshots/rules-guide.en-US.png)
+
+*The screenshot is from a version after 0.2.0 and reflects built-in rule set 1.8.1 (78 rules).*
+
+![Rule Guide jumped to from SD-NET-001 in a scan report, showing the Network connections dossier and highlighted rule row](../../../../assets/screenshots/rules-guide-focused.en-US.png)
+
+*The screenshot is from a version after 0.2.0. The mod names and reports in it are made up for the demonstration.*
+
+Use the search box in the left rail to filter instantly by rule ID (such as `SD-PROCESS-001`), API name (`HttpClient`, `ProtectedData`), or behavior keyword. When you navigated from a mod's report, a return button at the top takes you straight back to that mod.
+
+## Four things to understand first
+
+Before reading individual rules, the primer at the top of the Rule Guide explains four key dimensions:
+
+1. **What attention levels mean**: `Notice`, `Caution`, `Look closely`, and `Obfuscated` come straight from each rule's severity and indicate how closely to inspect a finding; see [Attention levels](/en-US/user-guide/attention-levels/).
+2. **Game loader verdicts (Deep Space Pawn Shop only)**: Deep Space Pawn Shop's loader enforces its own rules on certain APIs (`Refused by the game` and `The game will soon stop supporting this behavior`). Escape from Duckov carries no game verdict tags.
+3. **Why `partial` coverage and `×N` are common**: Most mods do not bundle the game's own DLLs, so coverage usually displays as `partial` even though the mod's own assemblies were scanned in full; four high-volume rules also fold repeated matches against the same target in one file into one row (`×N`).
+4. **A four-step habit for judging a mod**:
+   - **Match capabilities to the mod's job**: Co-op, translation, or update-check mods naturally use Network connections; a stat tweak or texture mod asking for Credential access or Persistence warrants scrutiny.
+   - **Inspect the method name and C# snippet**: Click the C# button on a row to check which method triggers the call and what path or URL is passed.
+   - **Look for combined signals**: A single hit often has a benign reason (custom binary assets can trigger high-entropy checks); hidden payloads, obfuscation, and webhooks appearing together deserve closer review.
+   - **Check code transparency and file integrity**: Transparent mods preserve readable names and rely on allowlisted libraries like `0Harmony`. Unreadable IL, disguised executables, or heavy obfuscation call for checking the author's provenance.
+
+## Overview of the 11 behavior categories
+
+The table below summarizes all 11 behavior dossiers (78 built-in rules) in the order shown inside the Rule Guide:
+
+| Category | Rules | What it checks | Common legitimate uses | What to watch for |
+| --- | --- | --- | --- | --- |
+| Credential access | 1 | String patterns for browser logins, cookies, and wallet folders | Ordinary mods almost never need these folders (partial non-boundary matches drop to Notice) | Code constructing or probing real browser or wallet credential directories |
+| Obfuscation and anti-analysis | 13 | Renamed symbols, control-flow flattening, undecodable IL, high-entropy data, packed archives, debugger/VM checks | Costura dependency bundling, custom binary assets, small compiler lookup tables | Combined concealment signals that prevent static inspection of the mod's logic |
+| Processes and threads | 11 | Launching external processes, shell strings, `Application.OpenURL`, background threads, process injection APIs | Fixed `https://` help links (`SD-PROCESS-003`), `Task.Run` async loading | Launching `cmd.exe` / `powershell`, computed OpenURL targets, or cross-process memory writes |
+| Dynamic code and loading | 13 | Runtime DLL loading, runtime IL/code generation, external reflection, embedded executables or patchers | Verified `0Harmony` / `MonoMod` (`SD-PAYLOAD-002`) and reflection patching | Loading unknown byte arrays, permissive JSON `TypeNameHandling`, or unverified embedded executables |
+| Network connections | 4 | HTTP clients, sockets, `UnityWebRequest`, mail APIs, webhook and anonymous upload URLs | Co-op sync, leaderboards, update checks, translation or wiki lookups | Offline gameplay mods contacting external hosts or containing webhook/bot URLs |
+| System probing and persistence | 4 | Startup/Run-key/scheduled-task/cron strings, hardware/OS probing, public-IP lookup URLs | Reading GPU, display, or OS info for diagnostics (`SD-RECON-001`) | Mods rarely have any reason to install startup persistence or query your external IP |
+| Steam | 7 | Steamworks APIs, auth tickets, and native `steam_api` imports | Read-only nickname, achievement, lobby, or subscription queries (`SD-STEAM-001`) | Auth tickets, Workshop/cloud writes, or native imports refused by Deep Space Pawn Shop |
+| Input capture | 7 | Global key hooks/simulation, clipboard access, screenshot, microphone, and camera APIs | Custom hotkeys, copy-to-clipboard buttons, in-game photo or voice features | Polling keys, clipboard, or screen silently inside `Update` loops or background threads |
+| Native calls | 6 | `[DllImport]` P/Invoke declarations, `Marshal` unmanaged memory calls, `calli`, raw pointers | High-performance audio/rendering plugins or OS window/IME helpers | Bundled custom native DLLs whose internals cannot be scanned by ModSift |
+| File operations | 2 | Reading, writing, creating, moving, copying, and deleting files, folders, Registry, XML, and ES3 data | Nearly every configurable mod reads and writes its own settings, logs, and caches | Writing or deleting outside the mod's own folder or expected game data paths |
+| Cryptography | 10 | AES, RSA, 3DES, BouncyCastle, native crypto APIs, and Windows DPAPI (`ProtectedData`) | Encrypting co-op packets or protecting game data integrity | `SD-CRYPTO-003` (`ProtectedData`) appearing alongside browser paths or network rules |
+
+For details on reading individual rows and expanding decompiled C#, see [Understanding the Scan Report](/en-US/user-guide/understanding-scan-report/) and [A Rule Match Is Not a Verdict](/en-US/user-guide/rule-hit-is-not-a-verdict/).
