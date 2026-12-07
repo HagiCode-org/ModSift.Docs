@@ -15,18 +15,6 @@ export const RESIDUE_PATTERNS = [
   { name: "Steam store product link", regex: /store\.steampowered\.com\/app\// },
 ]
 
-// Analytics markers that must be absent from the built site (D5). HagiLight ships its analytics scripts as inert shared
-// bundles under _astro/ even when every provider is off, so the library markers (the Google tag loader, `gtag(`, a PostHog
-// mention) are checked in page HTML only, where a provider that is switched on would write its loader. The measurement ID and
-// the PostHog project key are checked everywhere: they exist only when a provider is configured.
-export const ANALYTICS_PATTERNS = [
-  { name: "Google tag manager script", regex: /googletagmanager\.com/i, htmlOnly: true },
-  { name: "gtag call", regex: /\bgtag\s*\(/, htmlOnly: true },
-  { name: "PostHog loader", regex: /posthog/i, htmlOnly: true },
-  { name: "Google Analytics measurement ID", regex: /\bG-[A-Z0-9]{8,12}\b/ },
-  { name: "PostHog project key", regex: /\bphc_[A-Za-z0-9]{20,}/ },
-]
-
 // Files that may carry the residue words legitimately (replication source and attribution).
 export const RESIDUE_EXEMPT_FILES = new Set(["AGENTS.md", "LICENSE", "NOTICE"])
 
@@ -136,6 +124,9 @@ export function scanWording(root, contentDir = path.join(root, "src/content/docs
 // check does not read them; it reads the authored page around them.
 export function stripSharedShell(html) {
   let text = html.replace(/<header\b[\s\S]*?<\/header>/g, "")
+  // The PostHog bootstrap that HagiLight writes into the head of every page while PostHog is on. It names the shared proxy host
+  // that HagiLight configures, so it is shared plugin output like the shell, not authored content.
+  text = text.replace(/<script\b[^>]*>(?:(?!<\/script>)[\s\S])*?posthog\.init\([\s\S]*?<\/script>/g, "")
   const marker = text.indexOf("hagilight-brand-host")
   if (marker !== -1) {
     const start = text.lastIndexOf("<div", marker)
@@ -149,7 +140,7 @@ export function stripSharedShell(html) {
 const SHARED_BUILT_PATHS = [/^_astro\//, /^\.well-known\//]
 
 // Scans the built site. `options.stripShell` removes the shared HagiLight shell and skips the shared bundles first (residue
-// check); without it every file is read (analytics check). A pattern with `htmlOnly` is matched in .html files only.
+// check); without it every file is read (consent check). A pattern with `htmlOnly` is matched in .html files only.
 export function scanBuiltDirectory(distDir, patterns, options = {}) {
   const hits = []
   const walkDist = (dir) => {

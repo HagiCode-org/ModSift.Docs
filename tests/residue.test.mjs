@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { ANALYTICS_PATTERNS, RESIDUE_PATTERNS, scanBuiltDirectory, scanHardcodedHosts, scanResidue } from "../scripts/residue-patterns.mjs"
+import { RESIDUE_PATTERNS, scanBuiltDirectory, scanHardcodedHosts, scanResidue, stripSharedShell } from "../scripts/residue-patterns.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
@@ -75,20 +75,12 @@ test("the shared HagiLight shell is not read by the built residue check, the aut
   }
 })
 
-test("analytics: a measurement ID is caught in any file, a library marker only in page HTML", () => {
-  const loader = "https" + "://www.googletagmanager.com/gtag/js" // built at runtime so this test file names no host
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "modsift-analytics-"))
-  try {
-    fs.mkdirSync(path.join(tmp, "_astro"))
-    // Inert shared bundle: library markers only, no ID.
-    fs.writeFileSync(path.join(tmp, "_astro", "consent-gate.js"), `const src = '${loader}'; gtag('js', new Date())\n`, "utf8")
-    fs.writeFileSync(path.join(tmp, "ok.html"), "<html><body>no analytics</body></html>", "utf8")
-    assert.deepEqual(scanBuiltDirectory(tmp, ANALYTICS_PATTERNS), [])
-    fs.writeFileSync(path.join(tmp, "_astro", "config.js"), "const id = 'G-ABCDEFGH12'\n", "utf8")
-    fs.writeFileSync(path.join(tmp, "tag.html"), `<script src="${loader}"></script>`, "utf8")
-    const found = scanBuiltDirectory(tmp, ANALYTICS_PATTERNS).map((hit) => [hit.file, hit.pattern]).sort()
-    assert.deepEqual(found, [["_astro/config.js", "Google Analytics measurement ID"], ["tag.html", "Google tag manager script"]])
-  } finally {
-    fs.rmSync(tmp, { recursive: true, force: true })
-  }
+
+test("built residue: the PostHog bootstrap is shared plugin output, but a residue host elsewhere in the head is still caught", () => {
+  const host = "hagi" + "code.com" // built at runtime so this test file names no parent host
+  const bootstrap = '<script>window.posthog=window.posthog||[];posthog.init("phc_x", {"api_host":"https://t.' + host + '"})</script>'
+  const page = '<html><head><title>x</title>' + bootstrap + '</head><body><main>ok</main></body></html>'
+  assert.equal(stripSharedShell(page).includes(host), false)
+  const leaked = '<html><head><link rel="canonical" href="https://www.' + host + '/x"/></head><body><main>ok</main></body></html>'
+  assert.equal(stripSharedShell(leaked).includes(host), true)
 })
