@@ -1,13 +1,13 @@
 ---
 title: "Download and Install"
-description: "Download the ModSift build for your system from the releases page and install or run it on Windows x64 or Linux x64."
+description: "Install ModSift from the Microsoft Store on Windows, or download a Windows x64 or Linux x64 package from the releases page."
 sidebar:
   order: 1
 ---
 
-import { RELEASES_URL } from "../../../../../site.config.mjs"
+import { MICROSOFT_STORE_URL, RELEASES_URL } from "../../../../../site.config.mjs"
 
-ModSift ships packages for Windows x64 and Linux x64. Every file of every version is on the <a href={RELEASES_URL}>releases page</a>.
+When ModSift is available in the Microsoft Store, Windows x64 users can install it from the listing. The <a href={RELEASES_URL}>releases page</a> also provides packages for Windows x64 and Linux x64.
 
 ## Choose a package
 
@@ -28,9 +28,19 @@ If your system is not Windows x64 or Linux x64, ModSift does not support it yet.
 
 ## Install
 
-1. On the releases page, pick the newest version and download the file for your system.
-2. Windows: run the installer, or run the portable `.exe` directly. Linux: run the AppImage, or extract the archive and start ModSift from it.
-3. After the first start, continue with [Your First Scan](/en-US/quick-start/first-scan/).
+### Install from the Microsoft Store (Windows)
+
+1. Select **Download from Microsoft Store** on the [homepage](/en-US/), or <a href={MICROSOFT_STORE_URL}>open the ModSift listing</a>.
+2. When the listing offers a download, select **Get** or **Install**. The Microsoft Store provides future updates.
+
+If the Store download is unavailable, use the releases page instead.
+
+### Install from the releases page (Windows or Linux)
+
+1. On the <a href={RELEASES_URL}>releases page</a>, pick the newest version and download the file for your system.
+2. Follow the table above to install or run the file.
+
+After launching ModSift, continue with [Your First Scan](/en-US/quick-start/first-scan/).
 
 ## What you need first
 

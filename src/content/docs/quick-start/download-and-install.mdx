@@ -1,13 +1,13 @@
 ---
 title: "下载与安装"
-description: "从发布页下载适合你系统的 ModSift，并在 Windows x64 或 Linux x64 上安装或直接运行。"
+description: "在 Windows 上通过 Microsoft Store 安装 ModSift，或从发布页下载 Windows x64 和 Linux x64 安装包。"
 sidebar:
   order: 1
 ---
 
-import { RELEASES_URL } from "../../../../site.config.mjs"
+import { MICROSOFT_STORE_URL, RELEASES_URL } from "../../../../site.config.mjs"
 
-ModSift 为 Windows x64 和 Linux x64 提供安装包。每个版本的全部文件都发布在<a href={RELEASES_URL}>发布页</a>。
+Microsoft Store 开放下载后，Windows x64 用户可以从商店安装 ModSift。<a href={RELEASES_URL}>发布页</a>也提供 Windows x64 和 Linux x64 安装包。
 
 ## 选择安装包
 
@@ -28,9 +28,19 @@ ModSift 为 Windows x64 和 Linux x64 提供安装包。每个版本的全部文
 
 ## 安装步骤
 
-1. 在发布页选择最新版本，下载与你的系统对应的文件。
-2. Windows：运行安装程序，或直接运行便携版 `.exe`。Linux：运行 AppImage，或解压压缩包后启动其中的 ModSift。
-3. 首次启动后，继续阅读[第一次扫描](/quick-start/first-scan/)。
+### 通过 Microsoft Store 安装（Windows）
+
+1. 点击[首页](/)的 **通过 Microsoft Store 下载**，或直接<a href={MICROSOFT_STORE_URL}>打开 ModSift 的商店页面</a>。
+2. 商店页面提供下载后，点击 **获取** 或 **安装**。后续更新由 Microsoft Store 提供。
+
+如果商店暂未开放下载，可以按下面的步骤从发布页安装。
+
+### 从发布页安装（Windows 或 Linux）
+
+1. 在<a href={RELEASES_URL}>发布页</a>选择最新版本，下载与你的系统对应的文件。
+2. 根据上表安装或运行下载的文件。
+
+首次启动后，继续阅读[第一次扫描](/quick-start/first-scan/)。
 
 ## 需要先安装什么
 
