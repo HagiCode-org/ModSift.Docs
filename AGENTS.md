@@ -29,11 +29,11 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 | `.gitignore` | copy |
 | `.hagicode` | omit: MonoSpecs and task configuration |
 | `.hagihub` | omit: hub settings |
-| `.impeccable` | omit: design context of the source repository |
+| `.impeccable` | rewrite: ModSift's own design context (`design.json`, `surfaces/`) |
 | `.node-dev-host.yaml` | omit: local dev host setting |
 | `AGENTS.md` | rewrite: this file |
-| `DESIGN.md` | omit: leftover (D3) |
-| `PRODUCT.md` | omit: SuperDucky product definition |
+| `DESIGN.md` | rewrite: ModSift's own design context (Impeccable format) |
+| `PRODUCT.md` | rewrite: ModSift Docs product definition |
 | `README.md` | rewrite: ModSift docs site and commands |
 | `README_cn.md` | omit: SuperDucky Chinese readme |
 | `SCREENSHOT_METADATA_WORKFLOW.md` | omit: screenshot workflow of the source repository |
@@ -81,7 +81,6 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 | `public/version-index.json` | Omitted. No kept script or page reads it. |
 | `SEO_ARTICLE_WORKFLOW.md` | Omitted. It describes the HagiCode SEO article flow. |
 | `prompts/` | Omitted. Reintroduce only with ModSift wording when needed. |
-| `DESIGN.md` | Omitted. ModSift has no design system yet. |
 | `shared/` | Omitted. Its files are desktop and store helpers that no kept code imports. |
 | `translations/` tooling | Omitted. en-US pages are authored directly under `src/content/docs/en-US/`. |
 
@@ -127,6 +126,7 @@ Workflow files added, and the Cloudflare side is connected (see the Cloudflare b
 - `.github/gh-pages/wrangler.jsonc`: Worker `modsift-docs`, static assets from `./dist`. No `esa.jsonc` (no Alibaba ESA target) and no custom domain in the file.
 - `.gitea/workflows/sync-main.yml`: the hub relay (NAS `main` to GitHub `main`, fast-forward only, needs the secret `GH_SYNC_TOKEN`). Copied from `repos/SuperDucky.Docs`.
 - Cloudflare (done 2026-12-06): Worker `modsift-docs` exists and is connected to this repository with Workers Builds (branch `gh-pages`, deploy command `npx wrangler deploy`, same build token and settings as `superducky-docs`). The custom domain `modsift.hagicode.com` is attached to the Worker (it was created with `cf deploy` and a `domains` entry, not through `wrangler.jsonc`). workers.dev stays enabled (`workers_dev: true` in `.github/gh-pages/wrangler.jsonc`) because the deploy workflow warms it. The first Workers Build from `gh-pages` succeeded and the site answers on the domain.
+- `Dockerfile` and `.dockerignore`: static-site image for the local Coolify deployment. It builds with `node:24-bookworm-slim` and pnpm, then serves `dist/` with `nginx:alpine` on port 80. The `NPM_REGISTRY` build argument selects a mirror; never commit a mirror URL.
 - `indexnow.yml` was not copied.
 
 ## Pending decisions
