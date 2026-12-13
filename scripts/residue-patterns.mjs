@@ -136,8 +136,9 @@ export function stripSharedShell(html) {
   return text
 }
 
-// Shared bundles and generator files that belong to HagiLight, not to this site's content.
-const SHARED_BUILT_PATHS = [/^_astro\//, /^\.well-known\//]
+// Shared bundles and generator files that belong to HagiLight, not to this site's content. `404.html` is the unified HagiLight
+// 404 and redirect page: its copy and its redirect destination (the parent index host) are shared plugin output, not authored here.
+const SHARED_BUILT_PATHS = [/^_astro\//, /^\.well-known\//, /^404\.html$/]
 
 // Scans the built site. `options.stripShell` removes the shared HagiLight shell and skips the shared bundles first (residue
 // check); without it every file is read (consent check). A pattern with `htmlOnly` is matched in .html files only.

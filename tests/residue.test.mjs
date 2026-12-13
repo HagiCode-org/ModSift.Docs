@@ -67,6 +67,8 @@ test("the shared HagiLight shell is not read by the built residue check, the aut
     fs.mkdirSync(path.join(tmp, "_astro"))
     fs.writeFileSync(path.join(tmp, "clean.html"), page("<p>ModSift scans mods.</p>"), "utf8")
     fs.writeFileSync(path.join(tmp, "leak.html"), page(`<p>${brand} wrote this</p>`), "utf8")
+    // The unified HagiLight 404 and redirect page is shared plugin output: it names the parent brand and its index host.
+    fs.writeFileSync(path.join(tmp, "404.html"), `<html><body><main data-hagilight-not-found data-destination="https://index.${brand.toLowerCase()}.com/">${brand}</main></body></html>`, "utf8")
     fs.writeFileSync(path.join(tmp, "_astro", "shared.js"), `const name = "${brand}"\n`, "utf8")
     const hits = scanBuiltDirectory(tmp, RESIDUE_PATTERNS, { stripShell: true })
     assert.deepEqual(hits.map((hit) => [hit.file, hit.pattern]), [["leak.html", "former brand name"]])
