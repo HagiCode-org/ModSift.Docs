@@ -24,6 +24,15 @@ See `AGENTS.md` for the full command list, the replication source, the pending d
 
 The site is deployed at `https://modsift.hagicode.com` (set in `site.config.mjs`). The Cloudflare Worker `modsift-docs` deploys the `gh-pages` branch, which `.github/workflows/docs-deploy-gh-pages.yml` publishes on push to `main`. The shared header, footer, theme picker and language chooser come from HagiLight (`@hagicode/hagilight-starlight`). The logo and favicon are the ModSift product icon redrawn as SVG. Google Analytics, PostHog and 51LA are on with HagiLight defaults and load only after a visitor accepts them in the cookie popup.
 
+## Repository layout
+
+- `src/`: Astro and Starlight source; content is under `src/content/docs/` (zh-CN at the root, en-US under `en-US/`), UI strings under `src/i18n/`
+- `scripts/`: the i18n generator, blog checks, and the residue, wording and analytics gates
+- `tests/`: `node --test` suites for the gates and the generator
+- `public/`: static files such as the logo and favicon
+- `.github/workflows/`: docs CI and the GitHub Pages publish workflow
+- `Dockerfile`: static-site image (Node build, served by nginx) for the local Coolify deployment
+
 ## License
 
 MIT. See `LICENSE`.
