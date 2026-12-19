@@ -1,3 +1,4 @@
 skillKits:
 - writer
+- scan-78a86e30.c7f25d0e
 - hagicode-extend: { workflow: local-hub-source }
