@@ -531,6 +531,9 @@ button {
 
 .hero-lead {
   margin-top: 1.5rem;
+  max-width: 40rem;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(5, 8, 12, 0.9);
   font-size: clamp(1.1rem, 1.7vw, 1.45rem);
   line-height: 1.55;
   color: var(--ink-2);
@@ -585,44 +588,13 @@ button {
   }
 }
 
-.marquee {
-  overflow: hidden;
-  padding-block: 0.95rem;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 3rem;
-  animation: marquee 38s linear infinite;
-}
-
-.marquee-item {
+.hero-scope {
+  padding: 0.95rem max(1.5rem, calc((100% - 1400px) / 2));
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--ink-3);
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 3rem;
-}
-
-.marquee-item::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  transform: rotate(45deg);
-  background: var(--seal-hot);
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+  text-wrap: balance;
 }
 
 .lead-line {
@@ -963,6 +935,62 @@ button {
   margin-left: auto;
   font-size: 0.8rem;
   color: var(--ink-3);
+}
+
+/* ---------- 4b. Answers ---------- */
+.answers {
+  border-top: 1px solid var(--line);
+}
+
+.answers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+}
+
+.answers-col {
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-raised);
+}
+
+.answers-can {
+  border-color: rgba(63, 208, 201, 0.4);
+}
+
+.answers-label {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+  color: var(--teal);
+}
+
+.answers-cannot .answers-label {
+  color: var(--ink-3);
+}
+
+.answers-col ul {
+  display: grid;
+  gap: 0.85rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.answers-col li {
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .answers-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- 4. Report ---------- */
@@ -1574,10 +1602,6 @@ button {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  .marquee-track {
-    animation: none;
   }
 
   .scanbeam,

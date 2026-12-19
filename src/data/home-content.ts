@@ -25,8 +25,8 @@ export interface HomeContent {
     lensHint: string
     lensLabel: string
     sampleBadge: string
+    scope: string
   }
-  marquee: string[]
   flow: {
     kicker: string
     heading: string
@@ -50,6 +50,15 @@ export interface HomeContent {
     reset: string
     alt: string
     spots: Array<{ id: string; label: string; line: string; link: HomeLink; rect: [number, number, number, number]; pin: [number, number] }>
+  }
+  answers: {
+    kicker: string
+    heading: string
+    canLabel: string
+    can: string[]
+    cannotLabel: string
+    cannot: string[]
+    link: HomeLink
   }
   seal: {
     kicker: string
@@ -93,8 +102,8 @@ const CHANGED_HASH = "7f83b165 7ff1fc53 b92dc181 48a1d65d fc2d4b1f a3d67728 4add
 export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
   "zh-CN": {
     lang: "zh-CN",
-    pageTitle: "ModSift 文档 — 先查验，再启用创意工坊模组",
-    pageDescription: "ModSift 扫描你已安装的 Steam 创意工坊模组，给出规则命中位置、程序集覆盖范围和 SHA-256 快照指纹。只陈述事实，不下结论。",
+    pageTitle: "ModSift：逃离鸭科夫、深空当铺创意工坊模组的本地扫描工具",
+    pageDescription: "ModSift 在你的电脑上扫描已安装的 Steam 创意工坊模组（逃离鸭科夫、深空当铺），列出规则命中位置、程序集覆盖范围和 SHA-256 快照指纹。只陈述事实，启用与否由你决定。",
     alternateLocaleLabel: "English",
     alternateHref: "en-US/",
     navAria: "主导航",
@@ -106,15 +115,15 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
     ],
     hero: {
       titleLines: ["先查验，", "再启用。"],
-      lead: ["扫描你已安装的创意工坊模组。", "只陈述事实，不下结论。"],
-      primary: { label: "开始第一次扫描", path: "quick-start/first-scan/" },
-      secondary: { label: "下载与安装", path: "quick-start/download-and-install/" },
+      lead: ["创意工坊模组是在你电脑上运行的代码。", "ModSift 在本机扫描它们，告诉你代码调用了什么、在哪里，启用与否由你决定。"],
+      primary: { label: "下载 ModSift", path: "quick-start/download-and-install/" },
+      secondary: { label: "了解第一次扫描", path: "quick-start/first-scan/" },
       microsoftStore: "通过 Microsoft Store 下载",
       lensHint: "移动指针，透视模组",
       lensLabel: "透视",
       sampleBadge: "示意图",
+      scope: "支持 逃离鸭科夫 · 深空当铺 | Windows x64 · Linux x64 | 不支持 以撒的结合",
     },
-    marquee: ["逃离鸭科夫", "深空当铺", "Windows x64", "Linux x64", "规则命中", "覆盖范围", "SHA-256 指纹", "只陈述事实"],
     flow: {
       kicker: "三步",
       heading: "列出，扫描，读报告",
@@ -159,8 +168,8 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
       artNote: "插画由 AI 生成，不是游戏截图。",
     },
     report: {
-      kicker: "一份报告",
-      heading: "四个事实",
+      kicker: "报告",
+      heading: "一份报告里有什么",
       sampleBadge: "示例数据",
       hint: "点一个标记，放大看",
       reset: "还原",
@@ -169,7 +178,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           id: "attention",
           label: "关注度",
-          line: "取自规则自己的等级，说明值得多仔细地看，不是结论。",
+          line: "这条命中值得多仔细地看？取自规则自己的等级，不是结论。",
           link: { label: "关注度", path: "user-guide/attention-levels/" },
           rect: REPORT_RECTS.header,
           pin: [1300, 216],
@@ -177,7 +186,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           id: "matches",
           label: "命中位置",
-          line: "规则、程序集、方法和 IL 偏移，一条条列清楚。",
+          line: "代码在哪里？规则、程序集、方法和 IL 偏移，一条条列清楚。",
           link: { label: "理解扫描报告", path: "user-guide/understanding-scan-report/" },
           rect: REPORT_RECTS.matches,
           pin: [1700, 513],
@@ -185,7 +194,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           id: "coverage",
           label: "覆盖范围",
-          line: "哪些程序集分析了，哪些没有，原因写明白。",
+          line: "分析了哪些部分？哪些程序集分析了，哪些没有，原因写明白。",
           link: { label: "扫描范围和覆盖缺口", path: "user-guide/scan-scope-and-coverage/" },
           rect: REPORT_RECTS.coverage,
           pin: [1425, 292],
@@ -193,12 +202,30 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           id: "fingerprint",
           label: "指纹",
-          line: "SHA-256 把报告绑定到被分析的那一份文件。",
+          line: "报告对应哪一份文件？SHA-256 把报告绑定到被分析的那一份。",
           link: { label: "什么时候需要重新扫描", path: "user-guide/when-to-rescan/" },
           rect: REPORT_RECTS.fingerprint,
           pin: [1405, 352],
         },
       ],
+    },
+    answers: {
+      kicker: "边界",
+      heading: "能回答什么，不回答什么",
+      canLabel: "ModSift 能回答",
+      can: [
+        "这个模组的代码引用了哪些规则关注的 API",
+        "在哪个程序集、哪个方法、哪个位置",
+        "哪些程序集分析了，哪些没有，原因是什么",
+        "这份报告对应的，是不是你硬盘上的这一份文件",
+      ],
+      cannotLabel: "ModSift 不回答",
+      cannot: [
+        "这个模组能不能放心启用",
+        "代码为什么要引用这些 API",
+        "支持范围之外的游戏，例如以撒的结合",
+      ],
+      link: { label: "规则命中的含义", path: "user-guide/rule-hit-is-not-a-verdict/" },
     },
     seal: {
       kicker: "SHA-256",
@@ -217,8 +244,8 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
     },
     cta: {
       heading: "现在就扫一次",
-      primary: { label: "开始第一次扫描", path: "quick-start/first-scan/" },
-      secondary: { label: "下载与安装", path: "quick-start/download-and-install/" },
+      primary: { label: "下载 ModSift", path: "quick-start/download-and-install/" },
+      secondary: { label: "了解第一次扫描", path: "quick-start/first-scan/" },
       tertiary: { label: "常见问题", path: "faq/" },
     },
     footer: {
@@ -234,8 +261,8 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
   },
   "en-US": {
     lang: "en-US",
-    pageTitle: "ModSift Docs — Inspect Workshop mods before you enable them",
-    pageDescription: "ModSift scans your installed Steam Workshop mods and shows rule-match locations, assembly coverage and SHA-256 snapshot fingerprints. Facts only, no verdicts.",
+    pageTitle: "ModSift: a local scanner for Escape from Duckov and Deep Space Pawn Shop Workshop mods",
+    pageDescription: "ModSift scans your installed Steam Workshop mods for Escape from Duckov and Deep Space Pawn Shop on your own computer, and shows rule-match locations, assembly coverage and SHA-256 snapshot fingerprints. Facts only; whether to enable a mod is up to you.",
     alternateLocaleLabel: "简体中文",
     alternateHref: "",
     navAria: "Primary navigation",
@@ -247,15 +274,15 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
     ],
     hero: {
       titleLines: ["Inspect first.", "Enable later."],
-      lead: ["Scan your installed Workshop mods.", "Facts only, no verdicts."],
-      primary: { label: "Run your first scan", path: "en-US/quick-start/first-scan/" },
-      secondary: { label: "Download & install", path: "en-US/quick-start/download-and-install/" },
+      lead: ["Workshop mods are code that runs on your computer.", "ModSift scans them locally and shows what the code calls and where. Whether to enable a mod is up to you."],
+      primary: { label: "Download ModSift", path: "en-US/quick-start/download-and-install/" },
+      secondary: { label: "See how a first scan works", path: "en-US/quick-start/first-scan/" },
       microsoftStore: "Download from Microsoft Store",
       lensHint: "Move your pointer to look inside",
       lensLabel: "X-RAY",
       sampleBadge: "Illustration",
+      scope: "Supports Escape from Duckov · Deep Space Pawn Shop | Windows x64 · Linux x64 | Not Binding of Isaac",
     },
-    marquee: ["Escape from Duckov", "Deep Space Pawn Shop", "Windows x64", "Linux x64", "Rule matches", "Coverage", "SHA-256 fingerprint", "Facts only"],
     flow: {
       kicker: "Three steps",
       heading: "List, scan, read",
@@ -300,8 +327,8 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
       artNote: "Illustrations are AI-generated, not game screenshots.",
     },
     report: {
-      kicker: "One report",
-      heading: "Four facts",
+      kicker: "The report",
+      heading: "What is in a report",
       sampleBadge: "Sample data",
       hint: "Tap a marker to zoom in",
       reset: "Reset",
@@ -310,7 +337,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           id: "attention",
           label: "Attention",
-          line: "Taken from the rule's own level. It says how closely to look, not what to conclude.",
+          line: "How closely should you look at this match? Taken from the rule's own level; it says how closely to look, not what to conclude.",
           link: { label: "Attention levels", path: "en-US/user-guide/attention-levels/" },
           rect: REPORT_RECTS.header,
           pin: [1300, 216],
@@ -318,7 +345,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           id: "matches",
           label: "Match locations",
-          line: "Rule, assembly, method and IL offset, one line per match.",
+          line: "Where is the code? Rule, assembly, method and IL offset, one line per match.",
           link: { label: "Understanding the report", path: "en-US/user-guide/understanding-scan-report/" },
           rect: REPORT_RECTS.matches,
           pin: [1700, 513],
@@ -326,7 +353,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           id: "coverage",
           label: "Coverage",
-          line: "Which assemblies were analysed, which were not, and why.",
+          line: "What was analysed? Which assemblies were, which were not, and why.",
           link: { label: "Scan scope and coverage gaps", path: "en-US/user-guide/scan-scope-and-coverage/" },
           rect: REPORT_RECTS.coverage,
           pin: [1425, 292],
@@ -334,12 +361,30 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           id: "fingerprint",
           label: "Fingerprint",
-          line: "SHA-256 ties the report to the exact files that were analysed.",
+          line: "Which files does the report describe? SHA-256 ties it to the exact files that were analysed.",
           link: { label: "When to rescan", path: "en-US/user-guide/when-to-rescan/" },
           rect: REPORT_RECTS.fingerprint,
           pin: [1405, 352],
         },
       ],
+    },
+    answers: {
+      kicker: "Boundaries",
+      heading: "What it answers, and what it does not",
+      canLabel: "ModSift answers",
+      can: [
+        "Which APIs of interest the mod's code references",
+        "In which assembly, method and location",
+        "Which assemblies were analysed, which were not, and why",
+        "Whether the report describes the exact files on your disk",
+      ],
+      cannotLabel: "ModSift does not answer",
+      cannot: [
+        "Whether the mod is fine to enable",
+        "Why the code references those APIs",
+        "Games outside the supported list, such as Binding of Isaac",
+      ],
+      link: { label: "What a rule match means", path: "en-US/user-guide/rule-hit-is-not-a-verdict/" },
     },
     seal: {
       kicker: "SHA-256",
@@ -358,8 +403,8 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
     },
     cta: {
       heading: "Scan one now",
-      primary: { label: "Run your first scan", path: "en-US/quick-start/first-scan/" },
-      secondary: { label: "Download & install", path: "en-US/quick-start/download-and-install/" },
+      primary: { label: "Download ModSift", path: "en-US/quick-start/download-and-install/" },
+      secondary: { label: "See how a first scan works", path: "en-US/quick-start/first-scan/" },
       tertiary: { label: "FAQ", path: "en-US/faq/" },
     },
     footer: {
