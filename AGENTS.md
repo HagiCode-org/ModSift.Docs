@@ -56,7 +56,7 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 | `store-screenshots` | omit: store pages |
 | `templates` | omit: SEO article templates |
 | `test` | omit: RSS output test (site RSS is still built by the blog integration) |
-| `tests` | partial: 4 generic tests kept, residue/wording/sidebar tests added |
+| `tests` | partial: 4 generic tests kept, residue/wording/sidebar/analytics-consent/warm-deployment-domains tests added |
 | `translations` | omit: leftover (D3) |
 | `tsconfig.json` | copy |
 | `vite.config.ts` | copy |
