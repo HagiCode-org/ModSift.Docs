@@ -1,0 +1,109 @@
+---
+title: "Use Cases and Limits"
+description: "For each thing you want to do, what ModSift can and cannot do, how to do it, and where it stops."
+sidebar:
+  order: 0
+---
+
+ModSift only checks Steam Workshop mods that are downloaded to this computer. It supports Escape from Duckov and Deep Space Pawn Shop. See [Product Overview](/en-US/product-overview/). Each scenario below says three things: whether it can be done, how to do it, and what the limits are.
+
+## What it can do
+
+### Before you enable a new mod, see which APIs it uses that are worth a look
+
+Yes. Find the mod in the list, click "Scan", and open its detail page. The rule matches table is grouped by behavior. Each match gives the rule ID, the attention level, the method and assembly, and where the code is.
+
+How to do it: see [Scan Your Workshop Mods](/en-US/user-guide/scan-workshop-mods/) and [Understanding the Scan Report](/en-US/user-guide/understanding-scan-report/).
+
+Limits:
+
+- The mod must already be downloaded through Steam. A mod that is not downloaded does not appear in the list.
+- A match only shows that the code uses an API. It does not show what the code does. For how to judge a match, see [What a Rule Match Does and Does Not Mean](/en-US/user-guide/rule-hit-is-not-a-verdict/).
+- A report covers only the assemblies that were analyzed. For which files are checked and which are not, see [Scan Scope and Coverage Gaps](/en-US/user-guide/scan-scope-and-coverage/).
+
+### Check all downloaded mods in one go
+
+Yes. Click "Scan mods…" above the list, choose "All downloaded mods", then click "Scan N mods".
+
+How to do it: see [Scan Your Workshop Mods](/en-US/user-guide/scan-workshop-mods/).
+
+Limits:
+
+- There is no cancel button once a batch scan has started. You have to wait until every mod is handled.
+- A batch scan runs several scans at the same time. It uses a lot of processor time and memory, and the computer may slow down while it runs.
+- If the scanner is not available on this computer, the batch scan stops early and says why.
+
+### Check mods again after an update
+
+Yes. When Steam updates a mod, its files change and the old report goes out of date. Reopen ModSift, or click "Refresh" above the list. The list compares each stored report with the files as they are now. A mod that shows "Earlier report outdated" counts as not scanned. Choose "Scan mods…", then "Unscanned mods", to scan only the outdated mods and the ones never scanned.
+
+How to do it: see [When to Scan Again](/en-US/user-guide/when-to-rescan/).
+
+Limits:
+
+- The comparison happens when the list is read again. ModSift does not watch Steam downloads in the background. See the next section.
+- After you upgrade ModSift, the scanner or the rule set may have changed. Earlier reports then go out of date, and you need to scan again.
+- If a mod's detail page is open while its files change, the top of the page tells you to scan again.
+
+### Look only at mods with a certain kind of behavior
+
+Yes. Choose a rule group above the list, such as "Network connections", "Processes and threads" or "Credential access". The list then keeps only the mods whose matches include that group. You can combine it with "Attention". Choices inside one filter are joined with "or". Different filters are joined with "and".
+
+:::note[Rule group]
+The rule group filter is available in versions after 0.2.0.
+:::
+
+Limits:
+
+- The rule group filter only applies to mods with rule matches. A mod that has not been scanned does not appear because of this filter.
+- A rule group is a way of sorting rules. It is not a classification of what a mod does. One mod can match several groups.
+
+### See the code location and the C# code
+
+Yes. Each match has a method, an assembly and an IL offset. The IL offset is where the match sits inside the method. Click the C# button at the right end of the row. ModSift uses ILSpy to decompile that method into C# and shows it below the row.
+
+:::note[Jump from a rule ID]
+Clicking a rule ID to open its entry in the Rule Guide, and searching the Rule Guide, are available in versions after 0.2.0.
+:::
+
+How to do it: see [Understanding the Scan Report](/en-US/user-guide/understanding-scan-report/).
+
+Limits:
+
+- The C# code is rebuilt from the compiled program. It may not be identical to the author's source.
+- A declarative match, such as a reference to an assembly, a field or a resource, has no method and no C# code.
+- If the mod's files changed after the scan, or the mod has too many or too large files, the code is not shown. The page says why. For the reasons and what to do, see [Troubleshooting](/en-US/user-guide/troubleshooting/).
+
+### Take the result to the author or the community
+
+Yes. The QQ group and GitHub Issues buttons at the bottom of the window open the feedback tray. When you ask a question, you can include the rule ID, the assembly name, the method name, and the mod's game and Workshop ID. "Copy environment info" in the tray gives a summary with the ModSift version and the platform. It contains no local paths.
+
+:::note[Feedback tray]
+The feedback tray at the bottom of the window is available in versions after 0.2.0.
+:::
+
+How to do it: see [Feedback and Community](/en-US/user-guide/get-help/).
+
+Limits:
+
+- ModSift cannot export or share a report. A report can only be read in the app. To give the content to someone else, copy the rule ID, the assembly name and the method name yourself, or take a screenshot.
+
+## What it cannot do, or can only do in part
+
+| What you want to do | Result | Why, and what to do instead |
+| --- | --- | --- |
+| Decide whether a mod is harmful | Cannot | A report only states which APIs the code refers to and where they are. Judge the match with the mod's purpose, its C# code and your own use. See [What a Rule Match Does and Does Not Mean](/en-US/user-guide/rule-hit-is-not-a-verdict/). |
+| Block or disable a mod in the game, or delete or change mod files | Cannot | ModSift only reads mod files. It does not change or delete them, and it does not block the game. |
+| Watch downloads in the background in real time | Cannot | Only while a mod's detail page is open does ModSift watch that mod's folder for changes. The list and Steam downloads are not watched. |
+| Check a mod that is not yet downloaded to this computer | Cannot | A scan reads only files that are already downloaded here. Download the mod in Steam first. |
+| Check a game other than the two supported ones | Cannot | Only Escape from Duckov and Deep Space Pawn Shop are supported. The Binding of Isaac is not supported. |
+| Use it on macOS, on an ARM processor, or on a phone | Cannot | Scanning supports only Windows x64 and Linux x64. On other systems the scanner is not available. |
+| Find a Steam installed outside the default locations | Partly | On Windows, ModSift reads the Steam location recorded in the registry. On Linux, it looks only in the default locations and the Flatpak location. There is no option to set the location by hand. A Steam library on another drive is fine, as long as Steam itself can be found. See [Steam Folders and Mod Names](/en-US/user-guide/mod-names-and-steam/). |
+| See inside native DLLs and other files that are not .NET | Cannot | The report records them as coverage gaps and says their contents cannot be checked. |
+| See what obfuscated code really does | Partly | The report says the code looks obfuscated, and coverage may drop to partial. The parts that can be read are still checked. |
+| Check assemblies outside the list the game defines | Cannot | Escape from Duckov looks only at the `<name>.dll` named by `name` in the root `info.ini`. Deep Space Pawn Shop looks only at the DLLs listed under `<Assemblies>` in `manifest.xml`. See [Scan Scope and Coverage Gaps](/en-US/user-guide/scan-scope-and-coverage/). |
+| Export or share a report file | Cannot | The app has no function to export, save or share a report. |
+| Use your own rules | Cannot | Rules are built into the app. The footer shows the rule set version. The interface has no way to load custom rules. |
+| Run it from a command line or a batch script | Cannot | It is used only through the interface. There is no command-line entry point. |
+
+Cannot find your question? Start with the [FAQ](/en-US/faq/). For a message or a problem on screen, see [Troubleshooting](/en-US/user-guide/troubleshooting/).

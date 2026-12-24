@@ -1,0 +1,171 @@
+---
+title: "Troubleshooting"
+description: "Find the cause of what you see on screen: an empty list, a mod missing from the list, an unavailable scanner, a failed scan, partial coverage, C# code that does not show, an outdated report, or a name that does not appear."
+sidebar:
+  order: 12
+---
+
+This page is organized by what you see on screen. Each section gives the likely cause and what you can do. Messages in the interface are in English. When you report one, copy it exactly as it appears.
+
+ModSift does not change mod files. The steps below only involve ModSift itself, and waiting for Steam to finish a download or a sync. You never need to delete any file in Steam or in the game.
+
+## The list is empty
+
+### "Steam was not found" is shown
+
+What you see: the list is empty and the title reads "Steam was not found". The text below it says ModSift looks for Steam in the default install locations and in Flatpak.
+
+Cause: ModSift could not find the Steam install folder. On Windows it reads the location recorded in the registry and checks two default folders. On Linux it checks default locations such as `~/.local/share/Steam`, and the Flatpak folders.
+
+What you can do:
+
+- Start Steam once on this computer, then click "Refresh" above the list.
+- If Steam is installed somewhere else, ModSift has no option to set the location by hand, so it cannot find that Steam. You can describe your system and where Steam is installed in [Feedback and Community](/en-US/user-guide/get-help/).
+
+![The list when Steam is not found: the title reads "Steam was not found" and asks you to start Steam once and refresh](../../../../assets/screenshots/list-steam-missing.en-US.png)
+
+*The screenshot is from a version after 0.2.0. The mod names and reports in it are made up for the demonstration.*
+
+### "No downloaded Workshop mods found" is shown
+
+What you see: ModSift found Steam, but the list is empty and reads "No downloaded Workshop mods found".
+
+Cause: no Workshop mods are downloaded to this computer. Subscribed mods that are not downloaded are not listed.
+
+What you can do: wait in Steam until the mod finishes downloading, then click "Refresh".
+
+## A mod is missing from the list
+
+What you see: you have subscribed to a mod, but it is not in the list.
+
+Check these in order:
+
+1. **Has the mod finished downloading?** A mod you only subscribed to, and have not downloaded, is not listed.
+2. **Is a search or a filter hiding it?** Look at the search box, and at the game, status, attention and rule group controls above the list. Click "Clear filters" and clear the search box, then look again.
+3. **Is the game supported?** Only Escape from Duckov and Deep Space Pawn Shop are supported.
+4. **Can ModSift use the Steam library the mod is in?** A library that Steam lists in `libraryfolders.vdf` is skipped when its folder no longer exists. ModSift then searches the other libraries. If the mod is in that library, check that its drive is connected.
+5. **Does the mod's folder contain any files?** An empty folder is not listed.
+
+When you have checked these, click "Refresh".
+
+## "Steam does not record this folder as downloaded" is shown under a mod
+
+What you see: the mod appears in the list with the status "Needs attention", and the line "Steam does not record this folder as downloaded. Its files may be incomplete." appears under its name.
+
+Cause: the mod's folder has files in it, but Steam's record of the downloaded Workshop items does not include this Workshop ID. ModSift can see the files, but it cannot confirm from Steam that the download is complete.
+
+What you can do:
+
+- Wait in Steam until it finishes syncing the item, then click "Refresh".
+- If the line stays, describe the game name, the Workshop ID and the line in [Feedback and Community](/en-US/user-guide/get-help/). Do not delete any files in Steam or in the game folder to fix it.
+
+## The scanner is not available
+
+What you see: the list or the detail page shows "The scanner is not available on this computer:" followed by an English message. During a batch scan, the progress area also shows "Stopped early because the scanner is not available (code)". While the scanner is unavailable, the detail page cannot show a stored report either.
+
+These are the kinds of message you may see:
+
+| Code | Example of the English text | What it means | What you can do |
+| --- | --- | --- | --- |
+| `unsupported-platform` | `the security scan requires Windows x64 or Linux x64` | This computer is not Windows x64 or Linux x64. | Use ModSift on a supported system. |
+| `bundle-missing` | `scanner not available: missing bundle-manifest.json` | A file the scanner needs is missing from the app's install folder. | Reinstall the same version from an official installer. |
+| `bundle-mismatch` | `scanner not available: SHA-256 mismatch for …` | A scanner file does not match the install record. The file may have changed or be incomplete. | The same as above. |
+| `runtime-mismatch` | `scanner not available: dotnet/dotnet is not executable` | A .NET runtime file that ships with the app is incomplete or does not match the version. | The same as above. |
+
+These messages all mean that a scanner file in the install folder is wrong or missing. ModSift does not download a replacement by itself. If the same version from an official installer does not fix it, report it in [Feedback and Community](/en-US/user-guide/get-help/). Include the English message and your ModSift version.
+
+## A scan failed
+
+What you see: the top of the detail page shows "The last scan failed", with a stage and a code. In the list, the mod shows "Last scan failed:" followed by an English message.
+
+A failure is kept only for the current run. When you close and reopen ModSift, it no longer shows, and the mod goes back to the state of its stored report.
+
+The stage and the code are in English. Copy them as they appear. The table below says what each stage does and which codes you are likely to see.
+
+| Stage | What this step does | Common codes and what to do |
+| --- | --- | --- |
+| `resolve` | Finds the mod and checks the request | `mod-not-found`: the mod is no longer on this computer. Refresh the list, and check that it is still fully downloaded in Steam. |
+| `scope` | Finds the files to check, using the rules for that game | See "Layout errors" below. |
+| `capture` | Reads a copy of the mod's files | `source-changed`: the mod's files changed during the scan. Scan again. `capture-timeout`: reading took longer than the time limit. Try again later. |
+| `host` | Runs the scanner | `timeout`: the scan ran out of time. `memory-limit`: the scanner went over its memory limit. `output-oversized`: the report was too large. `scanner-exited`, `host-start-failed`, `isolation-failed`, `host-error` and `host-usage` mean the scanner did not start, run or exit normally. Try once more. If it keeps happening, report it with the code. |
+| `report` | Checks and saves the report | `report-storage-failed`: the report could not be saved on this computer. `scanner-version-mismatch`: the scanner version does not match the report. Scan again. |
+| `freshness` | Checks the files again after the scan | `snapshot-modified`: the files changed while they were being read. Scan again. |
+
+### Layout errors
+
+In the `scope` stage, ModSift checks the mod folder against the rules for its game. These are the common cases.
+
+| Game | Code | English text (example) | Cause |
+| --- | --- | --- | --- |
+| Escape from Duckov | `layout-unrecognized` | `a unique info.ini could not be identified at the mod root` | The mod's root folder has no `info.ini`, or it has more than one and ModSift cannot tell which one to use. |
+| Escape from Duckov | `info-ini-invalid` | `info.ini cannot be read (…)`, or `info.ini has no name, so the mod cannot be identified` | `info.ini` cannot be read, or it has no `name`. |
+| Escape from Duckov | `identifier-invalid` | `the info.ini name "…" cannot name a file at the mod root` | The name in `info.ini` cannot be used as a file name in the root folder. |
+| Deep Space Pawn Shop | `manifest-missing` | `manifest.xml is missing from the mod folder` | The mod folder has no `manifest.xml`. |
+| Deep Space Pawn Shop | `manifest-unreadable` | `manifest.xml cannot be read (…)` | `manifest.xml` cannot be read. |
+| Deep Space Pawn Shop | `manifest-invalid` | `manifest.xml is not valid UTF-8`, or a parsing message | `manifest.xml` is not valid UTF-8 text, or its contents are malformed. |
+| Deep Space Pawn Shop | `identifier-invalid` | `the manifest <ID> "…" is not a usable mod identifier` | The `<ID>` in `manifest.xml` cannot be used as the mod's identifier. |
+
+These usually mean the mod's files are incomplete, or do not follow the layout the game expects. ModSift does not change mod files. First check in Steam that the mod is fully downloaded, then scan again. If it still fails, tell the mod's author, and include the stage, the code and the English text.
+
+## Coverage is "partial" or "not analyzed"
+
+What you see: the coverage line on the detail page reads "partial" or "not analyzed", and the "Coverage gaps" section on the right lists the gaps.
+
+The two mean different things:
+
+- **Partial**: some assemblies were analyzed, and the rest have gaps. Matches in the analyzed assemblies still stand.
+- **Not analyzed**: no assembly was analyzed. In the list, such a mod shows "Needs attention", not "No matches".
+
+Common causes:
+
+- The mod refers to a library that could not be found. Most mods do not ship the game's own DLLs, so coverage often reads "partial". This does not affect the checks that finished.
+- A native program, a renamed assembly, or obfuscated code is written into the coverage gaps with the reason.
+- The gap "It could not be decided which assemblies to check, so nothing was analysed." or "No .NET assembly to analyse was found." means ModSift could not find the assemblies to check, using the rules for that game. Compare with the layout errors above, and check that the mod's files are complete.
+
+Open the detail page and read the reason for each gap. Parts that were not analyzed do not mean there is no problem. For the full explanation of coverage, see [Scan Scope and Coverage Gaps](/en-US/user-guide/scan-scope-and-coverage/).
+
+## The C# code does not show
+
+What you see: after you click the C# button, the line below the row reads "The C# snippet is not available:" followed by a reason.
+
+| Reason in the interface | What it means | What you can do |
+| --- | --- | --- |
+| The mod's files changed after the scan. Scan it again. | The files changed after the scan. | Scan again. |
+| The files changed while they were being read. Try again. | The files were changing while the code was read. | Click the C# button again later. |
+| The scanner was updated. Scan again before viewing code. | The report was made with an earlier scanner. | Scan again. |
+| This mod has too many or too large files to confirm that nothing was changed, so no code is shown. | The files are too many or too large to confirm that nothing changed. | No code can be shown for now. The rule ID and the method name are still useful. |
+| This match has no code to show. | The match has no method. | This is normal for a declarative match. |
+
+## The report keeps going out of date
+
+What you see: right after a scan, the list or the detail page shows "Earlier report outdated", or "This report is outdated", again.
+
+A report goes out of date for one of two reasons:
+
+- **The mod's files changed.** The file list, a file's size or modification time, or the SHA-256 of a file the report recorded no longer matches the scan.
+- **The scanner or the rule set changed.** After you upgrade ModSift, an older report may use a rule set older than the current one, so it is marked outdated.
+
+What you can do:
+
+- After you upgrade ModSift, click "Scan mods…", choose "All mods", and scan once more.
+- If the same mod goes out of date again soon after a scan, its files are still changing. Report the mod's name, its Workshop ID and the ModSift version in [Feedback and Community](/en-US/user-guide/get-help/).
+
+## A name shows as "Workshop mod `<ID>`"
+
+What you see: the mod's name in the list and on the detail page reads "Workshop mod" followed by a number.
+
+Cause: ModSift has no name for the mod from Steam, and it found no name in the mod's files. There are three common reasons:
+
+- **Steam is not running, or you are not signed in.** The list says "Cannot reach Steam. Start Steam and sign in".
+- **The game is running.** The list says "The game is running; will try again later." While the game runs, ModSift does not open a Steam session, so it does not sync names.
+- **Names have not been synced yet.** The list says "Names have not been synced from Steam yet".
+
+What you can do: start Steam and sign in, then click "Sync names" above the list. While the game is running, wait until it closes, then sync. For where names come from and how they are synced, see [Steam Folders and Mod Names](/en-US/user-guide/mod-names-and-steam/).
+
+## Still not solved
+
+First check the items listed in [Feedback and Community](/en-US/user-guide/get-help/). When you report a problem, include:
+
+- what you see, and the English text on screen;
+- the stage and the code, if a scan failed;
+- the game name, the Workshop ID and the ModSift version. Do not include local disk paths.
