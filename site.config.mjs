@@ -8,4 +8,6 @@ export const SITE_BASE = "/"
 export const RELEASE_REPO_URL = "https://github.com/HagiCode-org/ModSift.Release"
 export const RELEASES_URL = "https://github.com/HagiCode-org/ModSift.Release/releases"
 export const ISSUES_URL = "https://github.com/HagiCode-org/ModSift.Release/issues"
+// The web demo of the app, built and deployed from the ModSift repository (its docs/web-demo.md).
+export const DEMO_URL = "https://modsift-demo.hagicode.com"
 export const MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9P60K34M7TVH"

@@ -9,9 +9,9 @@ export const RESIDUE_PATTERNS = [
   { name: "previous product name (zh)", regex: new RegExp("超级" + "丫丫") },
   { name: "former brand name", regex: new RegExp("Hagi" + "Code(?!-org/ModSift\\.Release\\b)") },
   // The site's own domain is a subdomain of the parent brand domain, so that one host is allowed.
-  // Two hosts of the parent brand are allowed: the site's own subdomain, and the public release mirror of this product
+  // Three hosts of the parent brand are allowed: the site's own subdomain, the app's web demo, and the public release mirror of this product
   // (`<org>/ModSift.Release`, the one place the installers and the issue tracker live; named only in site.config.mjs).
-  { name: "former site or repository", regex: new RegExp("(?<!modsift\\.)hagi" + "code\\.com|hagi" + "code-org(?!/ModSift\\.Release\\b)|sd\\." + "hagi" + "code", "i") },
+  { name: "former site or repository", regex: new RegExp("(?<!modsift\\.|modsift-demo\\.)hagi" + "code\\.com|hagi" + "code-org(?!/ModSift\\.Release\\b)|sd\\." + "hagi" + "code", "i") },
   { name: "Steam store product link", regex: /store\.steampowered\.com\/app\// },
 ]
 

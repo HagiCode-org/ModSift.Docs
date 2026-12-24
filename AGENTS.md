@@ -87,6 +87,7 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 ## Site domain
 
 - Location: `site.config.mjs` (`SITE_URL`, `SITE_BASE`). It is the only file that may name a host (`verify-residue`).
+- The app's web demo, `https://modsift-demo.hagicode.com` (`DEMO_URL`), is built and deployed from `repos/ModSift` (its `docs/web-demo.md`). The residue gate allows that host besides the site's own.
 - Value: `https://modsift.hagicode.com`, served by the Cloudflare Worker `modsift-docs` as its custom domain. Canonical links, sitemap, RSS and `robots.txt` all follow it.
 - The custom domain is attached to the Worker in Cloudflare (see Deployment workflow status).
 
