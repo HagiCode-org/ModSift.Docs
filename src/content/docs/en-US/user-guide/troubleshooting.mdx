@@ -50,7 +50,7 @@ When you have checked these, click "Refresh".
 
 ## "Steam does not record this folder as downloaded" is shown under a mod
 
-What you see: the mod appears in the list with the status "Needs attention", and the line "Steam does not record this folder as downloaded. Its files may be incomplete." appears under its name.
+What you see: the mod appears in the list, and the line "Steam does not record this folder as downloaded. Its files may be incomplete." appears under its name. You can still scan it, and its status follows the scan result as usual.
 
 Cause: the mod's folder has files in it, but Steam's record of the downloaded Workshop items does not include this Workshop ID. ModSift can see the files, but it cannot confirm from Steam that the download is complete.
 
@@ -134,7 +134,7 @@ What you see: after you click the C# button, the line below the row reads "The C
 | The files changed while they were being read. Try again. | The files were changing while the code was read. | Click the C# button again later. |
 | The scanner was updated. Scan again before viewing code. | The report was made with an earlier scanner. | Scan again. |
 | This mod has too many or too large files to confirm that nothing was changed, so no code is shown. | The files are too many or too large to confirm that nothing changed. | No code can be shown for now. The rule ID and the method name are still useful. |
-| This match has no code to show. | The match has no method. | This is normal for a declarative match. |
+| This match has no code to show. | ModSift cannot generate code for this match. | Scan again and retry. The rule ID and the code location are still useful. |
 
 ## The report keeps going out of date
 
