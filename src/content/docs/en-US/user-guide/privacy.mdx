@@ -49,7 +49,7 @@ The window position and size are also kept on this computer and restored at the 
 
 The data is kept in the app's data folder. The Microsoft Store version is a packaged app, and Windows may redirect what it writes into the app's own storage. You can remove the data by uninstalling the app and deleting its data folder.
 
-ModSift only reads Steam Workshop content and the Steam library records (`steamapps/workshop/content`). It never changes your mod files or writes to Steam's folders.
+ModSift reads Workshop content and library records from the Steam folders. When it scans, if the game is installed in the same Steam library, it also reads the game's install record and hands the folder of the game's own assemblies to the scanner, so that a mod's references to the game can be identified. ModSift never changes your mod files or writes to Steam's folders.
 
 ## 3. Network requests
 
@@ -57,7 +57,7 @@ ModSift itself sends no requests to us or to any analytics service. Scanning run
 
 ### 3.1 Steam Workshop
 
-To show mod names, ModSift reads Workshop information through your running Steam client (read-only queries). During a sync, each game that needs an update opens one read-only Steam session, which closes when the sync ends. When Steam is not running or cannot be reached, or when the game is running, the sync is skipped and retried later. Scanning is not affected.
+To show mod names, ModSift reads Workshop information through your running Steam client (read-only queries). During a sync, each game that needs an update opens one read-only Steam session, which closes when the sync ends. When Steam is not running or cannot be reached, or when the game is running, the sync is skipped and retried later. Scanning is not affected. To tell whether a game is running, ModSift looks at the processes running on this computer; what it sees is not saved.
 
 - We do not control Steam's data handling practices
 - Steam's privacy policy is set independently by Valve Corporation

@@ -5,7 +5,7 @@ sidebar:
   order: 9
 ---
 
-ModSift does not accept arbitrary paths. It finds Steam by itself and reads only the Workshop folder `steamapps/workshop/content/<AppID>/<Workshop ID>/`. The supported game AppIDs are `3167020` (Escape from Duckov) and `4348910` (Deep Space Pawn Shop).
+ModSift does not accept arbitrary paths. It finds Steam by itself and reads mod content only from the Workshop folder `steamapps/workshop/content/<AppID>/<Workshop ID>/`. The supported game AppIDs are `3167020` (Escape from Duckov) and `4348910` (Deep Space Pawn Shop). When it scans, if the game is installed in the same Steam library, ModSift also uses the folder of the game's own assemblies to identify a mod's references to the game. The game itself is not scanned.
 
 ## How Steam is found
 
