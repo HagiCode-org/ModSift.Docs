@@ -1,6 +1,6 @@
 ---
 title: "Find and Filter Mods"
-description: "Narrow the mod list with search, game, status and attention level, and how the list is ordered."
+description: "Narrow the mod list with search, game, status, attention level and rule group, and how the list is ordered and how the progress bar reads."
 sidebar:
   order: 2
 ---
@@ -28,6 +28,8 @@ Status buttons can be combined:
 
 "No matches" describes only the analyzed code. It does not mean the whole mod is fine; see [Scan Scope and Coverage Gaps](/en-US/user-guide/scan-scope-and-coverage/).
 
+A scan failure is kept only for the current session. After you reopen ModSift, the failure is no longer shown, and the mod returns to the status of its existing report. A mod with no report shows "Not scanned".
+
 ## Attention
 
 The attention buttons apply only to mods with rule matches: choosing a level keeps the mods whose highest level is exactly that one. The levels are in [Attention levels](/en-US/user-guide/attention-levels/). "Hits, no level" is for mods whose matches have no known level.
@@ -36,6 +38,16 @@ The attention buttons apply only to mods with rule matches: choosing a level kee
 
 *The screenshot is from a version after 0.2.0. The mod names and reports in it are made up for the demonstration.*
 
+## Rule group
+
+:::note[Rule group]
+The rule group filter, and the group icons on each row, are available in versions after 0.2.0.
+:::
+
+The rule group filter sorts matches into twelve groups by behavior, for example File operations and Network connections. Choose a group and the list keeps only the mods whose matches include that group. Like attention, it applies only to mods with rule matches.
+
+A mod with matches shows small icons on the right of its row, one for each group. Hover over an icon to see the group name and the number of matches.
+
 ## The result of filtering
 
 - "Showing N of M" tells you how many are shown now.
@@ -43,11 +55,11 @@ The attention buttons apply only to mods with rule matches: choosing a level kee
 - "Clear filters" removes every condition at once.
 - When no mod matches, the list says "No mods match these filters".
 
-## Order and the ledger bar
+## Order and the progress bar
 
 The list puts what needs a look first: mods with rule matches, higher attention and more matches first; then mods that need attention, then unscanned ones, and last the ones with no matches. Mods that tie keep the order in which they were discovered.
 
-The ledger bar above the list reads "Scanned N of M", splits the mods with matches by highest attention level, and gives the unscanned ones a segment of their own.
+The progress bar above the list reads "Scanned N of M", splits the mods with matches by highest attention level, and gives the unscanned ones a segment of their own.
 
 ## Filters and batch scans
 

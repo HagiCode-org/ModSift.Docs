@@ -20,7 +20,7 @@ A report belongs to the set of files as they were when the scan ran. When the fi
 - In a batch scan it belongs to "Unscanned mods".
 - The top of the detail page says: "This report is outdated: the mod files or the scanner changed after it was made. The mod counts as not scanned. Scan again to refresh it."
 
-An outdated report is not used as evidence of what the mod is like now, so its match count and attention level are no longer shown.
+An outdated report is not used as evidence of what the mod is like now. The list and the top of the detail page no longer show its match count or highest attention level, and the C# code cannot be shown. The rest of the detail page keeps the old coverage, fingerprint and match table, with each match's own level, so you can compare them with the current situation.
 
 ![The detail page of an outdated report; the top says the mod files or the scanner changed after it was made](../../../../assets/screenshots/detail-outdated.en-US.png)
 
@@ -28,11 +28,11 @@ An outdated report is not used as evidence of what the mod is like now, so its m
 
 ## The mod changes while its page is open
 
-If the files change on disk after you open a mod's detail page (for example because Steam updated it), the page tells you that the mod files changed while it was open and asks you to rescan.
+If the files change on disk after you open a mod's detail page (for example because Steam updated it), the top of the page says that the mod files changed while the page was open, and asks you to scan again.
 
 ## How to scan again
 
-- One mod: click "Scan" in the list, or "Rescan" on the detail page. A rescan replaces the old report.
+- One mod: in the list, a mod that is not scanned or needs attention has a "Scan" or "Retry" button. An outdated report counts as not scanned, so it also shows "Scan". For a mod with a current report, click "Rescan" on the detail page; it replaces the old report.
 - A batch: use "Scan mods…". "Unscanned mods" scans only the outdated and never-scanned ones; "Scanned mods" or "All mods" rescans them all. See [Scan My Workshop Mods](/en-US/user-guide/scan-workshop-mods/).
 
 To confirm which files a report belongs to, compare the snapshot fingerprint in the report.

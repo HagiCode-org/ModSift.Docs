@@ -9,7 +9,7 @@ ModSift scans mods that Steam has downloaded to this computer through the Worksh
 
 ## Scan one mod
 
-Click "Scan" on the mod's row, or "Scan" or "Rescan" on its detail page. When the scan finishes, the report is stored on this computer and is still there the next time you open it.
+Click "Scan" on the mod's row, or "Scan" or "Rescan" on its detail page. A mod that already has a current report has no "Scan" button in the list; to scan it again, use its detail page. When the scan finishes, the report is stored on this computer and is still there the next time you open it.
 
 ## Scan a batch
 
@@ -38,7 +38,8 @@ With "Scanned mods" or "All mods", scanning again replaces the stored reports of
 
 ### What happens during a batch
 
-- A batch handles several mods at once: about 80% of the processor cores, and at least one.
+- A batch handles several mods at once: 80% of the processor cores, rounded down and at least one. Each mod runs in its own scanner process, so a batch uses a lot of CPU and memory, and the computer may slow down while it runs.
+- A batch cannot be cancelled once it starts; it runs until every mod is handled. A single mod's scan has no cancel button either.
 - Progress and results appear above the list. If one mod fails, it shows "Needs attention" and the others carry on.
 - At the end the line reads "Scan finished. Scanned N, skipped N, failed N." Click "Close" to put it away.
 - If the scanner is not available on this computer, the batch stops early and says why.
@@ -50,6 +51,12 @@ In versions after 0.2.0, a batch of more than 15 mods shows a full-width progres
 ![A batch of more than 15 mods: a full-width progress panel with one cell per mod and the number scanned at once](../../../../assets/screenshots/list-scanning-large.en-US.png)
 
 *The screenshot is from a version after 0.2.0. The mod names and reports in it are made up for the demonstration.*
+
+## Time, memory and file size limits
+
+- Reading a mod's files for more than about 30 seconds, or the scan itself for more than about 2 minutes, stops the scan. Using about 512 MB of scanner memory also stops it.
+- A stopped mod shows "Needs attention". Its detail page shows "Last scan failed" with the stage and a code such as `timeout` or `memory-limit`. This record is kept only for the current session; see [Find and filter mods](/en-US/user-guide/find-and-filter-mods/).
+- An assembly larger than 512 MB is not analyzed. It appears under "Coverage gaps" with the reason "too large". When a scan would have to read more than 2 GB of files in total, the rest are not read, and coverage is incomplete.
 
 ## What a scan reads
 
