@@ -17,7 +17,7 @@ On the <a href={RELEASES_URL}>releases page</a>, download the version marked Lat
 
 ## Does scanning need a network?
 
-No. Scanning runs on your computer with the scanner packaged in the app, and it needs no separate .NET install. A network appears in one optional place: syncing mod names through the Steam client; see [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/).
+No. Scanning runs on your computer with the scanner packaged in the app, and it needs no separate .NET install. ModSift does not connect to the internet itself. Mod name syncing goes through the Steam client that is running. It is optional and does not affect scanning; see [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/). Your browser opens a page only when you click a link in the feedback tray, or the "View in Microsoft Store" button in the Windows build.
 
 ## Does the website collect data?
 
@@ -33,7 +33,7 @@ Yes. The ModSift documentation site uses analytics tools to understand how it is
 
 ## Why is the list empty, or why is my mod missing?
 
-ModSift lists only the Workshop mods Steam has downloaded to this computer. Subscribed mods that are not downloaded are not listed. When the list says "Steam was not found", start Steam once on this computer and click "Refresh". See [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/).
+ModSift lists only the Workshop mods Steam has downloaded to this computer. Subscribed mods that are not downloaded are not listed. When the list says "Steam was not found", start Steam once on this computer and click "Refresh". If Steam has already been started and the message still appears, Steam is installed outside the locations ModSift searches. ModSift has no option to choose the Steam folder by hand, and on Linux it searches only the default locations and the Flatpak locations. When the list says "No downloaded Workshop mods found", ModSift has found Steam, but this computer has no downloaded mods. See [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/).
 
 ## Why does a report say "Needs attention"?
 
