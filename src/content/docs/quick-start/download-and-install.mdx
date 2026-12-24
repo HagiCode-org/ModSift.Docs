@@ -7,7 +7,7 @@ sidebar:
 
 import { MICROSOFT_STORE_URL, RELEASES_URL } from "../../../../site.config.mjs"
 
-Microsoft Store 开放下载后，Windows x64 用户可以从商店安装 ModSift。<a href={RELEASES_URL}>发布页</a>也提供 Windows x64 和 Linux x64 安装包。
+ModSift 在 Microsoft Store 有商店页面，Windows 用户可以从那里获取。商店提供的版本可能与发布页不同，安装后请看窗口底部的版本信息。<a href={RELEASES_URL}>发布页</a>也提供 Windows x64 和 Linux x64 安装包。
 
 ## 选择安装包
 
@@ -26,6 +26,10 @@ Microsoft Store 开放下载后，Windows x64 用户可以从商店安装 ModSif
 
 如果你的系统不是 Windows x64 或 Linux x64，ModSift 暂不支持。
 
+## 选择版本
+
+发布页上标有 **Latest** 的版本是当前推荐下载的版本。不要只看版本号：0.3.0 的版本号最大，却比 0.2.1 和 0.2.2 发布得更早。各版本的变化见[版本更新说明](/release-notes/)。
+
 ## 安装步骤
 
 ### 通过 Microsoft Store 安装（Windows）
@@ -33,14 +37,22 @@ Microsoft Store 开放下载后，Windows x64 用户可以从商店安装 ModSif
 1. 点击[首页](/)的 **通过 Microsoft Store 下载**，或直接<a href={MICROSOFT_STORE_URL}>打开 ModSift 的商店页面</a>。
 2. 商店页面提供下载后，点击 **获取** 或 **安装**。后续更新由 Microsoft Store 提供。
 
-如果商店暂未开放下载，可以按下面的步骤从发布页安装。
+如果商店无法安装，可以按下面的步骤从发布页安装。
 
 ### 从发布页安装（Windows 或 Linux）
 
-1. 在<a href={RELEASES_URL}>发布页</a>选择最新版本，下载与你的系统对应的文件。
+1. 在<a href={RELEASES_URL}>发布页</a>找到标有 **Latest** 的版本，下载与你的系统对应的文件。
 2. 根据上表安装或运行下载的文件。
 
+:::caution[Windows 安全提示]
+0.2.2（Latest）的两个 Windows `.exe` 文件，即安装程序和便携版，没有数字签名。首次运行时，Windows 可能弹出警告。请只从发布页或商店获取这些文件。
+:::
+
 首次启动后，继续阅读[第一次扫描](/quick-start/first-scan/)。
+
+## 确认版本
+
+窗口底部的版本信息依次显示 ModSift、扫描器和规则集的版本号。在 Windows 上，不是从商店安装的版本，底部还有“在 Microsoft Store 查看”按钮，点击后打开商店页面。
 
 ## 需要先安装什么
 

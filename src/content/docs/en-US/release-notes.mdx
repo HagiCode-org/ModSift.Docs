@@ -1,22 +1,48 @@
 ---
 title: "Release Notes"
-description: "What changed in each ModSift version, and the changes that are done but not yet released."
+description: "What changed in each ModSift version, from the newest release date to the oldest."
 sidebar:
   order: 5
 ---
 
 import { RELEASES_URL } from "../../../../site.config.mjs"
 
-The installers and the full notes of each version are on the <a href={RELEASES_URL}>releases page</a>.
+The installers and the full notes of each version are on the <a href={RELEASES_URL}>releases page</a>. The version marked Latest there is the one to download. Version numbers do not rise with release dates: 0.3.0 has the highest number, but it was released before 0.2.1 and 0.2.2.
 
-## Changes not yet released
+:::note[After 0.2.0]
+The changes under 0.2.2, 0.2.1 and 0.3.0 below are not in 0.2.0.
+:::
 
-These changes are done and will appear in versions after 0.2.0:
+## 0.2.2 (Latest)
 
-- **Ten interface languages**: 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Français, Español, Português (Brasil), Русский, and your choice is saved on this computer; see [Interface language and sound](/en-US/user-guide/interface-language-and-sound/).
+16 December 2026.
+
+- The app works the same as 0.2.1: rule set 1.9.0 (82 rules) and scanner 0.9.1.
+
+## 0.2.1
+
+11 December 2026.
+
+- **Rule set 1.9.0 and scanner 0.9.1**: the Rule Guide grows from 78 to 82 rules; see [Rule Guide & How to Judge](/en-US/user-guide/rule-guide/).
+- **Four new rules**:
+  - `SD-FILE-003`: game helper methods that read or write game data files or export CSV files; listed under File operations.
+  - `SD-PROCESS-008`: game helper methods that open a folder or file through the system shell; listed under Processes and threads.
+  - `SD-LOADER-001`: game loader methods that change whether a mod is enabled, approved or unsubscribed; listed under Processes and threads.
+  - `SD-REFLECT-004`: calls to the developer console; listed under Dynamic code and loading.
+- **Deep Space Pawn Shop verdicts**: the 10 rules that were marked "The game will soon stop supporting this behavior" are now marked "Refused by the game". No rule in 1.9.0 uses the first label.
+
+## 0.3.0
+
+8 December 2026.
+
+- **Ten interface languages**: 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Français, Español, Português (Brasil), Русский. A language dialog appears on the first start, and your choice is saved on this computer; see [Interface language and sound](/en-US/user-guide/interface-language-and-sound/).
+- **Searchable Rule Guide**: search by rule ID, API name or behavior. Click a rule ID in a scan report to jump straight to that rule, which is highlighted; see [Rule Guide & How to Judge](/en-US/user-guide/rule-guide/).
 - **Rule matches grouped by behavior**: file operations, network connections, processes and threads and so on, with "Jump to group"; see [Understanding the Scan Report](/en-US/user-guide/understanding-scan-report/).
-- **Feedback tray**: QQ group and GitHub Issues entries at the bottom of the window, with environment info that contains no paths to copy; see [Feedback and Community](/en-US/user-guide/get-help/).
 - **Large-batch scan panel**: a batch of more than 15 mods shows a full-width progress panel; see [Scan My Workshop Mods](/en-US/user-guide/scan-workshop-mods/).
+- **Feedback tray**: QQ group and GitHub Issues entries at the bottom of the window, with environment info that contains no paths to copy; see [Feedback and Community](/en-US/user-guide/get-help/).
+- **Store link**: a Windows build that was not installed from the Microsoft Store has a "View in Microsoft Store" button at the bottom of the window.
+- **Window position and size** are restored at the next start.
+- **Visual refresh** of the interface.
 
 ## 0.2.0
 

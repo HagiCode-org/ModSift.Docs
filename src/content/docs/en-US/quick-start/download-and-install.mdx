@@ -7,7 +7,7 @@ sidebar:
 
 import { MICROSOFT_STORE_URL, RELEASES_URL } from "../../../../../site.config.mjs"
 
-When ModSift is available in the Microsoft Store, Windows x64 users can install it from the listing. The <a href={RELEASES_URL}>releases page</a> also provides packages for Windows x64 and Linux x64.
+ModSift has a page in the Microsoft Store, where Windows users can get it. The version the Store offers may differ from the releases page, so after installing, check the version information at the bottom of the window. The <a href={RELEASES_URL}>releases page</a> also provides packages for Windows x64 and Linux x64.
 
 ## Choose a package
 
@@ -26,6 +26,10 @@ The releases page also has a file ending in `-unsigned.msix`. It is the package 
 
 If your system is not Windows x64 or Linux x64, ModSift does not support it yet.
 
+## Choose a version
+
+The version marked **Latest** on the releases page is the one to download. Do not go by the number alone: 0.3.0 has the highest number, but it was released before 0.2.1 and 0.2.2. See [Release Notes](/en-US/release-notes/) for what changed in each version.
+
 ## Install
 
 ### Install from the Microsoft Store (Windows)
@@ -33,14 +37,22 @@ If your system is not Windows x64 or Linux x64, ModSift does not support it yet.
 1. Select **Download from Microsoft Store** on the [homepage](/en-US/), or <a href={MICROSOFT_STORE_URL}>open the ModSift listing</a>.
 2. When the listing offers a download, select **Get** or **Install**. The Microsoft Store provides future updates.
 
-If the Store download is unavailable, use the releases page instead.
+If the Store cannot install it, use the releases page instead.
 
 ### Install from the releases page (Windows or Linux)
 
-1. On the <a href={RELEASES_URL}>releases page</a>, pick the newest version and download the file for your system.
+1. On the <a href={RELEASES_URL}>releases page</a>, find the version marked **Latest** and download the file for your system.
 2. Follow the table above to install or run the file.
 
+:::caution[Windows security prompt]
+The two Windows `.exe` files of 0.2.2 (Latest), the installer and the portable build, carry no code signature. Windows may show a warning the first time you run them. Get these files only from the releases page or the Microsoft Store.
+:::
+
 After launching ModSift, continue with [Your First Scan](/en-US/quick-start/first-scan/).
+
+## Check your version
+
+The version information at the bottom of the window shows the ModSift, scanner and rule set versions. On Windows, a build that was not installed from the Microsoft Store also has a "View in Microsoft Store" button there.
 
 ## What you need first
 
