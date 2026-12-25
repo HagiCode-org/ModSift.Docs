@@ -108,6 +108,7 @@ Configuration decisions:
 Both landing pages (`/` and `/en-US/`) render `src/components/CinemaHome.astro`, a dark, image-led page with six parts: hero, flow, games, report, seal, closing call to action. It is outside Starlight and uses none of its components.
 
 - Copy: `src/data/home-content.ts`, one block per locale, kept short on purpose. Add words there, not in the component. Every link target must exist in both locales (checked by hand against `src/content/docs/`).
+- Web demo buttons: the hero and closing buttons and the Starlight header link (`extraLinks` in `astro.config.mjs`) all read `DEMO_URL` from `site.config.mjs`; change the URL there, not in the component. Their labels and the hero note are `demoLabel` and `hero.demoNote` in `home-content.ts`.
 - Behaviour: `src/scripts/home-interactions.ts` (hero X-ray lens, scroll-linked steps, game panels, report zoom with autoplay tour, seal toggle). Everything degrades without JavaScript and under `prefers-reduced-motion`.
 - Styles: `src/styles/home.css`. Tokens are at the top of the file; the page is dark only.
 - Report zoom regions: the rectangles and pin positions in `home-content.ts` are pixels of `src/assets/screenshots/detail-matches.<lang>.png` (1920x1080). Retake the screenshot in the same layout, or re-measure the rectangles.
