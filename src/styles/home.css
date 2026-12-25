@@ -232,6 +232,17 @@ button {
   border-color: rgba(255, 255, 255, 0.5);
 }
 
+.btn-demo {
+  background: rgba(5, 8, 12, 0.55);
+  border-color: var(--teal);
+  backdrop-filter: blur(6px);
+}
+
+.btn-demo:hover {
+  background: rgba(5, 8, 12, 0.3);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08);
+}
+
 .btn-lg {
   min-height: 3.7rem;
   padding-inline: 2.1rem;
@@ -545,6 +556,15 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
+}
+
+.hero-note {
+  margin-top: 0.9rem;
+  max-width: 40rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-shadow: 0 2px 18px rgba(5, 8, 12, 0.9);
 }
 
 .hero-foot {

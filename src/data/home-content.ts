@@ -16,11 +16,13 @@ export interface HomeContent {
   alternateHref: string
   navAria: string
   navLinks: HomeLink[]
+  demoLabel: string
   hero: {
     titleLines: [string, string]
     lead: [string, string]
     primary: HomeLink
     secondary: HomeLink
+    demoNote: string
     microsoftStore: string
     lensHint: string
     lensLabel: string
@@ -107,6 +109,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
     alternateLocaleLabel: "English",
     alternateHref: "en-US/",
     navAria: "主导航",
+    demoLabel: "在线试用",
     navLinks: [
       { label: "产品概览", path: "product-overview/" },
       { label: "快速开始", path: "quick-start/first-scan/" },
@@ -118,6 +121,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
       lead: ["创意工坊模组是在你电脑上运行的代码。", "ModSift 在本机扫描它们，告诉你代码调用了什么、在哪里，启用与否由你决定。"],
       primary: { label: "下载 ModSift", path: "quick-start/download-and-install/" },
       secondary: { label: "了解第一次扫描", path: "quick-start/first-scan/" },
+      demoNote: "不用安装：网页演示版直接在电脑浏览器里运行，模组是虚构的，不会读取你电脑上的文件。",
       microsoftStore: "通过 Microsoft Store 下载",
       lensHint: "移动指针，透视模组",
       lensLabel: "透视",
@@ -266,6 +270,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
     alternateLocaleLabel: "简体中文",
     alternateHref: "",
     navAria: "Primary navigation",
+    demoLabel: "Try it online",
     navLinks: [
       { label: "Overview", path: "en-US/product-overview/" },
       { label: "Quick Start", path: "en-US/quick-start/first-scan/" },
@@ -277,6 +282,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
       lead: ["Workshop mods are code that runs on your computer.", "ModSift scans them locally and shows what the code calls and where. Whether to enable a mod is up to you."],
       primary: { label: "Download ModSift", path: "en-US/quick-start/download-and-install/" },
       secondary: { label: "See how a first scan works", path: "en-US/quick-start/first-scan/" },
+      demoNote: "No install needed: the web demo runs in a desktop browser with made-up mods and reads nothing on your computer.",
       microsoftStore: "Download from Microsoft Store",
       lensHint: "Move your pointer to look inside",
       lensLabel: "X-RAY",

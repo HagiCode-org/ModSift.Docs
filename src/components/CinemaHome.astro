@@ -8,7 +8,7 @@ import duckovArt from "../assets/home/duckov.avif"
 import pawnArt from "../assets/home/pawn.avif"
 import sealArt from "../assets/home/seal.avif"
 import { HOME_CONTENT, type HomeLocale } from "../data/home-content"
-import { MICROSOFT_STORE_URL } from "../../site.config.mjs"
+import { DEMO_URL, MICROSOFT_STORE_URL } from "../../site.config.mjs"
 import "../styles/home.css"
 
 interface Props {
@@ -63,6 +63,7 @@ const gameArt = { duckov: duckovArt, pawn: pawnArt }
         </a>
         <nav class="nav-links" aria-label={copy.navAria}>
           {copy.navLinks.map((item) => <a href={href(item.path)}>{item.label}</a>)}
+          <a href={DEMO_URL}>{copy.demoLabel}</a>
           <a class="nav-locale" href={alternatePath} hreflang={locale === "zh-CN" ? "en-US" : "zh-CN"}>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5" />
@@ -112,9 +113,11 @@ const gameArt = { duckov: duckovArt, pawn: pawnArt }
               <span>{copy.hero.primary.label}</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
-            <a class="btn btn-ghost" data-magnetic href={href(copy.hero.secondary.path)}><span>{copy.hero.secondary.label}</span></a>
+            <a class="btn btn-demo" data-magnetic href={DEMO_URL}><span>{copy.demoLabel}</span></a>
+            <a class="text-link" href={href(copy.hero.secondary.path)}><span>{copy.hero.secondary.label}</span></a>
             <a class="text-link" href={MICROSOFT_STORE_URL}><span>{copy.hero.microsoftStore}</span></a>
           </div>
+          <p class="hero-note">{copy.hero.demoNote}</p>
         </div>
 
         <div class="hero-foot">
@@ -328,6 +331,7 @@ const gameArt = { duckov: duckovArt, pawn: pawnArt }
               <span>{copy.cta.primary.label}</span>
               <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
+            <a class="btn btn-demo btn-lg" data-magnetic href={DEMO_URL}><span>{copy.demoLabel}</span></a>
             <a class="btn btn-ghost btn-lg" data-magnetic href={href(copy.cta.secondary.path)}><span>{copy.cta.secondary.label}</span></a>
             <a class="text-link" href={href(copy.cta.tertiary.path)}><span>{copy.cta.tertiary.label}</span></a>
           </div>

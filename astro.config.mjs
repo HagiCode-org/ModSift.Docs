@@ -10,7 +10,7 @@ import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration
 import starlightBlog from "./src/integrations/starlight-blog-no-tags/index.mjs"
 import { DOCS_SIDEBAR } from "./src/config/sidebar.ts"
 import { BLOG_UI_TRANSLATIONS, DOCS_LOCALE_RESOURCES, DOCS_LOCALES } from "./src/i18n/generated/docs-locale-resources.mjs"
-import { ISSUES_URL, RELEASE_REPO_URL, SITE_BASE, SITE_URL } from "./site.config.mjs"
+import { DEMO_URL, ISSUES_URL, RELEASE_REPO_URL, SITE_BASE, SITE_URL } from "./site.config.mjs"
 
 const DEFAULT_DOCS_UI = DOCS_LOCALE_RESOURCES["zh-CN"].starlight
 
@@ -75,6 +75,10 @@ export default defineConfig({
           links: {
             siteId: "modsift-docs",
             siteUrl: `${SITE_URL}/`,
+            // Site-wide entry to the browser demo of the app (repos/ModSift, src/web-demo).
+            extraLinks: {
+              header: [{ id: "web-demo", href: DEMO_URL, external: true, label: { "zh-CN": "在线试用", "en-US": "Web demo" } }],
+            },
             // The shared footer catalog points at the parent product. Keep the family structure (related sites, about, blog,
             // sitemap, filings) and swap or drop what would send a ModSift reader to the wrong product.
             overrides: {
