@@ -178,8 +178,8 @@ pnpm run i18n:generate     # refresh src/i18n/generated
 pnpm run verify:blog       # blog headings, SEO descriptions, i18n completeness
 pnpm run verify:residue    # no product residue and no hard-coded host in tracked files
 pnpm run verify:wording    # conclusion and scope wording only on their allowed pages
-pnpm run verify:analytics-consent   # built site: each analytics provider sits behind the cookie popup
-pnpm run verify:built-residue       # built authored pages, without the shared HagiLight shell
+pnpm run verify:analytics-consent   # built site (dist/, or VERIFY_DIST_DIR): each analytics provider sits behind the cookie popup
+pnpm run verify:built-residue       # built authored pages (dist/, or VERIFY_DIST_DIR), without the shared HagiLight shell
 pnpm run check:registry    # registry neutrality (no mirror host in tracked files or the lockfile)
 pnpm run test:residue
 pnpm run test:wording
