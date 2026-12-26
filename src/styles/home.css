@@ -255,6 +255,12 @@ button {
   border-bottom-color: var(--brand);
 }
 
+/* The hero's secondary links sit on the brightest part of the image. Plain ink keeps them above 4.5:1 there
+   (the brand text colour does not, at this size). The hover underline still marks them as links. */
+.hero .hero-actions .text-link {
+  color: var(--ink);
+}
+
 .sample-badge {
   display: inline-flex;
   align-items: center;
@@ -461,8 +467,14 @@ button {
   text-shadow: 0 0 8px color-mix(in oklab, var(--bg) 90%, transparent);
 }
 
+/* The labels sit right of the ring. Near the right edge they slide left, so the 15-character readout (about 122px)
+   stays inside the viewport. 8rem is that width plus a margin; at 1280 the lens does not reach that offset. */
+.lens {
+  --lens-label-x: min(calc(var(--lens-r) * 0.62px + 10px), calc(100vw - var(--lx) * 1px - 8rem));
+}
+
 .lens-tag {
-  left: calc(var(--lens-r) * 0.62px + 10px);
+  left: var(--lens-label-x);
   top: calc(var(--lens-r) * -0.62px);
   padding: 0.1rem 0.45rem;
   border: 1px solid color-mix(in oklab, var(--brand) 60%, transparent);
@@ -470,7 +482,7 @@ button {
 }
 
 .lens-readout {
-  left: calc(var(--lens-r) * 0.62px + 10px);
+  left: var(--lens-label-x);
   top: calc(var(--lens-r) * -0.62px + 1.7rem);
   color: var(--ink-2);
 }
@@ -491,8 +503,30 @@ button {
   pointer-events: none;
 }
 
+/* Scrim behind the copy column: the hero image is bright under the title, the lead and the links, so the copy gets
+   a ground-coloured layer of its own. It covers the column only, not the artwork on the right. */
+.hero-content::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem auto -1rem -1.5rem;
+  width: min(100% + 3rem, 56rem);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--scrim-strong) 0%, var(--scrim) 88%, transparent 100%);
+}
+
 .hero-content a {
   pointer-events: auto;
+}
+
+/* Over the top nav, before it turns solid on scroll: a top scrim behind the links. */
+.nav:not(.is-solid)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -2rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--scrim-strong) 0%, var(--scrim) 60%, transparent 100%);
 }
 
 .hero-title {
@@ -855,7 +889,7 @@ button {
 .panel-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, color-mix(in oklab, var(--bg) 94%, transparent) 0%, color-mix(in oklab, var(--bg) 35%, transparent) 45%, color-mix(in oklab, var(--bg) 10%, transparent) 100%);
+  background: linear-gradient(0deg, color-mix(in oklab, var(--bg) 94%, transparent) 0%, color-mix(in oklab, var(--bg) 60%, transparent) 40%, color-mix(in oklab, var(--bg) 35%, transparent) 62%, color-mix(in oklab, var(--bg) 10%, transparent) 100%);
 }
 
 .panel-body {
@@ -873,7 +907,7 @@ button {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.1em;
-  color: var(--ink-2);
+  color: var(--ink);
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.6s 0.1s, transform 0.7s 0.1s var(--ease);
@@ -1523,6 +1557,12 @@ button {
 
   .hero-stage {
     --lens-r: 130;
+  }
+
+  .hero-content::before {
+    width: auto;
+    inset: -2rem -1.5rem -1rem;
+    background: var(--scrim);
   }
 
   .hero-shade {

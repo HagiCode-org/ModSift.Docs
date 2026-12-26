@@ -17,6 +17,9 @@
   --ink-3: #7a8e97;
   --line: rgba(255, 255, 255, 0.1);
   --line-strong: rgba(255, 255, 255, 0.22);
+  /* Text scrims: the ground colour laid behind copy that sits on the hero image (home.css). */
+  --scrim: color-mix(in oklab, var(--bg) 72%, transparent);
+  --scrim-strong: color-mix(in oklab, var(--bg) 90%, transparent);
 
   --paper: #ffffff;
   --shade: #000000;

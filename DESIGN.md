@@ -88,6 +88,7 @@ These values live in `src/styles/home-tokens.css`.
 - Ground `#05080c`, raised `#0a1118`, card `#0e1720`.
 - Ink `#eaf2f4`, secondary ink `#a3b5bd`, quiet ink `#7a8e97`. The quiet ink was `#6b7e87`, which measured 4.48:1 on the ground in small captions. It is lighter now.
 - Lines are white at 10% and 22% opacity.
+- Text scrims: `--scrim` is the ground at 72% and `--scrim-strong` is the ground at 90%. They sit behind the hero copy and the top of the nav, where the image would otherwise lower the text contrast. Both are derived from `--bg`.
 
 The landing reads colours only from these tokens. `home.css` holds no hex literal.
 
