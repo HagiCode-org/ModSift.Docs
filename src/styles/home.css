@@ -567,6 +567,15 @@ button {
   text-shadow: 0 2px 18px rgba(5, 8, 12, 0.9);
 }
 
+.hero-community {
+  --hagilight-qq-surface: var(--bg-card);
+  --hagilight-qq-text: var(--ink);
+  --hagilight-qq-accent: var(--teal);
+  --hagilight-qq-on-accent: var(--bg);
+  margin-top: 1rem;
+  width: fit-content;
+}
+
 .hero-foot {
   position: relative;
   z-index: 1;
