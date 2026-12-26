@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://modsift.hagicode.com/sitemap-index.xml
