@@ -43,6 +43,8 @@ const gameArt = { duckov: duckovArt, pawn: pawnArt }
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- theme-color is an HTML attribute and cannot read a CSS variable. Its source token is --bg in src/styles/home-tokens.css,
+         the dark ground this page paints (not theme.css, which the landing does not load). Keep the two values equal. -->
     <meta name="theme-color" content="#05080c" />
     <title>{copy.pageTitle}</title>
     <meta name="description" content={copy.pageDescription} />

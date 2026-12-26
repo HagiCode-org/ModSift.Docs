@@ -1,3 +1,14 @@
+/* ModSift accents: the seal and amber marks of the landing page. They are ModSift's own, not @hagicode/ui tokens,
+   so they are set once here. home-tokens.css maps them to --seal, --seal-hot, --seal-deep, --amber and --ember.
+   The values are the colours the landing has shipped. */
+:root {
+  --modsift-seal: #c9431c;      /* seal fill: primary buttons and the seal stamp */
+  --modsift-seal-hot: #ef6a3a;  /* seal glow, accent text and the end of the brand gradient */
+  --modsift-seal-deep: #de5528; /* pressed or hovered seal fill */
+  --modsift-amber: #f2b04a;     /* the "outdated" state: status dot, hash ring and the changed seal */
+  --modsift-ember: #ffe9c4;     /* warm highlight on the seal crack */
+}
+
 /* ModSift brand colour, set on top of the @hagicode/ui tokens (theme.css). Import after theme.css.
    The brand is --beam from repos/ModSift (src/renderer/index.css): oklch(0.75 0.16 258), used as the dark-mode fill.
    The light values are deeper so text in the brand colour keeps at least 4.5:1 on the light background.
