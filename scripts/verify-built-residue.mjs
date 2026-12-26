@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url"
 import { RESIDUE_PATTERNS, scanBuiltDirectory } from "./residue-patterns.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const dist = path.join(root, "dist")
+// VERIFY_DIST_DIR points the check at a build written outside the repository (for example `astro build --outDir`); default is dist/.
+const dist = process.env.VERIFY_DIST_DIR ? path.resolve(process.env.VERIFY_DIST_DIR) : path.join(root, "dist")
 if (!fs.existsSync(dist)) {
   console.error("dist/ is missing: run the build first.")
   process.exit(1)
