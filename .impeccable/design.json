@@ -239,7 +239,7 @@
       "name": "Demo Action",
       "kind": "button",
       "refersTo": "button-demo",
-      "description": "Web demo action. Outlined in the beam colour over a translucent ground. It is not a seal button, so seal red stays on primary actions only.",
+      "description": "Web demo action. Outlined in the beam colour over a translucent ground. Seal red stays on primary actions, so it does not appear here.",
       "html": "<a class=\"btn btn-demo\" href=\"#\"><span>在线试用</span></a>",
       "css": ".btn-demo { background: color-mix(in oklab, var(--bg) 55%, transparent); border-color: var(--brand); backdrop-filter: blur(6px); }"
     },
@@ -286,7 +286,7 @@
   ],
   "narrative": {
     "northStar": "Inspection Hall",
-    "overview": "ModSift Docs is a dark, image-led landing page and a documentation site. The landing page shows a sealed mod on an inspection table. The pointer is an X-ray lens over the image, and the seal breaks when a file changes. The documentation pages follow the HagiLight theme picker, with the Forest palette mapped onto the @hagicode/ui tokens.\n\nThe brand is the beam blue from the ModSift app. Seal red and amber belong to this site. They mark actions and states. They are not decoration, and the page keeps them out of body text and backgrounds.",
+    "overview": "ModSift Docs is a dark, image-led landing page and a documentation site. The landing page shows a sealed mod on an inspection table. The pointer is an X-ray lens over the image, and the seal breaks when a file changes. The documentation pages follow the HagiLight theme picker, with the Forest palette mapped onto the @hagicode/ui tokens.\n\nThe brand is the beam blue from the ModSift app. Seal red and amber belong to this site. They mark actions and states, and the page keeps them out of body text and backgrounds.",
     "keyCharacteristics": [
       "A dark ground on the landing page, with copy kept readable by scrims rather than by brightening the image.",
       "One brand beam colour in two fills and two text tones, chosen to reach 4.5:1 on their own grounds.",

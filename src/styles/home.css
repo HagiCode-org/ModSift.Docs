@@ -1126,7 +1126,8 @@ button {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-round);
-  border: 2px solid var(--seal-hot);
+  /* --seal, not --seal-hot: a neighbouring pin's pulse can pass over this pin's digit, and white on --seal-hot is 3.09:1. */
+  border: 2px solid var(--seal);
   animation: pulse 2.2s ease-out infinite;
 }
 
@@ -1141,9 +1142,10 @@ button {
   }
 }
 
+/* Hover keeps the seal fill: white on --seal-hot measures 3.09:1, under the 4.5:1 text bar. The glow carries the hover state. */
 .pin:hover .pin-core {
   transform: scale(1.18);
-  background: var(--seal-hot);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--bg) 70%, transparent), 0 0 16px 2px color-mix(in oklab, var(--seal-hot) 70%, transparent);
 }
 
 .pin[data-active="true"] {
