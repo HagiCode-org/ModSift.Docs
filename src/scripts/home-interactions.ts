@@ -105,23 +105,35 @@ function initHero(): void {
     }
   }
 
+  // Colours are read from the tokens (home-tokens.css, brand-tokens.css) on each draw, so a theme switch is picked up.
+  const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+
   const drawCode = (staticFrame = false) => {
-    ctx.globalCompositeOperation = "destination-out"
-    ctx.fillStyle = staticFrame ? "rgba(0,0,0,0)" : "rgba(0,0,0,0.16)"
-    ctx.fillRect(0, 0, w, h)
+    if (!staticFrame) {
+      ctx.globalCompositeOperation = "destination-out"
+      ctx.globalAlpha = 0.16
+      ctx.fillStyle = token("--shade")
+      ctx.fillRect(0, 0, w, h)
+      ctx.globalAlpha = 1
+    }
     ctx.globalCompositeOperation = "source-over"
     ctx.font = `${FONT}px "JetBrains Mono", ui-monospace, monospace`
+    const paper = token("--paper")
+    const brand = token("--brand")
     const passes = staticFrame ? 40 : 1
     for (let pass = 0; pass < passes; pass += 1) {
       columns.forEach((column, index) => {
         const x = index * COL
         const glyph = Math.random() < 0.06 ? TOKENS[Math.floor(Math.random() * TOKENS.length)] : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
-        ctx.fillStyle = Math.random() < 0.08 ? "rgba(255,255,255,0.95)" : "rgba(80,235,225,0.85)"
+        const bright = Math.random() < 0.08
+        ctx.fillStyle = bright ? paper : brand
+        ctx.globalAlpha = bright ? 0.95 : 0.85
         ctx.fillText(glyph.length > 4 ? glyph.slice(0, 3) : glyph, x, column.y)
         column.y += FONT * (staticFrame ? 1.1 : 1) * column.speed * 0.5
         if (column.y > h + 20) column.y = -Math.random() * 120
       })
     }
+    ctx.globalAlpha = 1
   }
 
   const apply = () => {

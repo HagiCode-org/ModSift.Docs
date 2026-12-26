@@ -1,0 +1,36 @@
+/* Landing page tokens (CinemaHome, home.css). The landing is dark only, so these are not light/dark pairs.
+   The accent is the ModSift brand from brand-tokens.css: --brand is the fill and glow colour, --brand-text the
+   text colour (both follow the dark values, since the landing carries the `dark` class). The rest are the
+   hall's own surfaces and the seal and amber marks, which are not @hagicode/ui tokens. */
+:root {
+  --brand: var(--primary);
+  --brand-text: var(--primary-text);
+  --brand-deep: color-mix(in oklab, var(--primary) 60%, var(--bg));
+
+  --bg: #05080c;
+  --bg-raised: #0a1118;
+  --bg-card: #0e1720;
+  --bg-panel: #0b1018;
+  --ink: #eaf2f4;
+  --ink-2: #a3b5bd;
+  /* Was #6b7e87, which measured 4.48:1 on --bg in the small captions. */
+  --ink-3: #7a8e97;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+
+  --paper: #ffffff;
+  --shade: #000000;
+  --seal: #c9431c;
+  --seal-hot: #ef6a3a;
+  --seal-deep: #de5528;
+  --amber: #f2b04a;
+  --ember: #ffe9c4;
+  --glint: #b8fff5;
+
+  --radius-xs: 6px;
+  --radius-sm: 7px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+}

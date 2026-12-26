@@ -10,7 +10,9 @@ import pawnArt from "../assets/home/pawn.avif"
 import sealArt from "../assets/home/seal.avif"
 import { HOME_CONTENT, type HomeLocale } from "../data/home-content"
 import { DEMO_URL, MICROSOFT_STORE_URL } from "../../site.config.mjs"
+import "../styles/brand-tokens.css"
 import "../styles/home.css"
+import { THEME_MODE_SCRIPT } from "../scripts/theme-mode.mjs"
 
 interface Props {
   locale: HomeLocale
@@ -37,7 +39,7 @@ const pct = (value: number, total: number) => `${((value / total) * 100).toFixed
 const gameArt = { duckov: duckovArt, pawn: pawnArt }
 ---
 <!doctype html>
-<html lang={copy.lang}>
+<html lang={copy.lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,6 +50,7 @@ const gameArt = { duckov: duckovArt, pawn: pawnArt }
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <link rel="alternate" hreflang={locale === "zh-CN" ? "en-US" : "zh-CN"} href={alternatePath} />
     <script is:inline>document.documentElement.classList.add("js")</script>
+    <script is:inline set:html={THEME_MODE_SCRIPT}></script>
     <style set:html={`
       @font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url("${base}fonts/barlow-500-latin.woff2") format("woff2"); }
       @font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url("${base}fonts/barlow-600-latin.woff2") format("woff2"); }
