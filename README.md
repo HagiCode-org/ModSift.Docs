@@ -30,7 +30,7 @@ The site is deployed at `https://modsift.hagicode.com` (set in `site.config.mjs`
 - `scripts/`: the i18n generator, blog checks, and the residue, wording and analytics gates
 - `tests/`: `node --test` suites for the gates and the generator
 - `public/`: static files such as the logo and favicon
-- `.github/workflows/`: docs CI and the GitHub Pages publish workflow
+- `.github/workflows/`: docs CI and the `gh-pages` branch publish workflow
 - `Dockerfile`: static-site image (Node build, served by nginx) for the local Coolify deployment
 
 ## License

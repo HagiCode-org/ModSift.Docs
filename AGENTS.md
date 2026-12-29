@@ -67,7 +67,7 @@ Every top-level entry of `repos/SuperDucky.Docs` and its decision. Copy means th
 
 - Package `@hagicode/modsift-docs`; no GitHub repository, no `editLink`, no social link.
 - Two locales only: `zh-CN` at the root route (content baseline) and `en-US`. The generator's UI strings base is `en-US` (its hard constraint), with `zh-CN` as the target locale in `hagi18n.yaml`.
-- Content is ModSift's own: product overview, quick start (2), user guide (7), FAQ, release notes (empty), one welcome blog post, in both locales with identical slugs.
+- Content is ModSift's own: product overview, quick start (2), user guide (16), FAQ, release notes (0.1.0 to 0.2.2 and 0.3.0), one welcome blog post, in both locales with identical slugs.
 - Sidebar is built by `src/config/sidebar.ts`, which omits any category with no pages (task 1.7).
 - HagiLight (`@hagicode/hagilight`, `-core`, `-starlight`, pinned to the same version as `repos/SuperDucky.Docs`) supplies the shared header, footer, language chooser, theme picker, 404 page, SEO, RSS, `llms.txt` and site metadata; see "HagiLight" below. No partytown, no React, no custom component overrides, no link-check cache, no tips snapshot, no structured articles, no R2 images, no screenshots, no store pages, no DLC, legal or wizard material.
 - The blog integration no longer generates a tags route (`src/integrations/starlight-blog-no-tags/index.mjs`), since ModSift publishes no tags.
@@ -105,7 +105,7 @@ Configuration decisions:
 
 ## Landing page
 
-Both landing pages (`/` and `/en-US/`) render `src/components/CinemaHome.astro`, a dark, image-led page with six parts: hero, flow, games, report, seal, closing call to action. It is outside Starlight and uses none of its components.
+Both landing pages (`/` and `/en-US/`) render `src/components/CinemaHome.astro`, a dark, image-led page with seven parts: hero, flow, games, report, answers, seal, closing call to action. It is outside Starlight and uses none of its components.
 
 - Copy: `src/data/home-content.ts`, one block per locale, kept short on purpose. Add words there, not in the component. Every link target must exist in both locales (checked by hand against `src/content/docs/`).
 - Web demo buttons: the hero and closing buttons and the Starlight header link (`extraLinks` in `astro.config.mjs`) all read `DEMO_URL` from `site.config.mjs`; change the URL there, not in the component. Their labels and the hero note are `demoLabel` and `hero.demoNote` in `home-content.ts`.
