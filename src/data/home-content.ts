@@ -144,7 +144,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           num: "02",
           title: "扫描",
-          line: "选一个，或一批。随时可以取消。",
+          line: "选一个，或一批。扫描在本机完成。",
           link: { label: "第一次扫描", path: "quick-start/first-scan/" },
           shot: "list-scanning-large",
           alt: "ModSift 正在扫描一大批模组，进度按关注度着色",
@@ -305,7 +305,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
         {
           num: "02",
           title: "Scan",
-          line: "Pick one, or a whole batch. Cancel any time.",
+          line: "Pick one, or a whole batch. Scanning runs on your computer.",
           link: { label: "Your first scan", path: "en-US/quick-start/first-scan/" },
           shot: "list-scanning-large",
           alt: "ModSift scanning a large batch of mods, progress coloured by attention",

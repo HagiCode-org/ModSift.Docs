@@ -45,7 +45,7 @@ The top of the detail page says whether the name came from "the Steam Workshop" 
 
 ### Name sync
 
-- A check runs once at start-up. After that ModSift checks every 10 minutes, and it syncs for real only when the name cache is more than 12 hours old or an installed mod has no name yet. The "Sync names" button above the list ignores the cache age and syncs at once.
+- A check runs once at start-up. After that ModSift checks every 10 minutes, and it syncs for real when the name cache is more than 12 hours old. Until a game has synced successfully once in the current session, an installed mod without a name also triggers a sync. The "Sync names" button above the list ignores the cache age and syncs at once.
 - The sync goes through the running Steam client and is read-only. For each game it caches the 1000 most recently published mods, the 1000 with the most subscribers, and the mods installed on this computer (which may not be in the first two groups, so they are queried by ID).
 - While the game is running ModSift does not open a Steam session, and the list says "The game is running; will try again later." When Steam is not running or cannot be reached, the list says "Cannot reach Steam. Start Steam and sign in", and it keeps showing the cached names or the names in the mod files.
 - Scanning does not depend on this sync and still works without a network.
