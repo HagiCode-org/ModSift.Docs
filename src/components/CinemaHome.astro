@@ -1,4 +1,5 @@
 ---
+import Header from "@hagicode/hagilight/Header"
 import QQGroup from "@hagicode/hagilight-core/QQGroup"
 import { Image } from "astro:assets"
 import type { ImageMetadata } from "astro"
@@ -61,25 +62,20 @@ const gameArt = { duckov: duckovArt, pawn: pawnArt }
     `} />
   </head>
   <body>
-    <header class="nav" data-nav>
-      <div class="nav-inner">
-        <a class="brand" href={homePath}>
-          <img class="brand-logo" src={logo.src} width="30" height="30" alt="" decoding="async" />
-          <span>ModSift</span>
-        </a>
-        <nav class="nav-links" aria-label={copy.navAria}>
-          {copy.navLinks.map((item) => <a href={href(item.path)}>{item.label}</a>)}
-          <a href={DEMO_URL}>{copy.demoLabel}</a>
-          <a class="nav-locale" href={alternatePath} hreflang={locale === "zh-CN" ? "en-US" : "zh-CN"}>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5" />
-              <path d="M2 8h12M8 1.75c1.8 1.8 1.8 10.7 0 12.5M8 1.75c-1.8 1.8-1.8 10.7 0 12.5" stroke="currentColor" stroke-width="1.35" />
-            </svg>
-            <span>{copy.alternateLocaleLabel}</span>
-          </a>
-        </nav>
-      </div>
-    </header>
+    <div class="nav" data-nav>
+      <!-- ModSift is its own brand: no buttons or repository link of the parent brand. -->
+      <Header
+        locale={locale}
+        brand={{ name: "ModSift", logo: logo.src, href: homePath }}
+        nav={[...copy.navLinks.map((item) => ({ label: item.label, href: href(item.path) })), { label: copy.demoLabel, href: DEMO_URL }]}
+        languages={[
+          { lang: "zh-CN", href: base },
+          { lang: "en-US", href: `${base}en-US/` },
+        ]}
+        hagicode={false}
+        sticky={false}
+      />
+    </div>
 
     <main>
       <!-- 1. Hero: a sealed mod on the inspection table; the pointer is an X-ray lens. -->

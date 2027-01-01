@@ -92,58 +92,22 @@ button {
   border-bottom-color: var(--line);
 }
 
-.nav-inner {
-  width: min(1400px, 100% - 3rem);
-  margin-inline: auto;
-  min-height: 4.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+/* The shared header, transparent over the hero; .nav supplies the scrim and the solid state. */
+.nav header.hagilight-header {
+  --hagilight-header-bg: var(--bg-raised);
+  --hagilight-header-color: var(--ink);
+  --hagilight-header-border: var(--line-strong);
+  --hagilight-header-accent: var(--brand);
+  --hagilight-header-accent-color: var(--bg);
+  --hagilight-header-width: 1400px;
+  --hagilight-header-height: 4.25rem;
+  border-bottom: 0;
+  background: transparent;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  text-decoration: none;
+.nav .hagilight-header__brand {
   font-family: var(--font-display);
-  font-weight: 700;
   font-size: 1.15rem;
-  letter-spacing: 0.01em;
-}
-
-.brand-logo {
-  display: block;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.75rem, 2.2vw, 2rem);
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--ink-2);
-  font-size: 0.9rem;
-  transition: color 0.2s;
-}
-
-.nav-links a:hover {
-  color: var(--ink);
-}
-
-.nav-locale {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
 }
 
 /* ---------- Shared bits ---------- */
@@ -1553,10 +1517,6 @@ button {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .nav-links a:not(.nav-locale) {
-    display: none;
-  }
-
   .hero-stage {
     --lens-r: 130;
   }
