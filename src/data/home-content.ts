@@ -126,7 +126,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
       lensHint: "移动指针，透视模组",
       lensLabel: "透视",
       sampleBadge: "示意图",
-      scope: "支持 逃离鸭科夫 · 深空当铺 | Windows x64 · Linux x64 | 不支持 以撒的结合",
+      scope: "支持 逃离鸭科夫 · 深空当铺 | Windows x64 · Linux x64 · macOS | 不支持 以撒的结合",
     },
     flow: {
       kicker: "三步",
@@ -162,7 +162,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
     games: {
       kicker: "支持范围",
       heading: "两款游戏",
-      platforms: ["Windows x64", "Linux x64"],
+      platforms: ["Windows x64", "Linux x64", "macOS"],
       items: [
         { id: "duckov", name: "逃离鸭科夫", entryLabel: "入口", entry: "info.ini → <name>.dll", extra: "Escape from Duckov" },
         { id: "pawn", name: "深空当铺", entryLabel: "入口", entry: "manifest.xml → Assemblies", extra: "Probably Stolen · 同时读取 Capabilities" },
@@ -287,7 +287,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
       lensHint: "Move your pointer to look inside",
       lensLabel: "X-RAY",
       sampleBadge: "Illustration",
-      scope: "Supports Escape from Duckov · Deep Space Pawn Shop | Windows x64 · Linux x64 | Not Binding of Isaac",
+      scope: "Supports Escape from Duckov · Deep Space Pawn Shop | Windows x64 · Linux x64 · macOS | Not Binding of Isaac",
     },
     flow: {
       kicker: "Three steps",
@@ -323,7 +323,7 @@ export const HOME_CONTENT: Record<HomeLocale, HomeContent> = {
     games: {
       kicker: "Supported",
       heading: "Two games",
-      platforms: ["Windows x64", "Linux x64"],
+      platforms: ["Windows x64", "Linux x64", "macOS"],
       items: [
         { id: "duckov", name: "Escape from Duckov", entryLabel: "Entry", entry: "info.ini → <name>.dll", extra: "Simplified Chinese: 逃离鸭科夫" },
         { id: "pawn", name: "Deep Space Pawn Shop", entryLabel: "Entry", entry: "manifest.xml → Assemblies", extra: "Steam: Probably Stolen · also reads Capabilities" },

@@ -1,13 +1,13 @@
 ---
 title: "Download and Install"
-description: "Install ModSift from the Microsoft Store on Windows, or download a Windows x64 or Linux x64 package from the releases page."
+description: "Install ModSift from the Microsoft Store on Windows, or download a Windows x64, Linux x64 or macOS package from the releases page."
 sidebar:
   order: 1
 ---
 
 import { DEMO_URL, MICROSOFT_STORE_URL, RELEASES_URL } from "../../../../../site.config.mjs"
 
-ModSift has a page in the Microsoft Store, where Windows users can get it. The version the Store offers may differ from the releases page, so after installing, check the version information at the bottom of the window. The <a href={RELEASES_URL}>releases page</a> also provides packages for Windows x64 and Linux x64.
+ModSift has a page in the Microsoft Store, where Windows users can get it. The version the Store offers may differ from the releases page, so after installing, check the version information at the bottom of the window. The <a href={RELEASES_URL}>releases page</a> also provides packages for Windows x64, Linux x64 and macOS.
 
 Want a look before installing? The <a href={DEMO_URL}>web demo</a> runs the interface in a desktop browser with made-up mods, and reads nothing on your computer.
 
@@ -23,10 +23,12 @@ Want a look before installing? The <a href={DEMO_URL}>web demo</a> runs the inte
 | Linux x64 | `ModSift-<version>-x64.AppImage` | Make it executable and run it |
 | Linux x64 | `ModSift-<version>-linux-x64.tar.gz` | Archive; extract and run |
 | Linux x64 | `ModSift-linux-x64-<version>.zip` | Archive; unzip and run |
+| macOS (Apple silicon) | `ModSift-<version>-arm64.dmg` | Open it and drag ModSift to the Applications folder |
+| macOS (Intel) | `ModSift-<version>-x64.dmg` | Same as above |
 
 The releases page also has a file ending in `-unsigned.msix`. It is the package submitted to the Microsoft Store, which signs it. It is not meant for you to install directly; download the installer or an archive instead.
 
-If your system is not Windows x64 or Linux x64, ModSift does not support it yet.
+macOS builds are available from 0.4.0. ModSift does not support other systems or architectures yet.
 
 ## Choose a version
 
@@ -41,7 +43,7 @@ The version marked **Latest** on the releases page is the one to download. Do no
 
 If the Store cannot install it, use the releases page instead.
 
-### Install from the releases page (Windows or Linux)
+### Install from the releases page (Windows, Linux or macOS)
 
 1. On the <a href={RELEASES_URL}>releases page</a>, find the version marked **Latest** and download the file for your system.
 2. Follow the table above to install or run the file.
@@ -49,6 +51,14 @@ If the Store cannot install it, use the releases page instead.
 :::caution[Windows security prompt]
 The two Windows `.exe` files of 0.2.2 (Latest), the installer and the portable build, carry no code signature. Windows may show a warning the first time you run them. Get these files only from the releases page or the Microsoft Store.
 :::
+
+### First launch on macOS
+
+The macOS build has no Apple developer signature and is not notarized, so macOS blocks it the first time. Open "System Settings → Privacy & Security" and click "Open Anyway", or run this command in Terminal and then open the app. Download it only from the releases page.
+
+```bash
+xattr -dr com.apple.quarantine /Applications/ModSift.app
+```
 
 After launching ModSift, continue with [Your First Scan](/en-US/quick-start/first-scan/).
 
@@ -65,5 +75,5 @@ The version information at the bottom of the window shows the ModSift, scanner a
 ModSift brings its own scanner and runtime; you do not need to install .NET. What it needs is a Steam setup where the game's Workshop mods are downloaded: ModSift looks for Steam on the computer and reads mod content only from the Workshop folder. See [Steam folders and mod names](/en-US/user-guide/mod-names-and-steam/).
 
 :::note[Verification status]
-Offline scanning has been accepted on Linux x64. The same acceptance has not been done on Windows x64. See [Offline Use](/en-US/user-guide/offline-use/).
+Offline scanning has been accepted on Linux x64. The same acceptance has not been done on Windows x64 or macOS. See [Offline Use](/en-US/user-guide/offline-use/).
 :::

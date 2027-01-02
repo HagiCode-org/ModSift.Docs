@@ -1,13 +1,13 @@
 ---
 title: "下载与安装"
-description: "在 Windows 上通过 Microsoft Store 安装 ModSift，或从发布页下载 Windows x64 和 Linux x64 安装包。"
+description: "在 Windows 上通过 Microsoft Store 安装 ModSift，或从发布页下载 Windows x64、Linux x64 和 macOS 安装包。"
 sidebar:
   order: 1
 ---
 
 import { DEMO_URL, MICROSOFT_STORE_URL, RELEASES_URL } from "../../../../site.config.mjs"
 
-ModSift 在 Microsoft Store 有商店页面，Windows 用户可以从那里获取。商店提供的版本可能与发布页不同，安装后请看窗口底部的版本信息。<a href={RELEASES_URL}>发布页</a>也提供 Windows x64 和 Linux x64 安装包。
+ModSift 在 Microsoft Store 有商店页面，Windows 用户可以从那里获取。商店提供的版本可能与发布页不同，安装后请看窗口底部的版本信息。<a href={RELEASES_URL}>发布页</a>也提供 Windows x64、Linux x64 和 macOS 安装包。
 
 不想先安装？可以先用电脑浏览器打开<a href={DEMO_URL}>网页演示版</a>试用界面，里面的模组是虚构的，不会读取你电脑上的文件。
 
@@ -23,10 +23,12 @@ ModSift 在 Microsoft Store 有商店页面，Windows 用户可以从那里获�
 | Linux x64 | `ModSift-<版本>-x64.AppImage` | 赋予可执行权限后直接运行 |
 | Linux x64 | `ModSift-<版本>-linux-x64.tar.gz` | 压缩包，解压后运行 |
 | Linux x64 | `ModSift-linux-x64-<版本>.zip` | 压缩包，解压后运行 |
+| macOS（Apple 芯片） | `ModSift-<版本>-arm64.dmg` | 打开后把 ModSift 拖到“应用程序”文件夹 |
+| macOS（Intel） | `ModSift-<版本>-x64.dmg` | 同上 |
 
 发布页里还有一个以 `-unsigned.msix` 结尾的文件。它是提交给 Microsoft Store 的包，由 Store 签名，不是给你直接安装用的，下载安装程序或压缩包即可。
 
-如果你的系统不是 Windows x64 或 Linux x64，ModSift 暂不支持。
+macOS 版从 0.4.0 起提供。其他系统和架构，ModSift 暂不支持。
 
 ## 选择版本
 
@@ -41,7 +43,7 @@ ModSift 在 Microsoft Store 有商店页面，Windows 用户可以从那里获�
 
 如果商店无法安装，可以按下面的步骤从发布页安装。
 
-### 从发布页安装（Windows 或 Linux）
+### 从发布页安装（Windows、Linux 或 macOS）
 
 1. 在<a href={RELEASES_URL}>发布页</a>找到标有 **Latest** 的版本，下载与你的系统对应的文件。
 2. 根据上表安装或运行下载的文件。
@@ -49,6 +51,14 @@ ModSift 在 Microsoft Store 有商店页面，Windows 用户可以从那里获�
 :::caution[Windows 安全提示]
 0.2.2（Latest）的两个 Windows `.exe` 文件，即安装程序和便携版，没有数字签名。首次运行时，Windows 可能弹出警告。请只从发布页或商店获取这些文件。
 :::
+
+### 在 macOS 上首次打开
+
+macOS 版没有 Apple 开发者签名，也没有经过公证，首次打开会被系统拦截。到“系统设置 → 隐私与安全性”点击“仍要打开”，或在终端执行下面的命令后再打开。请只从发布页下载。
+
+```bash
+xattr -dr com.apple.quarantine /Applications/ModSift.app
+```
 
 首次启动后，继续阅读[第一次扫描](/quick-start/first-scan/)。
 
@@ -65,5 +75,5 @@ ModSift 在 Microsoft Store 有商店页面，Windows 用户可以从那里获�
 ModSift 自带扫描器和运行时，使用前不需要另外安装 .NET。它需要的是已经通过 Steam 创意工坊下载了模组的游戏环境：ModSift 在本机查找 Steam，模组内容只从创意工坊目录读取，见[Steam 目录与模组名称](/user-guide/mod-names-and-steam/)。
 
 :::note[验证状态]
-离线扫描已在 Linux x64 上验收，Windows x64 尚未完成同样的验收，见[离线使用](/user-guide/offline-use/)。
+离线扫描已在 Linux x64 上验收，Windows x64 和 macOS 尚未完成同样的验收，见[离线使用](/user-guide/offline-use/)。
 :::
